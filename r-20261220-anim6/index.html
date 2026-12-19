@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 한 줄 → 설명 애니메이션 6종 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>한 줄이면 <em>설명 애니메이션</em> 6종</h1>
+  <p class="pin">📌 편집 프로그램 없이, 클로드에 한 줄 치면 3D·그래프·지도 애니메이션이 나와요.</p>
+  <p class="intro">바로 해 보기 → 한 장 요약 → 6가지 각각(채팅 프롬프트 + 클로드 코드 스킬) → 영상 파일로 저장 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-20 기준</span><span>claude.ai 무료 가능</span><span>하나에 약 1분</span><span>스킬은 유료 요금제</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 두 가지 길이 있어요. ① <b>클로드 채팅(claude.ai)</b>에 프롬프트를 붙여 넣기(무료 계정도 돼요) ② <b>클로드 코드</b>에 스킬로 깔아 두고 <code>/명령</code> 한 줄로 부르기(클로드 유료 요금제 필요).</li><li><b>무엇이 나오나:</b> 브라우저에서 재생되는 세로 애니메이션(HTML 파일)이에요. 영상 파일로 쓰려면 화면 녹화로 저장해요(아래 "영상 파일로 저장" 참고).</li><li><b>처음이면:</b> 바로 아래 ⚡ 지도 애니메이션 하나만 먼저 해 보세요. 30초면 결과가 나와요.</li></ol></div></div><div class="callout info"><div class="ic">ℹ️</div><div class="bd"><p>영상에서 소개한 해외 스킬은 다른 제작자가 만든 거라 그대로 옮기지 않았어요. 같은 6가지를 만들 수 있는 <b>스킬과 프롬프트를 저희가 새로 써서</b> 정리했어요.</p></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>claude.ai 새 채팅에 아래 문장을 붙여 넣고 보내 보세요. 오른쪽에 지도 위로 빨간 길이 그려지는 애니메이션이 떠요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">claude.ai 채팅창에 붙여 넣기</span>서울역에서 남산타워까지 가는 길을 지도 위에 빨간 선이 그려지는 세로 애니메이션으로 만들어 줘. 위에 '서울역 → 남산타워' 제목 카드, 출발점과 도착점에 핀을 꽂고, 선이 3초 동안 천천히 이어지게. 건물은 연한 회색 블록, 공원은 초록색. 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>종류</th><th>명령</th><th>이럴 때</th></tr><tr><td>1</td><td>3D 설명 영상</td><td><code>/3d-explainer</code></td><td>과학·상식 질문 설명</td></tr><tr><td>2</td><td>미니멀 그래픽</td><td><code>/minimal-graphics</code></td><td>돈·통계 같은 개념</td></tr><tr><td>3</td><td>졸라맨 만화</td><td><code>/stick-figure</code></td><td>이야기로 풀고 싶을 때</td></tr><tr><td>4</td><td>분해도</td><td><code>/breakdown</code></td><td>제품·구조 소개</td></tr><tr><td>5</td><td>지도 경로</td><td><code>/map-route</code></td><td>길 안내·여행 동선</td></tr><tr><td>6</td><td>그래프</td><td><code>/graph</code></td><td>숫자 보고·성과 발표</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 지도(5번) → 그래프(6번)처럼 숫자·장소만 바꾸면 되는 것부터 해 보고, 익숙해지면 3D·졸라맨처럼 이야기가 필요한 걸로 넘어가세요.</p></div></div><h2>1️⃣ 3D 설명 영상: <code>/3d-explainer</code></h2><p>"이게 어떻게 되는 거지?" 싶은 질문을 3D로 보여 주면 글보다 훨씬 빨리 이해돼요.</p><div class="step"><div class="no">1</div><div class="bd"><p><b>클로드 채팅(claude.ai)에서 바로:</b> 새 채팅에 아래 문장을 붙여 넣고 보내요. 오른쪽 화면(아티팩트)에서 애니메이션이 바로 재생돼요. 주제·숫자만 바꿔 쓰면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">claude.ai 채팅창에 붙여 넣기</span>모기한테 물리면 무슨 일이 생기는지 3D 애니메이션 설명 영상으로 만들어 줘. three.js로 모기와 피부를 입체로 만들고, 카메라가 천천히 다가가면서 ① 침이 피부에 들어감 ② 배가 빨갛게 부풀어 오름 ③ '몸무게의 3배까지 빤다' 큰 글자 순서로 보여 줘. 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p><b>클로드 코드에서 한 줄 명령으로:</b> 아래 스킬 내용을 통째로 복사해 클로드 코드에 붙여 넣고 <b>"이 내용으로 ~/.claude/skills/3d-explainer/SKILL.md 파일을 만들어 줘"</b>라고 보내요. 그다음부터는 <code>/3d-explainer 원하는 주제</code>만 치면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">스킬 파일 내용 (3d-explainer/SKILL.md)</span>---
+name: 3d-explainer
+description: 궁금한 질문(○○하면 어떻게 될까?) 하나를 three.js 3D 애니메이션 설명 영상(HTML)으로 만든다. 사용자가 /3d-explainer 다음에 질문을 쓰면 쓴다.
+---
+
+# 3D 설명 영상
+
+사용자가 `/3d-explainer &lt;내용&gt;`을 쓰면 &lt;내용&gt;으로 세로 설명 애니메이션을 만든다.
+
+## 만드는 순서
+1) 질문을 3~4장면으로 나눈다(상황 → 원리 → 결과 → 한 줄 정리). 2) three.js로 주인공 물체를 입체로 만들고 카메라를 천천히 움직인다. 3) 장면마다 큰 한국어 자막을 띄운다.
+
+## 지킬 것
+- 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.
+- 파일 이름은 3d-explainer-&lt;주제&gt;.html 로 저장하고, 다 만들면 브라우저로 여는 방법을 한 줄로 알려 준다.
+- 사실 정보가 들어가면 확실한 것만 쓰고, 애매하면 '예시'라고 표시한다.
+</div><details><summary>안 될 때</summary><p><b>화면이 안 움직이면:</b> "아티팩트로 실행해서 보여 줘"라고 한 번 더 보내요. <b>글자가 깨지면:</b> "한글 웹폰트(Pretendard나 Noto Sans KR)를 CDN으로 넣어 줘"라고 말해요. <b>3D가 안 뜨면:</b> "three.js CDN 주소를 확인하고 다시 만들어 줘"라고 하면 대부분 고쳐져요.</p></details><h2>2️⃣ 미니멀 그래픽: <code>/minimal-graphics</code></h2><p>숫자만 줄줄 말하면 귀에 안 들어오죠. 점이 하나씩 채워지면 한눈에 와닿아요.</p><div class="step"><div class="no">1</div><div class="bd"><p><b>클로드 채팅(claude.ai)에서 바로:</b> 새 채팅에 아래 문장을 붙여 넣고 보내요. 오른쪽 화면(아티팩트)에서 애니메이션이 바로 재생돼요. 주제·숫자만 바꿔 쓰면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">claude.ai 채팅창에 붙여 넣기</span>복리를 점과 숫자만으로 설명하는 미니멀 애니메이션을 만들어 줘. 크림색 배경, 위에 '복리 · 돈이 돈을 버는 구조', 가운데 큰 숫자가 1,000에서 16,000까지 올라가고, 아래 4×4 동그라미가 하나씩 빨갛게 채워져. 맨 아래 '오늘 → 40년' 시간 막대가 같이 움직여. 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p><b>클로드 코드에서 한 줄 명령으로:</b> 아래 스킬 내용을 통째로 복사해 클로드 코드에 붙여 넣고 <b>"이 내용으로 ~/.claude/skills/minimal-graphics/SKILL.md 파일을 만들어 줘"</b>라고 보내요. 그다음부터는 <code>/minimal-graphics 원하는 주제</code>만 치면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">스킬 파일 내용 (minimal-graphics/SKILL.md)</span>---
+name: minimal-graphics
+description: 어려운 개념 하나를 점·선·도형·숫자만 쓰는 미니멀 모션그래픽(HTML)으로 설명한다. 사용자가 /minimal-graphics 다음에 개념을 쓰면 쓴다.
+---
+
+# 미니멀 그래픽
+
+사용자가 `/minimal-graphics &lt;내용&gt;`을 쓰면 &lt;내용&gt;으로 세로 설명 애니메이션을 만든다.
+
+## 만드는 순서
+1) 개념을 숫자 하나와 점 묶음으로 표현할 방법을 정한다. 2) 숫자 카운트업, 점 채우기, 시간 막대를 동시에 움직인다. 3) 색은 크림 배경 + 검정 + 강조 빨강 세 가지만 쓴다.
+
+## 지킬 것
+- 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.
+- 파일 이름은 minimal-graphics-&lt;주제&gt;.html 로 저장하고, 다 만들면 브라우저로 여는 방법을 한 줄로 알려 준다.
+- 사실 정보가 들어가면 확실한 것만 쓰고, 애매하면 '예시'라고 표시한다.
+</div><h2>3️⃣ 졸라맨 만화: <code>/stick-figure</code></h2><p>졸라맨이 연기하면 딱딱한 설명도 만화처럼 끝까지 보게 돼요.</p><div class="step"><div class="no">1</div><div class="bd"><p><b>클로드 채팅(claude.ai)에서 바로:</b> 새 채팅에 아래 문장을 붙여 넣고 보내요. 오른쪽 화면(아티팩트)에서 애니메이션이 바로 재생돼요. 주제·숫자만 바꿔 쓰면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">claude.ai 채팅창에 붙여 넣기</span>'하품은 왜 옮을까?'를 졸라맨(막대 인간) 만화로 설명해 줘. 하늘·해·구름·알록달록한 집이 있는 거리에 졸라맨 4명이 서 있고, 왼쪽부터 한 명씩 차례로 '하아암' 하품이 옮아가. 위에 제목과 '뇌가 본 걸 따라 해요' 한 줄. 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p><b>클로드 코드에서 한 줄 명령으로:</b> 아래 스킬 내용을 통째로 복사해 클로드 코드에 붙여 넣고 <b>"이 내용으로 ~/.claude/skills/stick-figure/SKILL.md 파일을 만들어 줘"</b>라고 보내요. 그다음부터는 <code>/stick-figure 원하는 주제</code>만 치면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">스킬 파일 내용 (stick-figure/SKILL.md)</span>---
+name: stick-figure
+description: 아이디어나 질문을 졸라맨(막대 인간)이 연기하는 만화 설명 영상(HTML·SVG)으로 만든다. 사용자가 /stick-figure 다음에 주제를 쓰면 쓴다.
+---
+
+# 졸라맨 만화
+
+사용자가 `/stick-figure &lt;내용&gt;`을 쓰면 &lt;내용&gt;으로 세로 설명 애니메이션을 만든다.
+
+## 만드는 순서
+1) 주제를 3~5컷 이야기로 나눈다. 2) SVG로 졸라맨·배경(하늘·집·길)을 그리고, 팔·입 모양을 바꿔 연기시킨다. 3) 말풍선과 제목으로 핵심을 보여 준다.
+
+## 지킬 것
+- 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.
+- 파일 이름은 stick-figure-&lt;주제&gt;.html 로 저장하고, 다 만들면 브라우저로 여는 방법을 한 줄로 알려 준다.
+- 사실 정보가 들어가면 확실한 것만 쓰고, 애매하면 '예시'라고 표시한다.
+</div><h2>4️⃣ 분해도: <code>/breakdown</code></h2><p>제품 소개할 때 "안에 뭐가 들었는지"를 쫙 펼쳐 보여 주면 설득력이 확 올라가요.</p><div class="step"><div class="no">1</div><div class="bd"><p><b>클로드 채팅(claude.ai)에서 바로:</b> 새 채팅에 아래 문장을 붙여 넣고 보내요. 오른쪽 화면(아티팩트)에서 애니메이션이 바로 재생돼요. 주제·숫자만 바꿔 쓰면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">claude.ai 채팅창에 붙여 넣기</span>스마트폰을 층층이 분해해서 보여 주는 애니메이션을 만들어 줘. 어두운 배경에 비스듬히 누운 폰이 위아래로 쫙 벌어지며 뒷유리·카메라·무선충전 코일·메인 칩·배터리·프레임·화면 순서로 층이 나뉘고, 층마다 오른쪽에 이름표 선이 붙어. 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p><b>클로드 코드에서 한 줄 명령으로:</b> 아래 스킬 내용을 통째로 복사해 클로드 코드에 붙여 넣고 <b>"이 내용으로 ~/.claude/skills/breakdown/SKILL.md 파일을 만들어 줘"</b>라고 보내요. 그다음부터는 <code>/breakdown 원하는 주제</code>만 치면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">스킬 파일 내용 (breakdown/SKILL.md)</span>---
+name: breakdown
+description: 제품 하나를 층층이 분해해 속 부품 이름을 보여 주는 분해도 애니메이션(HTML)으로 만든다. 사용자가 /breakdown 다음에 제품 이름을 쓰면 쓴다.
+---
+
+# 분해도
+
+사용자가 `/breakdown &lt;내용&gt;`을 쓰면 &lt;내용&gt;으로 세로 설명 애니메이션을 만든다.
+
+## 만드는 순서
+1) 제품의 실제 주요 부품 5~8개를 순서대로 정한다(모르면 일반적인 구조로 쓰고 '대표 예시'라고 표시). 2) 비스듬한 층으로 그려 위아래로 벌린다. 3) 층마다 이름표 선을 붙인다.
+
+## 지킬 것
+- 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.
+- 파일 이름은 breakdown-&lt;주제&gt;.html 로 저장하고, 다 만들면 브라우저로 여는 방법을 한 줄로 알려 준다.
+- 사실 정보가 들어가면 확실한 것만 쓰고, 애매하면 '예시'라고 표시한다.
+</div><h2>5️⃣ 지도 경로: <code>/map-route</code></h2><p>"여기서 저기까지 이렇게 가요"를 말로 하면 헷갈려요. 지도 위에 선이 그려지면 끝이에요.</p><div class="step"><div class="no">1</div><div class="bd"><p><b>클로드 채팅(claude.ai)에서 바로:</b> 새 채팅에 아래 문장을 붙여 넣고 보내요. 오른쪽 화면(아티팩트)에서 애니메이션이 바로 재생돼요. 주제·숫자만 바꿔 쓰면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">claude.ai 채팅창에 붙여 넣기</span>서울역에서 남산타워까지 가는 길을 지도 위에 빨간 선이 그려지는 세로 애니메이션으로 만들어 줘. 위에 '서울역 → 남산타워' 제목 카드, 출발점과 도착점에 핀을 꽂고, 선이 3초 동안 천천히 이어지게. 건물은 연한 회색 블록, 공원은 초록색. 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p><b>클로드 코드에서 한 줄 명령으로:</b> 아래 스킬 내용을 통째로 복사해 클로드 코드에 붙여 넣고 <b>"이 내용으로 ~/.claude/skills/map-route/SKILL.md 파일을 만들어 줘"</b>라고 보내요. 그다음부터는 <code>/map-route 원하는 주제</code>만 치면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">스킬 파일 내용 (map-route/SKILL.md)</span>---
+name: map-route
+description: 출발지와 도착지 두 곳을 받아, 지도 위에 경로 선이 그려지는 애니메이션(HTML)으로 만든다. 사용자가 /map-route 다음에 'A에서 B'를 쓰면 쓴다.
+---
+
+# 지도 경로
+
+사용자가 `/map-route &lt;내용&gt;`을 쓰면 &lt;내용&gt;으로 세로 설명 애니메이션을 만든다.
+
+## 만드는 순서
+1) 출발·도착 장소 이름을 제목 카드에 쓴다. 2) 실제 지도 데이터가 필요하면 Leaflet + OpenStreetMap을 쓰고, 아니면 단순한 블록 지도 그림으로 만든다. 3) 경로 선을 천천히 그리고 끝에 도착 핀을 꽂는다.
+
+## 지킬 것
+- 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.
+- 파일 이름은 map-route-&lt;주제&gt;.html 로 저장하고, 다 만들면 브라우저로 여는 방법을 한 줄로 알려 준다.
+- 사실 정보가 들어가면 확실한 것만 쓰고, 애매하면 '예시'라고 표시한다.
+</div><details><summary>상황별 바로 쓰는 문장 3개</summary><p>· 우리 가게 위치 안내: "OO역 2번 출구에서 우리 가게까지"<br>· 여행 동선: "제주공항 → 협재해수욕장 → 성산일출봉 순서로"<br>· 출근길 비교: "집에서 회사까지 버스 경로와 지하철 경로를 두 색으로"</p></details><h2>6️⃣ 그래프: <code>/graph</code></h2><p>발표 자료 속 숫자, 막대가 저절로 올라가면 보는 사람 눈이 따라와요.</p><div class="step"><div class="no">1</div><div class="bd"><p><b>클로드 채팅(claude.ai)에서 바로:</b> 새 채팅에 아래 문장을 붙여 넣고 보내요. 오른쪽 화면(아티팩트)에서 애니메이션이 바로 재생돼요. 주제·숫자만 바꿔 쓰면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">claude.ai 채팅창에 붙여 넣기</span>아래 숫자로 막대가 하나씩 저절로 올라가는 그래프 애니메이션을 만들어 줘. 어두운 배경, 제목 '내 영상 조회수 · 최근 30일', 틱톡 46K · 유튜브 69K · 인스타 86K, 막대 아래 플랫폼 이름, 마지막에 '총 201K' 알약. 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p><b>클로드 코드에서 한 줄 명령으로:</b> 아래 스킬 내용을 통째로 복사해 클로드 코드에 붙여 넣고 <b>"이 내용으로 ~/.claude/skills/graph/SKILL.md 파일을 만들어 줘"</b>라고 보내요. 그다음부터는 <code>/graph 원하는 주제</code>만 치면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">스킬 파일 내용 (graph/SKILL.md)</span>---
+name: graph
+description: 사용자가 준 숫자를 막대·선 그래프가 저절로 그려지는 애니메이션(HTML)으로 만든다. 사용자가 /graph 다음에 숫자를 쓰면 쓴다.
+---
+
+# 그래프
+
+사용자가 `/graph &lt;내용&gt;`을 쓰면 &lt;내용&gt;으로 세로 설명 애니메이션을 만든다.
+
+## 만드는 순서
+1) 사용자가 준 숫자와 이름을 그대로 쓴다(숫자를 지어내지 않는다). 2) 막대가 하나씩 0에서 올라가며 숫자가 같이 올라간다. 3) 마지막에 합계나 핵심 한 줄을 띄운다.
+
+## 지킬 것
+- 결과물은 HTML 파일 하나(외부 파일 없이, 필요한 라이브러리는 CDN)로 만들어. 화면 비율은 세로 9:16(1080×1920 기준), 열자마자 자동 재생되고 15~25초 뒤 처음부터 반복돼. 글자는 한국어, 크게(제목 60px 이상), 배경과 대비가 분명하게. 장면마다 0.5~1초 안에 무언가 움직이게 하고, 마지막 2초는 핵심 한 줄을 크게 보여 줘.
+- 파일 이름은 graph-&lt;주제&gt;.html 로 저장하고, 다 만들면 브라우저로 여는 방법을 한 줄로 알려 준다.
+- 사실 정보가 들어가면 확실한 것만 쓰고, 애매하면 '예시'라고 표시한다.
+</div><h2>🎥 영상 파일로 저장하기</h2><p>애니메이션은 브라우저에서 재생돼요. 릴스·발표에 넣으려면 화면을 녹화하면 돼요.</p><div class="step"><div class="no">1</div><div class="bd"><p>HTML 파일을 크롬으로 열고, 창을 세로로 길게 맞춰요(또는 F12 → 기기 모드에서 9:16 화면 선택).</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p><b>윈도우:</b> <code>Win + Alt + R</code>(Xbox Game Bar 녹화) / <b>맥:</b> <code>Cmd + Shift + 5</code> → 선택 부분 녹화.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>한 바퀴 재생되면 녹화를 멈춰요. 저장된 영상을 휴대폰으로 옮겨 쓰면 돼요.</p></div></div><details><summary>안 될 때</summary><p>윈도우에서 Win+Alt+R이 안 되면 <b>설정 → 게임 → Xbox Game Bar</b>를 켜 주세요. 데스크톱 화면에서는 녹화가 안 될 수 있으니 크롬 창을 먼저 클릭한 다음 눌러요.</p></details><div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>편집 프로그램 없이 한 줄로 설명 애니메이션 6종</b>을 만들 수 있어요. 다음엔 내 발표 주제나 가게 소개로 바꿔서 만들어 보세요!</p></div></div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>AI가 만든 설명에 들어간 사실·숫자는 꼭 한 번 확인하세요. 메뉴 이름과 요금제 조건은 2026-12-20 기준이에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
