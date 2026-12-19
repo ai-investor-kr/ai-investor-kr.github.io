@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>직장인 클로드, 켜 둘 5가지 순서 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>직장인 클로드, <em>이 5개</em>만 켜 두세요</h1>
+  <p class="pin">📌 채팅만 쓰던 클로드를 10분 세팅으로 ‘먼저 챙기는 비서’로 바꿔요.</p>
+  <p class="intro">영상에서 소개한 다섯 가지(스킬 → 예약 작업 → 아티팩트 → 플러그인 → 크롬 확장)를 켜는 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-20 기준</span><span>클로드 데스크톱 앱 + 크롬</span><span>전부 해도 30분 안팎</span><span>일부 기능은 유료 요금제</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> PC용 <b>클로드 데스크톱 앱</b>(claude.ai에서 내려받기)과 크롬 브라우저에서 해요. 폰 앱에는 없는 메뉴가 있어요.</li><li><b>범위:</b> 일부 기능(예약 작업·크롬 확장 등)은 <b>유료 요금제</b>에서만 보이거나 순서대로 열리고 있어요. 메뉴가 안 보이면 요금제와 앱 업데이트부터 확인하세요. 메뉴 이름은 버전에 따라 조금 다를 수 있어요.</li><li><b>처음이면:</b> 1번 스킬(주간 보고 양식)부터 해 보세요. 10분이면 효과가 바로 보여요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>클로드 채팅창에 아래 문장을 그대로 붙여 넣어 보세요. 내 주간 보고 양식을 먼저 물어보고, 그걸 <b>스킬</b>로 저장할 수 있게 정리해 줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 채팅창에 붙여 넣기</span>내 주간 보고 양식을 스킬로 만들고 싶어. 먼저 나한테 질문 5개만 해 줘(누구에게 보내는지, 항목 순서, 길이, 말투, 꼭 넣을 숫자). 답을 받으면 '스킬 이름 / 언제 쓰는지 / 지시문' 형식으로 정리해 줘.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>켜는 것</th><th>이럴 때</th><th>시간</th></tr><tr><td>1</td><td>스킬</td><td>매번 같은 양식(주간 보고·회의록)을 또 설명할 때</td><td>10분</td></tr><tr><td>2</td><td>예약 작업</td><td>매일 아침 메일·일정 정리를 받고 싶을 때</td><td>5분</td></tr><tr><td>3</td><td>아티팩트</td><td>표·보드 같은 “돌아가는 도구”가 필요할 때</td><td>3분</td></tr><tr><td>4</td><td>플러그인</td><td>노션·슬랙·캘린더를 클로드에 연결할 때</td><td>5분</td></tr><tr><td>5</td><td>크롬 확장</td><td>폼 입력·예약처럼 웹에서 클릭이 많을 때</td><td>5분</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 영상 순서 그대로 1 → 5. 앞에서 만든 스킬을 예약 작업·크롬 확장에서도 그대로 써먹을 수 있어서 이 순서가 제일 편해요.</p></div></div><h2>1️⃣ 스킬: 일하는 방식을 한 번만 가르치기</h2><p>“주간 보고는 이 순서로, 이 말투로”를 매번 설명하고 계셨다면, 그 설명을 <b>스킬</b>로 저장해 두면 돼요. 다음부턴 “주간 보고 써 줘” 한마디면 같은 모양으로 나와요.</p><div class="step"><div class="no">1</div><div class="bd"><p>데스크톱 앱 왼쪽 아래 <b>내 이름 → 설정</b>을 열고, <b>Customize(사용자 지정)</b> 아래 <b>Skills(스킬)</b>로 들어가요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p><b>새 스킬 만들기</b>를 누르고 이름(예: weekly-report), 설명(언제 쓰는지), 지시문(양식)을 채워요. 위의 ‘바로 해 보기’ 결과를 그대로 붙이면 돼요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>저장한 뒤 새 채팅에서 <b>“이번 주 주간 보고 써 줘”</b>라고 해 보세요. 답 위에 스킬을 쓰고 있다는 표시가 보이면 성공이에요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">스킬 지시문에 붙여 넣기(예시, 내 양식으로 바꾸기)</span>주간 보고를 쓸 때는 항상 이 순서로 쓴다.
+1) 이번 주 한 일(숫자 포함, 3줄 이내)
+2) 다음 주 할 일(마감일 포함)
+3) 이슈·도움 필요한 것
+말투: 보고서체, 한 줄에 한 가지.
+표가 어울리면 표로 정리한다.</div><div class="callout info"><div class="ic">📎</div><div class="bd"><p><b>엑셀·PPT·워드·PDF 스킬</b>은 처음부터 들어 있어요. “이 표를 엑셀 파일로 만들어 줘”, “이 내용으로 PPT 5장 만들어 줘”라고 하면 파일로 받아요.</p></div></div><details><summary>안 될 때</summary><p>스킬 메뉴가 없으면 설정의 <b>기능(Capabilities)</b>에서 코드 실행·파일 만들기 관련 항목을 켜야 보이는 경우가 있어요. 앱도 최신 버전으로 업데이트해 주세요.</p></details><h2>2️⃣ 예약 작업: 매일 아침 브리핑을 먼저 받기</h2><p>출근해서 메일함·캘린더를 하나씩 여는 대신, 클로드가 정해진 시각에 정리해서 먼저 보내 주게 하는 거예요.</p><div class="step"><div class="no">1</div><div class="bd"><p>먼저 4번처럼 <b>지메일·구글 캘린더 커넥터</b>를 연결해 두세요. 그래야 메일과 일정을 읽을 수 있어요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>데스크톱 앱에서 <b>예약 작업(Scheduled tasks)</b> 메뉴 → <b>새 예약 작업</b>을 눌러요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>이름, 할 일(아래 문장), 반복 <b>매일</b>, 시각 <b>오전 8:00</b>을 정하고 저장해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">예약 작업 '할 일' 칸에 붙여 넣기</span>오늘 받은 메일 중 내가 답장해야 할 것만 골라 3줄로 요약하고, 오늘 캘린더 일정을 시간순으로 정리해 줘. 맨 위에 오늘 꼭 할 일 3개를 적어 줘.</div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>예약 작업이 돌아가는 방식(앱을 켜 둬야 하는지, 노트북을 덮어도 되는지)은 요금제와 앱 버전에 따라 달라요. 첫날 아침에 실제로 도착했는지 꼭 확인하세요.</p></div></div><h2>3️⃣ 아티팩트: 채팅 옆에 진짜 돌아가는 도구</h2><p>답을 글로만 받는 게 아니라, 채팅 옆 창에 <b>눌러지는 표·보드·계산기</b>를 만들어 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>설정 → 기능에서 <b>아티팩트</b>가 켜져 있는지 확인해요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>채팅에 아래 문장을 넣으면 오른쪽에 팀 업무 보드가 떠요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 채팅창에 붙여 넣기</span>우리 팀 업무 보드를 아티팩트로 만들어 줘. '할 일 / 진행 중 / 완료' 세 칸이고, 카드를 추가하고 칸 사이로 옮길 수 있게 해 줘. 카드에는 담당자와 마감일을 넣을 수 있게.</div><div class="step"><div class="no">3</div><div class="bd"><p>오른쪽 위 <b>공유(Publish/Share)</b>를 누르면 링크가 생겨요. 이 링크를 팀원에게 보내면 같이 볼 수 있어요.</p></div></div><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>“회의 안건 타이머를 만들어 줘. 안건마다 시간 정하고 시작 누르면 줄어들게.”</li><li>“이 엑셀 붙여 넣은 데이터로 월별 매출 그래프 대시보드 만들어 줘.”</li><li>“연차 계산기 만들어 줘. 입사일 넣으면 남은 연차가 나오게.”</li></ul></details><h2>4️⃣ 플러그인: 스킬 + 커넥터를 한 번에</h2><p>플러그인은 특정 일(예: 생산성, 마케팅)에 맞는 <b>스킬과 앱 연결(커넥터)을 묶어 둔 꾸러미</b>예요. 하나씩 찾아 설치할 필요가 없어요.</p><div class="step"><div class="no">1</div><div class="bd"><p>설정 → Customize의 <b>Plugins(플러그인)</b>로 들어가요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>검색창에 <b>내가 쓰는 툴 이름</b>(notion, slack, calendar 등)을 넣고, 맞는 플러그인 옆 <b>추가</b>를 눌러요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>처음 한 번 그 서비스에 <b>로그인·권한 허용</b>을 하면 끝이에요. 이후엔 채팅에서 “노션에 오늘 회의록 정리해서 올려 줘”처럼 바로 써요.</p></div></div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>회사 계정(노션·슬랙)은 관리자가 외부 앱 연결을 막아 둔 경우가 있어요. 회사 보안 규칙을 먼저 확인하세요.</p></div></div><h2>5️⃣ 크롬 확장: 보는 페이지에서 클릭·입력까지</h2><p>클로드가 내가 보고 있는 크롬 페이지를 같이 보고, <b>클릭하고 칸을 채우는 일</b>까지 해 줘요. 반복 입력하는 폼, 예약 잡기에 특히 편해요.</p><div class="step"><div class="no">1</div><div class="bd"><p>크롬 웹 스토어에서 <b>Claude</b>(제작: Anthropic) 확장 프로그램을 찾아 <b>Chrome에 추가</b>를 눌러요. 이름이 비슷한 다른 확장은 설치하지 마세요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>크롬 오른쪽 위 확장 아이콘에서 클로드를 열고 내 계정으로 로그인해요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>작업할 페이지를 연 상태에서 아래처럼 부탁해 보세요. 결제·삭제처럼 되돌리기 어려운 버튼은 누르기 전에 꼭 직접 확인하세요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">크롬 확장 클로드에게 말하기</span>지금 열린 예약 페이지에서 금요일 오후 2시 회의실을 찾아서 이름 칸에 내 이름을 넣어 줘. 마지막 '예약하기' 버튼은 누르기 전에 나한테 먼저 물어봐 줘.</div><div class="say bad">❌ “알아서 다 해 줘”</div><div class="say good">✅ “○○ 페이지에서 △△ 칸에 □□를 넣고, 마지막 버튼은 나한테 물어봐 줘”</div><h2>🎉 여기까지 하면</h2><p>양식은 스킬이, 아침 정리는 예약 작업이, 팀 공유는 아티팩트가, 앱 연결은 플러그인이, 웹 입력은 크롬 확장이 맡아요. 클로드가 <b>대답만 하는 챗봇에서 일을 먼저 챙기는 비서</b>가 된 거예요. 다음엔 1번에서 만든 스킬을 2번 예약 작업에 연결해 “매주 금요일 오후 4시에 주간 보고 초안 써 줘”를 걸어 보세요.</p>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

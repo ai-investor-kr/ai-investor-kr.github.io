@@ -64,6 +64,13 @@
   .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
   .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
   footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
 </style>
 </head>
 <body>
@@ -73,7 +80,7 @@
   <h1>AI INVESTOR<br><em>자료 모음</em></h1>
   <p class="pin">📌 릴스에서 소개한 자료를 전부 모았어요. 보고 싶은 자료를 눌러 주세요.</p>
   <p class="intro">최신 자료가 맨 위에 있어요. 휴대폰에서 안 열리면 오른쪽 위 ··· → 브라우저에서 열기를 눌러 주세요.</p>
-  <div class="meta"><span>자료 31개</span><span>무료</span></div>
+  <div class="meta"><span>자료 35개</span><span>무료</span></div>
 
   
   <style>
@@ -84,6 +91,10 @@
   </style>
   <div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>DM이 안 왔나요?</b> 인스타에서 <b>@ai_investor_kr</b>을 팔로우하고 DM으로 <b>자료</b> 한 단어만 보내 주세요. 이 페이지 링크를 바로 보내 드려요.</p></div></div>
   <h2>📦 자료 모음 (최신순)</h2>
+  <a class="kit-row" href="./r-20261220-slides5/"><span class="kit-date">12.20</span><span class="kit-title">클로드 디자이너급 발표 자료 스킬 5개</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261220-floorplan/"><span class="kit-date">12.20</span><span class="kit-title">평면도 사진 → 클로드 3D 집 세팅법</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261220-claude-setup5/"><span class="kit-date">12.20</span><span class="kit-title">직장인 클로드, 켜 둘 5가지 순서</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261220-adshot/"><span class="kit-date">12.20</span><span class="kit-title">폰 사진 → 광고 컷 챗지피티 프롬프트 5개</span><span class="kit-go">→</span></a>
   <a class="kit-row" href="./r-20261219-jellykit/"><span class="kit-date">12.19</span><span class="kit-title">무료 도구 540개 젤리킷 사용법</span><span class="kit-go">→</span></a>
   <a class="kit-row" href="./r-20261219-excel-dashboard/"><span class="kit-date">12.19</span><span class="kit-title">엑셀에 클로드 붙여 대시보드 만들기</span><span class="kit-go">→</span></a>
   <a class="kit-row" href="./r-20261219-duet/"><span class="kit-date">12.19</span><span class="kit-title">클로드 새 앱 듀엣, 시작법과 맡기기 좋은 일</span><span class="kit-go">→</span></a>
@@ -134,6 +145,10 @@
   <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
   <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
 </main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
 <script>
 function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
 </script>

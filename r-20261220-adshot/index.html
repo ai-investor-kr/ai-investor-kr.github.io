@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>폰 사진 → 광고 컷 챗지피티 프롬프트 5개 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>폰 사진 한 장이 <em>광고 컷 5종</em>으로</h1>
+  <p class="pin">📌 사진 첨부 + 복붙 한 번이면 스튜디오 사진부터 360도 컷까지.</p>
+  <p class="intro">바로 해 보기 → 한 장 요약 → 프롬프트 5개 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-20 기준</span><span>챗지피티 (무료도 가능)</span><span>약 5분</span><span>제품 모양은 그대로 두기</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 챗지피티 앱이나 chatgpt.com 대화창이에요. 사진을 <b>+ 버튼(첨부)</b>으로 올리고 아래 문장을 붙여 넣으면 돼요.</li><li><b>준비물:</b> 제품이 잘 보이게 폰으로 찍은 사진 한 장이면 충분해요. 흔들리지만 않으면 배경이 지저분해도 괜찮아요.</li><li><b>처음이면:</b> ⚡ 바로 해 보기 → ① 쇼케이스부터 하세요. 감이 오면 나머지 네 개는 금방이에요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>폰으로 찍은 제품 사진을 챗지피티에 첨부하고, 아래 문장을 그대로 붙여 넣으세요. 스튜디오에서 찍은 것 같은 사진이 나와요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">사진 첨부 후 챗지피티 대화창에 붙여 넣기</span>첨부한 사진 속 제품으로 스튜디오 제품 사진을 만들어 줘. 사진 속 제품의 모양·색·글자·로고는 절대 바꾸지 말고 그대로 살려 줘. 배경은 깨끗한 베이지 단색, 둥근 받침대, 부드러운 조명. 세로 4:5.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>프롬프트</th><th>이럴 때</th><th>시간</th></tr><tr><td>1</td><td>/showcase</td><td>상세페이지 대표 사진</td><td>1분</td></tr><tr><td>2</td><td>/meta ads</td><td>인스타·페북 광고 이미지</td><td>1분</td></tr><tr><td>3</td><td>/3d billboard</td><td>눈길 끄는 홍보용 장면</td><td>1분</td></tr><tr><td>4</td><td>/lifestyle shot</td><td>후기·피드용 일상 컷</td><td>2분</td></tr><tr><td>5</td><td>/360 view</td><td>여러 각도 상세 컷</td><td>2분</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> ① 쇼케이스로 깨끗한 대표 사진을 먼저 만들고, 그 사진을 다시 첨부해서 ②~⑤를 돌리면 결과가 더 깔끔해요.</p></div></div><div class="callout info"><div class="ic">ℹ️</div><div class="bd"><p><b>/showcase 같은 이름은 뭐예요?</b> 챗지피티에 정해진 명령어가 있는 건 아니에요. 문장 맨 위에 이름표처럼 붙여 두면, 같은 대화에서 "이번엔 /360 view로"처럼 짧게 다시 부르기 쉬워요. 아래 문장을 통째로 붙여 넣으면 돼요.</p></div></div><h2>1️⃣ 쇼케이스: 막 찍은 사진을 스튜디오 컷으로</h2><p>화장실·책상 위에서 대충 찍은 사진, 배경 때문에 싸 보이죠. 배경만 스튜디오처럼 바꿔도 같은 제품이 확 달라 보여요.</p><div class="step"><div class="no">1</div><div class="bd"><p>챗지피티 대화창 왼쪽 아래 <b>+</b> 버튼 → <b>사진</b>에서 제품 사진을 골라요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>아래 문장을 붙여 넣고 보내요. 1분쯤 지나면 새 사진이 나와요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>사진을 눌러 크게 보고, 오른쪽 위 <b>다운로드</b>(폰은 길게 눌러 저장)로 저장해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">사진 첨부 후 붙여 넣기</span>/showcase
+첨부한 사진 속 제품으로 스튜디오 제품 사진을 만들어 줘. 사진 속 제품의 모양·색·글자·로고는 절대 바꾸지 말고 그대로 살려 줘. 배경은 깨끗한 베이지 단색, 제품 아래 둥근 돌 받침대, 옆에 초록 잎 두세 장, 위쪽에서 부드러운 조명, 바닥에 은은한 그림자. 세로 4:5 비율, 광고 사진처럼 선명하게.</div><div class="say bad"><b>❌</b> 예쁘게 바꿔 줘</div><div class="say good"><b>✅</b> 배경·받침대·조명·비율을 정해 주고, 제품은 그대로 두라고 말하기</div><details><summary>안 될 때</summary><p><b>제품 글자가 뭉개지면:</b> "라벨 글자를 원본 사진과 똑같이 다시 그려 줘"라고 한 번 더 말해요. <b>제품 모양이 바뀌면:</b> 사진을 더 가까이, 정면에서 다시 찍어 올려요.</p></details><h2>2️⃣ 메타 애즈: 인스타 광고로 바로 쓰는 이미지</h2><p>광고는 피드를 넘기다 0.5초 안에 멈추게 해야 해요. 정사각형, 큰 제품, 짧은 문구가 기본이에요.</p><div class="step"><div class="no">1</div><div class="bd"><p>① 쇼케이스로 만든 사진(없으면 원본)을 첨부해요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>아래 문장에서 <b>[광고 문구]</b>만 내 문구로 바꿔서 보내요. 예: "건조함 끝", "오늘만 1+1".</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>아래 20%를 비워 두라고 한 건 인스타 광고의 버튼·글자가 그 자리를 덮기 때문이에요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">사진 첨부 후 붙여 넣기</span>/meta ads
+첨부한 사진 속 제품으로 인스타그램 피드 광고 이미지를 만들어 줘. 사진 속 제품의 모양·색·글자·로고는 절대 바꾸지 말고 그대로 살려 줘. 1:1 정사각형, 제품을 가운데 크게, 배경은 제품 색과 어울리는 파스텔 그라데이션. 위쪽에 짧은 한국어 문구 "[광고 문구, 10자 이내]"를 굵게 넣고, 아래쪽 20%는 비워 둬(버튼 자리). 첫눈에 멈추게 대비를 세게.</div><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>"문구 없이 제품만 크게 한 장 더"</li><li>"배경을 진한 남색으로 바꿔서 고급스럽게"</li><li>"같은 구도로 세로 9:16 스토리용도 만들어 줘"</li></ul></details><h2>3️⃣ 3D 빌보드: 우리 제품을 도심 광고판에</h2><p>실제로 광고판을 사지 않아도, "큰 브랜드 같아 보이는" 홍보 장면을 만들 수 있어요. 오픈·신상 공지에 좋아요.</p><div class="step"><div class="no">1</div><div class="bd"><p>제품 사진을 첨부하고 <b>[내 가게 이름]</b>을 바꿔서 보내요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>광고판 글자가 틀리면 "광고판 글자를 [정확한 이름]으로만 다시"라고 고쳐 달라고 해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">사진 첨부 후 붙여 넣기</span>/3d billboard
+첨부한 사진 속 제품이 도심 빌딩 외벽의 대형 광고판에 걸린 장면을 만들어 줘. 사진 속 제품의 모양·색·글자·로고는 절대 바꾸지 말고 그대로 살려 줘. 저녁 하늘, 거리에서 올려다보는 각도, 광고판 안에서 제품이 살짝 튀어나와 보이는 입체 효과, 광고판에 브랜드 이름 "[내 가게 이름]". 세로 9:16.</div><h2>4️⃣ 라이프스타일 샷: 일상에서 찍은 듯한 연출 컷</h2><p>스튜디오 사진만 있으면 광고 티가 나요. 집·카페에서 쓰는 장면이 섞여야 "나도 쓰고 싶다"가 돼요.</p><div class="step"><div class="no">1</div><div class="bd"><p>제품 사진을 첨부하고 아래 문장을 보내요. 장소 세 곳은 내 제품에 맞게 바꿔도 돼요(예: 캠핑 테이블, 사무실 책상).</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">사진 첨부 후 붙여 넣기</span>/lifestyle shot
+첨부한 사진 속 제품이 실제 생활 속에 놓인 자연스러운 사진을 3장 만들어 줘. 사진 속 제품의 모양·색·글자·로고는 절대 바꾸지 말고 그대로 살려 줘. ① 아침 햇살이 드는 침대 옆 협탁 ② 카페 테이블 위 커피잔 옆 ③ 욕실 선반 위 작은 화분 옆. 폰으로 찍은 듯 자연스럽게, 과하게 꾸미지 말고, 사람 얼굴은 나오지 않게.</div><details><summary>주의</summary><p>실제 후기처럼 꾸며서 "고객 사진"이라고 올리면 안 돼요. 연출 컷은 연출 컷으로만 써 주세요.</p></details><h2>5️⃣ 360 뷰: 여러 각도 컷을 한 번에</h2><p>상세페이지에서 "옆은? 뒤는?" 궁금한 걸 사진 기사 없이 해결해요. 같은 배경·조명으로 맞춰야 깔끔해요.</p><div class="step"><div class="no">1</div><div class="bd"><p>가장 깨끗한 제품 사진(① 결과 추천)을 첨부하고 아래 문장을 보내요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>한 장에 6칸으로 나와요. 칸마다 따로 필요하면 "정면 컷만 크게 다시"처럼 하나씩 요청해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">사진 첨부 후 붙여 넣기</span>/360 view
+첨부한 사진 속 제품을 전문 사진 기사가 한 바퀴 돌면서 찍은 것처럼 여러 각도 사진을 만들어 줘. 사진 속 제품의 모양·색·글자·로고는 절대 바꾸지 말고 그대로 살려 줘. 정면, 옆면, 뒷면, 위에서 내려다본 컷, 45도 컷, 라벨 확대 컷 6장을 같은 베이지 배경·같은 조명으로, 2행 3열 한 장에 정리해 줘.</div><details><summary>안 될 때</summary><p>뒷면처럼 원본 사진에 안 보이는 부분은 AI가 상상해서 그려요. 실제 제품과 다르면 그 칸은 쓰지 말고, 실제 뒷면 사진을 한 장 더 찍어 같이 첨부하세요.</p></details><div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 폰 사진 한 장으로 <b>대표 사진·광고 이미지·홍보 장면·일상 컷·여러 각도 컷</b>까지 다 만든 거예요. 다음엔 신상 하나 골라서 상세페이지 전체를 이 다섯 장으로 채워 보세요!</p></div></div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>AI가 만든 사진은 실제와 조금 다를 수 있어요. 판매 페이지에 쓸 땐 색·크기가 실제 제품과 같은지 꼭 확인하세요. 챗지피티 이미지 생성은 무료 사용량 제한이 있어요. 2026-12-20 기준으로 정리했어요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

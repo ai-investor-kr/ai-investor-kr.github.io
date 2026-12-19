@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>평면도 사진 → 클로드 3D 집 세팅법 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>평면도 사진 한 장이 <em>3D 집</em>으로</h1>
+  <p class="pin">📌 평면도 사진만 올리면 클로드가 걸어 다닐 수 있는 3D 집을 만들어 줘요.</p>
+  <p class="intro">바로 해 보기 → 한 장 요약 → 3D 집 만들기 → 스케치업 파일 → 실사 렌더 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-20 기준</span><span>클로드 계정 필요</span><span>약 10분</span><span>치수는 실제 도면 확인</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 클로드(claude.ai 웹이나 앱) 채팅창이에요. 따로 프로그램을 깔 필요 없어요.</li><li><b>무엇을 올리나:</b> 평면도 사진 한 장이면 돼요. 부동산 앱에서 저장한 평면도 이미지, 분양 안내문 사진, 종이에 대충 그린 그림도 돼요.</li><li><b>처음이면:</b> 3D 집 만들기(1번)만 먼저 해 보세요. 스케치업·힉스필드 연결은 그다음이에요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>클로드 채팅창에서 <b>+ (파일 추가)</b>로 평면도 사진을 올리고, 아래 문장을 붙여 넣으세요. 채팅창 오른쪽에 걸어 다닐 수 있는 3D 집이 만들어져요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 채팅창에 사진과 함께 붙여 넣기</span>첨부한 평면도를 보고, 방마다 가구까지 넣은, 안에서 걸어 다닐 수 있는 3D 집 모델로 만들어 줘. 방 이름(거실·주방·안방·작은방·욕실)과 위치는 평면도 그대로 지키고, 키보드(WASD)로 걷고 마우스로 둘러볼 수 있게 해 줘. 전체를 위에서 보는 버튼도 넣어 줘.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>평면도 사진 올리고 3D 집 만들기</td><td>2~3분</td><td>이사 갈 집 감 잡기</td></tr><tr><td>2</td><td>스케치업 커넥터 연결 → .skp 파일 받기</td><td>5분</td><td>치수·벽을 직접 고치고 싶을 때</td></tr><tr><td>3</td><td>힉스필드 커넥터 연결 → 거실 실사 렌더</td><td>5분</td><td>인테리어 분위기 미리 보기</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1번으로 집을 만들고 → 우리 집 가구 크기를 넣어 배치를 해 본 다음 → 마음에 들면 2·3번으로 넘어가세요.</p></div></div><h2>1️⃣ 3D 집 만들기: 평면도 사진 한 장으로</h2><p>평면도만 보면 "거실이 넓은 건가?", "침대 놓으면 꽉 차나?" 감이 안 오죠. 클로드한테 사진을 주면 방마다 가구까지 들어간 3D 집을 채팅창 안에 바로 만들어 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>claude.ai 에 들어가 새 채팅을 열어요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>입력창 왼쪽 <b>+</b> 버튼 → <b>파일 추가</b>로 평면도 사진을 올려요. 글자(방 이름·치수)가 잘 보이게 찍힌 사진일수록 정확해요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>위 ⚡ 문장을 붙여 넣고 보내요. 잠시 기다리면 오른쪽에 3D 화면(아티팩트)이 떠요.</p></div></div><div class="step"><div class="no">4</div><div class="bd"><p>화면을 한 번 클릭한 다음 키보드 <b>W·A·S·D</b>로 걸어 다니고, 마우스를 끌어서 둘러봐요. 위에서 보기 버튼이 있으면 전체 모습도 확인해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">손으로 그린 그림일 때</span>첨부한 사진은 종이에 대충 그린 집 그림이야. 선이 삐뚤어도 방 구분을 알아서 정리해서, 가구까지 넣은 3D 집으로 만들어 줘. 애매한 부분은 네가 판단한 내용을 먼저 짧게 알려 줘.</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">우리 집 가구 넣어 보기</span>우리 가족이 가진 가구 크기야: 소파 가로 220cm, 침대 퀸(160×200cm), 식탁 4인용(140×80cm). 이 3D 집에 넣어 보고, 동선이 막히는 곳이 있으면 알려 줘.</div><details><summary>안 될 때</summary><p><b>3D 화면이 안 뜨면:</b> "아티팩트로 보여 줘"라고 한 번 더 말해 보세요. <b>방 위치가 틀리면:</b> "안방은 오른쪽 아래야"처럼 틀린 곳만 짚어서 고쳐 달라고 하면 돼요. <b>너무 흐린 사진:</b> 평면도를 화면에 꽉 차게 다시 찍어 올려 주세요.</p></details><h2>2️⃣ 스케치업 연결: 진짜 3D 파일(.skp) 받기</h2><p>채팅창 3D 집은 보기용이에요. 벽 두께·치수를 직접 고치거나 업체에 보여 줄 파일이 필요하면 스케치업(3D 설계 프로그램) 커넥터를 붙이면 돼요. 영상 원본에서는 이런 3D 파일을 건축가에게 맡기면 수천 달러 받는 종류라고 소개했어요.</p><div class="step"><div class="no">1</div><div class="bd"><p>클로드 왼쪽 아래 내 이름 → <b>설정(맞춤 설정)</b> → <b>커넥터</b>로 가요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>커넥터 목록에서 <b>Trimble SketchUp</b>을 찾아 <b>연결(Add to Claude)</b>을 눌러요. 스케치업 계정 로그인이 필요할 수 있어요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>1번에서 만든 채팅으로 돌아와 아래 문장을 보내요. <b>House.skp</b> 같은 파일이 나오면 내려받아 스케치업에서 열어요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">같은 채팅에 이어서 보내기</span>방금 만든 집을 스케치업에서 열어 고칠 수 있는 스케치업 모델로 만들어 줘. 벽·문·창문·바닥을 각각 따로 고칠 수 있게 나눠 줘.</div><details><summary>안 될 때</summary><p>커넥터 목록에 SketchUp이 안 보이면 검색창에 "SketchUp"을 쳐 보세요. 계정·요금제에 따라 커넥터 사용 조건이 다를 수 있으니 연결 화면 안내를 확인하세요.</p></details><h2>3️⃣ 보너스: 힉스필드 연결로 거실 실사 렌더</h2><p>3D 집은 장난감 같은 느낌이라 실제 분위기는 감이 덜 와요. 이미지 생성 서비스 힉스필드 커넥터를 붙이면 거실을 실제 사진처럼 뽑아 볼 수 있어요.</p><div class="step"><div class="no">1</div><div class="bd"><p>같은 방법으로 <b>설정 → 커넥터</b>에서 <b>Higgsfield AI</b>를 연결해요. 힉스필드는 별도 계정과 크레딧이 필요해요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>채팅에서 아래 문장을 보내요. 바닥·소파 색 같은 부분은 원하는 대로 바꿔 쓰세요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">같은 채팅에 이어서 보내기</span>@Higgsfield 이 집의 거실을 실제 사진처럼 보이는 인테리어 렌더로 만들어 줘. 낮 햇빛, 따뜻한 원목 바닥, 밝은 소파.</div><div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>평면도 한 장으로 3D 집 → 고칠 수 있는 설계 파일 → 실사 인테리어 미리보기</b>까지 해낸 거예요. 이사 전에 가구 배치를 미리 해 보세요!</p></div></div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>클로드가 만든 3D 집은 사진을 보고 추정한 모델이라 실제 치수와 다를 수 있어요. 공사·계약 판단은 실제 도면과 전문가 확인을 거치세요. 메뉴 이름·커넥터는 2026-12-20 기준이에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

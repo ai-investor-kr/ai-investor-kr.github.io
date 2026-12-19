@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 디자이너급 발표 자료 스킬 5개 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드 스킬 <em>5개</em>로 디자이너급 발표 자료</h1>
+  <p class="pin">📌 뻔한 템플릿 대신, 고칠 수 있는 디자이너급 PPT를 받아요.</p>
+  <p class="intro">영상에서 소개한 다섯 스킬(프론트엔드 슬라이즈 → UI UX 프로 맥스 → 임페커블 → 휴머나이저 → PPTX)을 쓰는 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-20 기준</span><span>클로드 코드 필요</span><span>설치 10분 안팎</span><span>①~④ 공개 스킬 · ⑤ 공식</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 다섯 개 모두 <b>클로드 코드</b>(터미널이나 데스크톱 앱의 Code 탭)에서 설치해요. 설치한 뒤엔 “발표 자료 만들어 줘”처럼 평소 말로 부르면 돼요.</li><li><b>범위:</b> ①~④는 깃허브에 공개된 무료 스킬, ⑤는 앤트로픽(클로드 만든 회사) 공식 스킬이에요. 메뉴·명령 이름은 버전에 따라 조금 다를 수 있어요(2026-12-20 기준).</li><li><b>처음이면:</b> 시간이 없으면 ①(스타일 고르기)과 ⑤(PPTX)만 먼저 설치해도 “뻔한 템플릿”에서 바로 벗어나요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>클로드 코드에 아래 문장을 그대로 붙여 넣어 보세요. 다섯 스킬을 한 번에 설치해 달라고 부탁하는 문장이에요. 설치 중에 “허용할까요?”가 뜨면 내용을 읽고 허용하면 돼요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>아래 깃허브 스킬 5개를 내 클로드 코드에 설치해 줘. 하나씩 설치하고, 끝나면 설치된 스킬 이름 목록을 보여 줘.
+1) https://github.com/zarazhangrui/frontend-slides
+2) https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+3) https://github.com/pbakaus/impeccable
+4) https://github.com/blader/humanizer
+5) https://github.com/anthropics/skills 안의 pptx 스킬</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>스킬</th><th>하는 일</th><th>이럴 때</th></tr><tr><td>1</td><td>프론트엔드 슬라이즈</td><td>웹(HTML) 발표 자료 + 스타일 미리 보고 고르기</td><td>처음 틀을 잡을 때</td></tr><tr><td>2</td><td>UI UX 프로 맥스</td><td>색·폰트 조합·UI 스타일 정하기</td><td>색이 촌스러울 때</td></tr><tr><td>3</td><td>임페커블</td><td>간격·정렬·가독성 검사</td><td>뭔가 삐뚤빼뚤할 때</td></tr><tr><td>4</td><td>휴머나이저</td><td>AI 티 나는 표현 지우기</td><td>문장이 기계 같을 때</td></tr><tr><td>5</td><td>PPTX(앤트로픽 공식)</td><td>고칠 수 있는 파워포인트 파일로 받기</td><td>회사에 PPT로 내야 할 때</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 영상 순서 그대로 1 → 5. 틀(1) → 색·폰트(2) → 검사(3) → 문장(4) → 파일(5) 순서라 앞 단계를 다시 할 일이 없어요.</p></div></div><h2>1️⃣ 프론트엔드 슬라이즈: 스타일부터 눈으로 고르기</h2><p>“발표 자료 만들어 줘”만 하면 늘 비슷한 템플릿이 나오는 이유는, 클로드가 <b>어떤 느낌을 원하는지 모르기 때문</b>이에요. 이 스킬은 스타일 미리보기를 먼저 보여 주고 고르게 해 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>위 ‘바로 해 보기’로 설치했거나, 클로드 코드에 <b>“https://github.com/zarazhangrui/frontend-slides 스킬 설치해 줘”</b>라고 해요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>발표 내용(메모·문서)을 준비하고 아래 문장을 보내요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>스타일 미리보기가 몇 개 나오면 마음에 드는 걸 번호로 골라요. 브라우저에서 열리는 <b>HTML 파일</b>로 슬라이드가 만들어지면 성공이에요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>frontend-slides 스킬로 발표 자료 만들어 줘. 주제: [발표 주제], 대상: [누구 앞에서], 장수: 10장 안팎. 만들기 전에 스타일 미리보기를 3개 보여 주고 내가 고르게 해 줘.</div><details><summary>안 될 때</summary><p>미리보기 없이 바로 만들어 버리면 “스타일부터 보여 줘, 아직 만들지 마”라고 한 번 더 말해 주세요. 설치가 안 됐다면 “설치된 스킬 목록 보여 줘”로 이름이 있는지 확인하세요.</p></details><h2>2️⃣ UI UX 프로 맥스: 색·폰트를 정해 주는 스타일리스트</h2><p>색을 3개 넘게 쓰거나 폰트가 제각각이면 바로 “급하게 만든 자료” 티가 나요. 이 스킬이 <b>색 조합·폰트 조합·UI 스타일</b>을 한 번에 정해 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>1번에서 만든 자료를 연 채로 아래 문장을 보내요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>추천 조합(메인 색·강조 색·제목 폰트·본문 폰트)이 나오면 하나를 골라 “이걸로 전체 적용해 줘”라고 해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>ui-ux-pro-max 스킬로 이 발표 자료의 색 조합, 폰트 조합, UI 스타일을 정해 줘. 후보 2개를 이유와 함께 보여 주고, 내가 고르면 모든 슬라이드에 똑같이 적용해 줘. 색은 3개 이내로.</div><div class="say bad">❌ “예쁘게 해 줘”</div><div class="say good">✅ “회사 보고용, 신뢰감 있게, 색은 3개 이내로 조합 2개 보여 줘”</div><h2>3️⃣ 임페커블: 디자이너 눈으로 검사</h2><p>내 눈엔 괜찮아 보여도 <b>여백이 들쭉날쭉하고, 줄이 안 맞고, 글자가 작은</b> 곳이 꼭 있어요. 임페커블이 간격·정렬·가독성을 검사하고 고칠 곳을 짚어 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>색·폰트까지 적용한 뒤 아래 문장을 보내요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>검사 결과 목록(간격/정렬/가독성)이 나오면 “전부 고쳐 줘”라고 해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>impeccable 스킬로 이 발표 자료를 검사해 줘. 간격, 정렬, 가독성(글자 크기·대비) 문제를 슬라이드 번호와 함께 표로 정리하고, 내가 확인하면 한 번에 고쳐 줘.</div><h2>4️⃣ 휴머나이저: AI 티 나는 말투 지우기</h2><p>“혁신적인 솔루션”, “패러다임의 전환” 같은 말이 슬라이드에 있으면 듣는 사람이 바로 AI로 쓴 걸 알아채요. 휴머나이저는 <b>위키백과의 AI 글쓰기 판별 가이드</b>를 바탕으로 이런 표현을 찾아 지워 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>아래 문장을 보내면 AI 티 나는 표현 목록과 고친 문장이 나와요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>고친 문장이 내 말투와 다르면 “좀 더 짧고 말하듯이”처럼 한 번 더 부탁해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>humanizer 스킬로 이 발표 자료의 모든 문장을 검사해 줘. AI가 쓴 티가 나는 표현을 찾아서 원래 문장과 고친 문장을 나란히 보여 주고, 발표 대본처럼 짧고 자연스럽게 바꿔 줘.</div><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>“사내 보고용이니까 존댓말 보고서체로, 한 줄에 한 가지만.”</li><li>“투자자 발표용이니까 숫자를 앞에 두고 짧게.”</li><li>“수업 발표용이니까 친구한테 설명하듯 쉬운 말로.”</li></ul></details><h2>5️⃣ PPTX: 진짜 고칠 수 있는 파워포인트 파일로</h2><p>웹(HTML) 자료는 예쁘지만, 회사나 학교에 낼 땐 <b>파워포인트 파일</b>이 필요하죠. 앤트로픽 공식 PPTX 스킬은 글자 하나까지 직접 고칠 수 있는 <b>.pptx 파일</b>로 만들어 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>클로드 코드에서 <b>/plugin marketplace add anthropics/skills</b>를 입력하고, 이어서 <b>/plugin install document-skills@anthropic-agent-skills</b>를 입력해요(또는 ‘바로 해 보기’ 문장으로 설치).</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>완성한 자료를 열어 둔 채 아래 문장을 보내요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>폴더에 <b>.pptx 파일</b>이 생기면 파워포인트(또는 구글 슬라이드)로 열어 제목 글자를 직접 클릭해 보세요. 고쳐지면 성공이에요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>pptx 스킬로 지금까지 만든 발표 자료를 파워포인트 파일로 만들어 줘. 글자는 전부 편집할 수 있는 텍스트 상자로, 색과 폰트는 앞에서 정한 그대로. 파일 이름은 발표자료.pptx.</div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>폰트가 내 컴퓨터에 없으면 파워포인트에서 다른 글꼴로 보일 수 있어요. 회사 PC에서 열 거라면 “기본 글꼴(맑은 고딕 등)로 맞춰 줘”라고 덧붙이세요.</p></div></div><h2>🎉 여기까지 하면</h2><p>“발표 자료 만들어 줘” 한마디 대신 <b>스타일 고르기 → 색·폰트 → 검사 → 말투 → 파일</b> 다섯 단계를 거쳐, 디자이너가 만든 것 같은 자료를 <b>고칠 수 있는 PPT 파일</b>로 받게 된 거예요. 다음엔 완성한 자료를 한 번 더 임페커블로 검사하고, 발표 대본도 휴머나이저로 다듬어 보세요.</p>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
