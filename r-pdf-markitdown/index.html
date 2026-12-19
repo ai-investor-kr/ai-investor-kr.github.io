@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MarkItDown 설치 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#0E0A1E; --card:#17132A; --line:rgba(255,255,255,.10); --text:#F6F3FF; --sub:#A9A3C2;
+          --coral:#D97757; --mint:#2EE6B6; --yellow:#FFD34E; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif;
+         background-image: radial-gradient(circle at 50% -10%, rgba(139,108,255,.25), transparent 60%),
+         radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size:auto, 22px 22px; }
+  main { max-width: 680px; margin: 0 auto; padding: 28px 18px 60px; }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px;
+          padding:4px 14px; font-weight:800; font-size:13px; letter-spacing:.04em; }
+  h1 { font-size: 28px; line-height:1.3; font-weight:900; margin: 14px 0 8px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .lead { color:var(--sub); font-size:15px; line-height:1.6; margin:0 0 22px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin:14px 0; }
+  section h2 { margin:0 0 10px; font-size:18px; font-weight:800; display:flex; gap:10px; align-items:center; }
+  section h2 .n { background:var(--coral); color:#fff; border-radius:8px; padding:2px 8px; font-size:13px; }
+  p, li { font-size:15px; line-height:1.65; }
+  .copy { position:relative; background:#05070C; border:1px solid rgba(46,230,182,.25); border-radius:12px;
+          padding:14px 14px 14px; font-family: ui-monospace, Consolas, monospace; font-size:14px; white-space:pre-wrap;
+          word-break:break-word; margin:10px 0 4px; }
+  .copy button { position:absolute; top:8px; right:8px; background:var(--mint); color:#0E0A1E; border:0;
+          border-radius:8px; padding:6px 10px; font-weight:800; font-family:Pretendard, sans-serif; cursor:pointer; }
+  .note { color:var(--sub); font-size:13px; }
+  .cta { display:block; text-align:center; margin:26px 0 8px; background:var(--yellow); color:#17131F; font-weight:900;
+         text-decoration:none; padding:16px; border-radius:14px; font-size:17px; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="chip">AI TIP</span>
+  <h1>PDF를 <em>md로</em> 바꾸는 MarkItDown</h1>
+  <p class="lead">Microsoft가 공개한 무료 오픈소스입니다. 파이썬 3.10 이상이 깔려 있어야 합니다.</p>
+
+  <section><h2><span class="n">01</span>설치 (터미널·명령 프롬프트)</h2><div class="copy"><button onclick="cp(this)">복사</button>pip install &quot;markitdown[all]&quot;</div></section>
+  <section><h2><span class="n">02</span>바꾸기</h2><div class="copy"><button onclick="cp(this)">복사</button>markitdown 보고서.pdf -o 보고서.md</div><p class="note">만들어진 .md 파일을 클로드에 올립니다. 워드(.docx), 엑셀(.xlsx), 파워포인트(.pptx)도 같은 명령으로 바뀝니다.</p></section>
+  <section><h2><span class="n">03</span>터미널이 낯설면 클로드에 이렇게</h2><div class="copy"><button onclick="cp(this)">복사</button>내 컴퓨터에 markitdown을 설치하고 PDF를 md로 바꾸는 방법을 처음 하는 사람 기준으로 한 단계씩 알려줘</div><p class="note">그림, 도표, 스캔본처럼 이미지가 중요한 파일은 글자만 남기면 내용이 빠집니다. 그런 파일은 PDF 그대로 올리세요.</p></section>
+  <!-- 섹션 하나:
+  <section><h2><span class="n">01</span>제목</h2><p>설명</p>
+    <div class="copy"><button onclick="cp(this)">복사</button>복사할 프롬프트나 명령</div>
+    <p class="note">주의할 점</p></section>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">AI 인사이트 공유방 들어가기 →</a>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const t=b.parentElement.innerText.replace(/^복사(됨)?\n?/, '');navigator.clipboard.writeText(t.trim());b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

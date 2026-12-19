@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MarkItDown 설치법·명령어 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드한테 PDF 주기 전에 <em>글로 바꾸는 법</em></h1>
+  <p class="pin">📌 무료 도구 MarkItDown으로 PDF·워드·엑셀·PPT·유튜브를 글로 바꾸면 클로드 사용량이 덜 빠져요.</p>
+  <p class="intro">파이썬 준비 → 설치 → PDF 바꾸기 → 다른 파일·유튜브 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>📅 2026-12-17 기준</span><span>💸 무료 (파이썬만 필요)</span><span>⏱ 처음 5분</span><span>⚠️ 스캔 PDF는 글자가 덜 나와요</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol>
+<li><b>어디서 쓰나요?</b> 내 컴퓨터(윈도우·맥)에서 돌아가요. 바꾼 글(.md 파일)을 클로드 대화창에 올리면 돼요.</li>
+<li><b>무엇이 필요하나요?</b> 파이썬 3.10 이상(무료)만 있으면 돼요. 클로드 코드가 있으면 설치까지 대신 시킬 수 있어요.</li>
+<li><b>처음이면?</b> 아래 "⚡ 바로 해 보기"부터 하세요. 복사해서 붙여 넣기 두 번이면 끝나요.</li>
+</ol></div></div>
+
+<h2>⚡ 바로 해 보기 (클로드 코드가 있다면)</h2>
+<p>클로드 코드 창에 아래 문장을 그대로 붙여 넣으면, 설치부터 변환까지 알아서 해 줘요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>MarkItDown을 pip install 'markitdown[all]' 로 설치해 줘. 그다음 내 바탕화면에 있는 PDF 파일들을 전부 같은 이름의 .md 파일로 바꿔서 바탕화면 md 폴더에 저장해 줘. 끝나면 바꾼 파일 목록을 보여 줘.</div>
+
+<h2>📋 한 장 요약</h2>
+<table>
+<tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr>
+<tr><td>1</td><td>파이썬 확인·설치</td><td>3분</td><td>처음 한 번만</td></tr>
+<tr><td>2</td><td>MarkItDown 설치</td><td>1분</td><td>처음 한 번만</td></tr>
+<tr><td>3</td><td>PDF → 글(.md) 바꾸기</td><td>파일당 몇 초</td><td>PDF를 클로드에 줄 때마다</td></tr>
+<tr><td>4</td><td>워드·엑셀·PPT·유튜브도 바꾸기</td><td>몇 초</td><td>다른 파일도 아낄 때</td></tr>
+</table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3까지만 해 보세요. 클로드한테 올리는 파일이 PDF에서 .md로 바뀌는 것만으로 사용량이 덜 빠져요.</p></div></div>
+
+<h2>왜 PDF를 그냥 주면 손해예요?</h2>
+<p>PDF는 글만 들어 있는 게 아니라 쪽마다 <b>그림처럼</b> 처리되는 경우가 많아요. 그 그림을 읽는 데도 토큰(클로드 사용량 단위)이 들어요. 질문도 하기 전에 사용량이 빠지는 이유예요.</p>
+<p>MarkItDown(마이크로소프트가 만든 무료 오픈소스, 깃허브 별 19만 개 넘음)은 파일 속 <b>글과 표만</b> 뽑아서 마크다운(.md, 제목·목록·표를 기호로 적는 가벼운 글 형식)으로 바꿔 줘요. 클로드가 제일 읽기 편한 형식이라, 같은 사용량으로 대화를 더 길게 할 수 있어요.</p>
+
+<h2>1️⃣ 파이썬 준비: 3분이면 끝나요</h2>
+<p>MarkItDown은 파이썬 프로그램이라 파이썬이 먼저 있어야 해요. 이미 있을 수도 있으니 확인부터 해요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p><b>터미널을 열어요.</b> 윈도우는 시작 버튼 → "PowerShell" 검색 → 열기. 맥은 Spotlight(⌘+스페이스) → "터미널".</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p><b>버전을 확인해요.</b> 아래를 붙여 넣고 엔터를 쳐요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>python --version</div>
+<p><code>Python 3.10</code> 이상(3.11, 3.12…)이 나오면 다음 단계로 가요. 맥에서 안 되면 <code>python3 --version</code>으로 해 보세요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p><b>없으면 설치해요.</b> python.org → Downloads → 최신 버전을 받아 설치해요. 윈도우는 첫 화면 아래 <b>"Add python.exe to PATH"</b> 칸을 꼭 체크하세요.</p></div></div>
+<details><summary>안 될 때</summary><p>"python을 찾을 수 없습니다"가 나오면 설치할 때 PATH 칸을 체크하지 않은 거예요. 설치 파일을 다시 열어 "Modify"를 누르고 PATH를 체크하거나, 터미널을 껐다 다시 켜 보세요.</p></details>
+
+<h2>2️⃣ MarkItDown 설치: 명령어 한 줄</h2>
+<p>모든 파일 형식(PDF·워드·엑셀·PPT·유튜브 등)을 다 쓰려면 <code>[all]</code>을 붙여서 설치해요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>pip install "markitdown[all]"</div>
+<p>마지막에 <code>Successfully installed</code>가 보이면 성공이에요. 확인하려면 아래를 쳐 보세요. 사용법이 나오면 된 거예요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>markitdown --help</div>
+<details><summary>안 될 때</summary><ul><li><code>pip</code>을 못 찾으면 <code>python -m pip install "markitdown[all]"</code>로 해 보세요.</li><li>맥에서 권한 오류가 나면 <code>pip3 install --user "markitdown[all]"</code>로 해 보세요.</li></ul></details>
+
+<h2>3️⃣ PDF를 글로 바꾸기: 클로드가 좋아하는 형식</h2>
+<p>바꿀 PDF가 있는 폴더에서 아래처럼 쳐요. <code>보고서.pdf</code> 자리에 내 파일 이름을 넣으면 돼요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p><b>PDF가 있는 폴더로 가요.</b> 윈도우는 그 폴더를 열고 주소창에 <code>powershell</code>을 치고 엔터를 누르면, 그 폴더에서 터미널이 열려요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p><b>바꿔요.</b></p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>markitdown 보고서.pdf -o 보고서.md</div>
+<p>같은 폴더에 <code>보고서.md</code>가 생기면 성공이에요. 메모장으로 열면 글과 표가 보여요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p><b>클로드에 올려요.</b> 클로드 대화창의 📎(첨부)를 눌러 PDF 대신 <code>.md</code> 파일을 올리고 질문하면 돼요.</p></div></div>
+<div class="say bad">❌ 100쪽 PDF를 그대로 올리고 "요약해 줘"</div>
+<div class="say good">✅ .md로 바꿔서 올리고 "이 보고서 핵심 3가지랑 표로 정리해 줘"</div>
+<details><summary>상황별 바로 쓰는 문장 3개</summary><ol><li>"이 문서에서 내가 해야 할 일만 번호로 뽑아 줘."</li><li>"이 계약서에서 나한테 불리할 수 있는 조항만 찾아 줘."</li><li>"이 논문을 중학생도 알게 5줄로 설명해 줘."</li></ol></details>
+<details><summary>안 될 때</summary><p>스캔한 종이를 찍은 PDF(글자가 사진인 PDF)는 글자가 거의 안 나올 수 있어요. 그럴 땐 PDF 그대로 클로드에 주는 게 나아요.</p></details>
+
+<h2>4️⃣ 워드·엑셀·PPT·유튜브도: 명령어는 똑같아요</h2>
+<p>파일 이름만 바꾸면 돼요. 엑셀은 시트가 표로, PPT는 장마다 글로 바뀌어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>markitdown 회의자료.pptx -o 회의자료.md
+markitdown 매출.xlsx -o 매출.md
+markitdown 기획안.docx -o 기획안.md</div>
+<p><b>유튜브 영상</b>은 링크를 넣으면 제목·설명과 자막(대본)이 글로 나와요. 1시간짜리 강의를 클로드한테 통째로 요약시킬 수 있어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기 (따옴표 안에 내 영상 링크)</span>markitdown "https://www.youtube.com/watch?v=영상주소" -o 영상대본.md</div>
+<details><summary>안 될 때</summary><p>자막이 없는 영상은 대본이 나오지 않아요. 유튜브에서 "자막" 버튼(CC)이 있는 영상으로 해 보세요.</p></details>
+
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p class="tt">여기까지 하면</p><p>클로드한테 파일을 줄 때마다 아끼는 습관이 생긴 거예요. 다음엔 자주 쓰는 폴더를 통째로 바꿔 두고, "이 폴더의 .md 파일 전부 읽고 비교해 줘"처럼 여러 문서를 한 번에 물어보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>MarkItDown은 무료 오픈소스라 업데이트로 사용법이 바뀔 수 있어요. 회사 기밀 문서는 회사 보안 규칙을 먼저 확인하세요. (2026-12-17 기준)</p></div></div>
+
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드가 유튜브 보고 배우는 /watch 스킬 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드가 <em>유튜브를 보고</em> 내 스킬로 만들어요</h1>
+  <p class="pin">📌 영상 하나로 클로드에게 새 기술을 가르쳐 계속 써먹어요.</p>
+  <p class="intro">설치 → 첫 영상 확인 → 영상을 내 스킬로 → 릴스까지 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-18 기준</span><span>무료 · 클로드 코드 필요</span><span>약 15분</span><span>채팅·Cowork에선 안 돼요</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> <b>클로드 코드</b>(데스크톱 앱의 Code 탭, VS Code, 터미널)에서만 돼요. 일반 클로드 채팅과 Cowork에서는 안 돼요(개발자 설명서에 그렇게 적혀 있어요).</li><li><b>무엇을:</b> /watch는 영상을 <b>시간별 장면 사진 + 대본</b>으로 바꿔 클로드에게 보여 주는 무료 스킬이에요(깃허브 별 2만 개+, bradautomates/claude-video).</li><li><b>처음이면:</b> 짧은 유튜브 영상 하나로 "요약해 줘"부터 해 보고, 잘 되면 "스킬로 만들어 줘"로 넘어가요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>설치만 끝났다면, 배우고 싶은 영상 링크를 넣고 아래 문장을 그대로 붙여 넣으세요. 영상 속 기술이 내 스킬 파일로 남아서, 다음부터는 "그 스킬로 해 줘"라고만 하면 돼요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 (마지막 줄에 링크만 바꾸기)</span>이 영상을 watch 스킬로 끝까지 봐 줘. 화면에 나오는 것과 말하는 내용을 둘 다 보고, 여기서 가르치는 방법을 단계별로 정리해 줘. 그다음 내가 앞으로 계속 쓸 수 있게 이 방법을 내 스킬(SKILL.md)로 만들어 줘.
+영상: &lt;유튜브 링크&gt;</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>스킬 설치</td><td>3분</td><td>처음 한 번</td></tr><tr><td>2</td><td>첫 영상 요약해 보기</td><td>2분</td><td>잘 깔렸는지 확인</td></tr><tr><td>3</td><td>영상 → 내 스킬 만들기</td><td>5분</td><td>강의·노하우 영상을 봤을 때</td></tr><tr><td>4</td><td>릴스·로그인 영상까지</td><td>5분</td><td>인스타 릴스도 보게 하고 싶을 때</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3. 4는 필요할 때만 해요.</p></div></div><h2>1️⃣ 설치: 클릭 몇 번이면 끝나요</h2><p>클로드는 원래 눈이 없어서 유튜브 링크를 줘도 영상을 못 봐요. /watch를 깔면 영상을 내려받아 장면을 잘라 보고, 자막·대본까지 함께 읽어요.</p><div class="step"><div class="no">1</div><div class="bd"><p><b>데스크톱 앱이라면:</b> 왼쪽 메뉴 <b>Customize</b> → <b>Plugins</b> → 오른쪽 위 <b>Add</b> → <b>Add marketplace</b> → <b>Add from a repository</b>를 눌러요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">URL 칸에 붙여 넣고 Sync</span>https://github.com/bradautomates/claude-video</div><div class="step"><div class="no">2</div><div class="bd"><p>추가된 목록에서 <b>Watch</b>를 찾아 <b>설치(Install)</b>까지 눌러요. 마켓만 추가하면 설치가 안 된 거예요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p><b>터미널(클로드 코드)이라면:</b> 아래 두 줄을 한 줄씩 넣어요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 (두 줄 차례로)</span>/plugin marketplace add bradautomates/claude-video
+/plugin install watch@claude-video</div><div class="step"><div class="no">4</div><div class="bd"><p>새 세션을 열고 <b>/watch</b>를 쳐서 자동완성에 <b>/watch:watch</b>가 보이면 성공이에요.</p></div></div><details><summary>안 될 때</summary><p>· "프로그램이 없다"고 나오면 아래 문장을 붙여 넣으세요. 필요한 도구(파이썬 3.10+, FFmpeg, yt-dlp)를 클로드가 확인하고 설치를 도와줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>Use the watch skill's bundled setup.py to check dependencies in this session. Tell me which tools are missing and help me install them here.</div><p>· 메뉴가 안 보이면 데스크톱 앱을 최신으로 업데이트하세요.</p></details><h2>2️⃣ 첫 영상: 잘 되는지 확인해요</h2><div class="step"><div class="no">1</div><div class="bd"><p>짧은(5분 안팎) 유튜브 영상 링크를 준비해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>/watch &lt;유튜브 링크&gt;
+이 영상에서 화면에 보이는 것과 말하는 내용을 시간별로 요약해 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p><b>몇 분 몇 초에 무엇이 보이는지</b>가 적힌 요약이 나오면 성공이에요. 처음 실행 때 설정을 물으면 기본값(balanced)으로 고르면 돼요.</p></div></div><details><summary>더 빠르게 보는 법 (선택)</summary><p>구글 AI 스튜디오에서 무료 키를 받아 설정 마법사에 넣으면, 제미나이가 영상 전체(그림+소리)를 보고 답해요. 키가 없으면 내 컴퓨터에서 장면·자막을 뽑는 기본 방식(local)으로 돌아가요.</p></details><h2>3️⃣ 영상 → 내 스킬: 한 번 보면 계속 써먹어요</h2><p>우리는 저장한 영상을 다시 안 보잖아요. 클로드는 본 내용을 스킬 파일로 남겨서 다음에도 그대로 써요.</p><div class="step"><div class="no">1</div><div class="bd"><p>위 ⚡ 문장으로 스킬을 만들어요. 다 되면 <b>어디에 어떤 이름으로 저장했는지</b> 물어보세요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>다음부터는 "○○ 스킬로 이 글 고쳐 줘"처럼 이름만 부르면 돼요.</p></div></div><div class="say bad">❌ "이 영상 요약해 줘" (한 번 읽고 끝)</div><div class="say good">✅ "이 영상 방법을 내 스킬로 만들어 줘" (계속 써먹음)</div><details><summary>상황별 바로 쓰는 문장 3개</summary><p>· 마케팅: "이 영상에서 말하는 후킹 문장 공식을 스킬로 만들고, 앞으로 내 홍보 문구는 이 스킬로 고쳐 줘"<br>· 공부: "이 강의 3개를 보고 겹치는 핵심만 뽑아서 복습 노트 스킬로 만들어 줘"<br>· 업무: "이 엑셀 강의에 나온 함수 사용법을 스킬로 만들고, 내 파일에 적용해 줘"</p></details><h2>4️⃣ 인스타 릴스·로그인 영상까지</h2><p>로그인이 필요한 영상은 브라우저의 로그인 정보를 빌려 써야 해요. 이게 "설정 하나"예요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 (파이어폭스에 로그인돼 있을 때)</span>/watch &lt;릴스 링크&gt; --cookies-from-browser firefox</div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>윈도우의 크롬은 로그인 정보가 잠겨 있어 실패할 때가 많아요. 개발자 설명서도 파이어폭스를 대안으로 권해요. 쿠키는 내 계정 열쇠라서 남에게 보내지 마세요.</p></div></div><div class="callout good"><div class="ic">🎉</div><div class="bd"><p class="tt">여기까지 하면</p><p>클로드가 유튜브를 "보고" 배운 내용을 스킬로 남길 수 있어요. 다음엔 자주 보는 채널 영상 3개로 나만의 스킬 묶음을 만들어 보세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

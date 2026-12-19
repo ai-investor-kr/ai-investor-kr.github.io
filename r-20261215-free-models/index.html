@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>무료 AI 1,300개로 클로드 코드 계속 쓰기 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드 한도 끝나도<br><em>무료 AI 1,300개</em>로 계속</h1>
+  <p class="pin">📌 FreeLLMAPI 하나 붙이면 한 모델 한도가 끝날 때 다음 무료 모델로 알아서 넘어가요.</p>
+  <p class="intro">설치 → 무료 키 넣기 → 클로드 코드 연결 → 인계 메모 켜기, 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-15 기준</span><span>무료 (키만 있으면 돼요)</span><span>20분이면 끝</span><span>답하는 건 클로드가 아니에요</span></div>
+
+    <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 내 컴퓨터(PC·맥)에서 클로드 코드(Claude Code, 터미널에서 쓰는 클로드)를 쓸 때 붙이는 거예요. 휴대폰 앱에서는 안 돼요.</li><li><b>무엇을:</b> FreeLLMAPI는 무료 크레딧을 주는 AI 회사들(메이저 87곳, 모델 1,300개 넘게)을 한 주소로 묶어 주는 오픈소스예요. 클로드 코드는 평소처럼 쓰고, <b>답은 무료 모델이 대신</b> 해요.</li><li><b>처음이면:</b> 무료 키는 세 곳(구글 AI 스튜디오 · Groq · Cerebras)만 넣어도 충분해요.</li></ol></div></div>
+  <h2>⚡ 읽기 전에 바로 해 보기</h2><p>Node가 깔려 있다면 터미널에 이것부터 붙여 넣어 보세요. 공식 저장소를 받아 오는 명령이에요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>git clone https://github.com/tashfeenahmed/freellmapi.git
+cd freellmapi</div>
+  <h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>시간</th><th>이럴 때</th></tr><tr><td>1</td><td>FreeLLMAPI 실행</td><td>5분</td><td>처음 한 번</td></tr><tr><td>2</td><td>무료 키 3개 넣기</td><td>10분</td><td>처음 한 번</td></tr><tr><td>3</td><td>클로드 코드 연결</td><td>1분</td><td>명령어 한 줄</td></tr><tr><td>4</td><td>인계 메모 켜기</td><td>1분</td><td>긴 작업을 안 끊기게</td></tr></table>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3까지 하고 간단한 질문으로 먼저 시험해 보세요. 잘 되면 4번 인계 메모를 켜고 긴 작업에 써요.</p></div></div>
+
+  <h2>1️⃣ 실행: 내 컴퓨터에 관리 화면 띄우기</h2><p>FreeLLMAPI는 내 컴퓨터에서 돌아가는 작은 서버예요. 켜 두면 클로드 코드가 이 서버를 거쳐 무료 모델에게 일을 시켜요.</p>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>준비물:</b> Node 20 이상 또는 Docker 중 하나. 터미널에 <code>node -v</code>를 쳐서 v20 이상이 나오면 Node로 하면 돼요.</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p>위 ⚡ 명령으로 받은 폴더에서 <b>README(설명서)의 실행 방법</b>을 그대로 따라 해요. 저장소마다 버전이 바뀌니까 README가 가장 정확해요.</p></div></div>
+  <div class="step"><div class="no">3</div><div class="bd"><p>실행되면 브라우저에서 <b>http://localhost:3001</b>을 열어요. 관리 화면이 뜨면 성공이에요.</p></div></div>
+  <details><summary>안 될 때</summary><p><b>3001 화면이 안 떠요:</b> 터미널 창을 닫으면 서버도 꺼져요. 실행한 창은 열어 둔 채로 두세요. <b>node가 없다고 나와요:</b> nodejs.org에서 LTS 버전을 깔고 터미널을 새로 열어요.</p></details>
+
+  <h2>2️⃣ 무료 키 넣기: 세 곳이면 충분해요</h2><p>무료 모델을 쓰려면 회사마다 "API 키"(내 계정 출입증 같은 긴 글자)가 필요해요. 셋 다 가입만 하면 무료로 받아요.</p>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>구글 AI 스튜디오</b>(aistudio.google.com) → Get API key → 키 복사</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p><b>Groq</b>(console.groq.com) → API Keys → Create → 키 복사</p></div></div>
+  <div class="step"><div class="no">3</div><div class="bd"><p><b>Cerebras</b>(cloud.cerebras.ai) → API Keys → 키 복사</p></div></div>
+  <div class="step"><div class="no">4</div><div class="bd"><p>관리 화면 <b>Keys</b> 메뉴에 세 키를 붙여 넣어요. 저장하면 화면에 <b>통합 키</b>(freellmapi-로 시작)가 나와요. 이걸 복사해 두세요.</p></div></div>
+  <div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>키는 비밀번호처럼 다뤄요. 단톡방·캡처·깃허브에 올리지 마세요.</p></div></div>
+
+  <h2>3️⃣ 클로드 코드 연결: 명령어 딱 한 줄</h2><p>이제 클로드 코드가 FreeLLMAPI를 쓰도록 연결해요. <b>통합키</b> 자리에 2번에서 복사한 키를 넣어요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기 · 통합키만 바꾸기</span>npx freellmapi setup-claude --url http://localhost:3001 --api-key 통합키</div>
+  <div class="step"><div class="no">✓</div><div class="bd"><p><b>됐는지 확인:</b> 클로드 코드를 새로 열고 "안녕, 지금 어떤 모델이야?"라고 물어보세요. 관리 화면 기록에 요청이 찍히면 연결된 거예요.</p></div></div>
+  <div class="say bad">❌ 연결하자마자 회사 프로젝트 통째로 맡기기</div><div class="say good">✅ "이 함수 설명해 줘"처럼 작은 일로 먼저 시험하기</div>
+  <details><summary>원래 클로드로 돌아가고 싶을 때</summary><p>README의 되돌리기(uninstall / reset) 방법을 따라 하면 원래 설정으로 돌아가요. 어려운 작업만 원래 클로드로 하고, 단순 반복 작업은 무료 모델로 나눠 쓰는 게 좋아요.</p></details>
+
+  <h2>4️⃣ 인계 메모: 모델이 바뀌어도 하던 일 그대로</h2><p>한 모델의 하루 한도가 끝나면 다음 모델로 알아서 넘어가요. 이때 <b>인계 메모</b>를 켜 두면 "하던 일 · 끝난 것 · 다음 할 일"을 새 모델에게 넘겨줘서 처음부터 다시 설명할 필요가 없어요.</p>
+  <div class="step"><div class="no">1</div><div class="bd"><p>관리 화면 설정에서 <b>인계 메모(handoff)</b> 항목을 켜요. 이름이 다르면 README에서 handoff를 찾아보세요.</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p>긴 작업을 시작할 때 아래 문장을 먼저 보내 두면 메모가 더 깔끔해져요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 첫 메시지로</span>작업하면서 단계가 끝날 때마다 아래 형식으로 짧게 정리해 줘.
+- 하던 일:
+- 끝난 것:
+- 다음 할 일:
+- 주의할 점:
+중간에 다른 모델이 이어받아도 이 메모만 보고 계속할 수 있게.</div>
+  <details><summary>상황별 바로 쓰는 문장 3개</summary><p>· "지금까지 바꾼 파일 목록이랑 이유만 정리해 줘"<br>· "인계 메모 보고, 다음 할 일부터 이어서 해 줘"<br>· "방금 답이 이상하면 다시 확인하고, 확신 없는 부분은 표시해 줘"</p></details>
+
+  <div class="callout good"><div class="ic">🎉</div><div class="bd"><p class="tt">여기까지 하면</p><p>한도 때문에 작업이 끊기는 일이 거의 없어져요. 한도는 매일 다시 차요. 다음에는 어려운 설계는 원래 클로드, 반복 작업은 무료 모델로 나눠 써 보세요.</p></div></div>
+  <div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>답하는 건 클로드가 아니라 무료 모델이라 품질이 다를 수 있어요. 개인 실험용으로 쓰고, 회사 코드나 민감한 정보는 넣지 마세요. 무료 한도와 약관은 회사마다 다르고 수시로 바뀌어요.</p></div></div>
+
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

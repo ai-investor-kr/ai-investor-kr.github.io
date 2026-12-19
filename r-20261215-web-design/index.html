@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI 티 없는 홈페이지 디자인 스킬 3개 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>AI 티 <em>0%</em> 홈페이지<br>무료 디자인 스킬 3개</h1>
+  <p class="pin">📌 공식 디자인 스킬 + 임페커블 + 테이스트, 세 개만 켜면 무료 클로드도 전문가급 사이트를 만들어요.</p>
+  <p class="intro">스킬 받기 → 클로드에 올리기 → 요청 문장 → 다듬는 명령어, 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-15 기준</span><span>무료 클로드로 가능</span><span>15분이면 끝</span><span>스킬은 직접 켜야 해요</span></div>
+
+    <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> claude.ai(웹)에서 돼요. 클로드 코드를 쓰면 더 쉽게 깔 수 있어요(아래 ⚙️).</li><li><b>무엇을:</b> 스킬(skill)은 클로드에게 주는 "작업 설명서" 파일이에요. 디자인 설명서 세 개를 켜 두면 클로드가 그 규칙대로 사이트를 만들어요.</li><li><b>처음이면:</b> ① 공식 디자인 스킬 하나만 켜고 ⚡ 문장으로 먼저 만들어 보세요.</li></ol></div></div>
+  <h2>⚡ 읽기 전에 바로 해 보기</h2><p>스킬을 켜기 전이라도 이 문장만 붙여 넣으면 "AI 티"가 확 줄어요. 가게 이름과 분위기만 바꿔요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 새 채팅에 붙여 넣기</span>[동네 카페 '온도'] 홈페이지를 한 파일(HTML)로 만들어 줘.
+분위기: 따뜻하고 차분하게, 고급 잡지 같은 느낌.
+
+꼭 지켜 줘
+- 보라색 그라데이션, 반짝이 이모지, 다 똑같은 둥근 카드 금지
+- 한 화면에 한 가지 메시지만, 제목은 크고 과감하게
+- 그림 자리는 실제 사진이 들어갈 자리로 비워 두고 설명만 적기
+- 카드는 마우스를 올리면 살짝 떠오르게
+- 여백은 넉넉하고 일정하게
+
+다 만들면 AI가 만든 티가 나는 부분이 없는지 스스로 점검하고 고쳐 줘.</div>
+  <h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>스킬</th><th>하는 일</th><th>이럴 때</th></tr><tr><td>1</td><td>앤트로픽 공식 디자인 스킬</td><td>AI 티 나는 것 금지</td><td>기본으로 항상</td></tr><tr><td>2</td><td>임페커블(Impeccable)</td><td>명령어 24개 + 자동 검사</td><td>만든 걸 다듬을 때</td></tr><tr><td>3</td><td>테이스트(Taste)</td><td>잘 만든 사이트 기준</td><td>처음부터 고급스럽게</td></tr></table>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1번 켜고 만들어 보기 → 마음에 안 들면 3번 추가 → 마지막에 2번 명령어로 다듬기.</p></div></div>
+
+  <h2>1️⃣ 앤트로픽 공식 디자인 스킬: 클로드 만든 회사가 직접 쓴 설명서</h2><p>AI가 만든 사이트는 늘 비슷한 색 조합, 다 똑같은 둥근 카드 때문에 티가 나요. 이 스킬은 그런 것들을 쓰지 말라고 미리 정해 둬요.</p>
+  <div class="step"><div class="no">1</div><div class="bd"><p>깃허브 <b>github.com/anthropics/skills</b>를 열고, 스킬 목록에서 <b>frontend-design</b> 폴더를 찾아요.</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p>초록색 <b>Code → Download ZIP</b>으로 전체를 받은 뒤, 압축을 풀어 <b>frontend-design 폴더만 다시 압축(zip)</b>해요.</p></div></div>
+  <details><summary>안 될 때</summary><p>폴더 안에 <b>SKILL.md</b> 파일이 바로 보여야 해요. 폴더가 한 겹 더 감싸져 있으면 올릴 때 오류가 나요.</p></details>
+
+  <h2>2️⃣ 임페커블: 디자인 명령어 24개 + AI 티 자동 검사</h2><p>만든 화면이 밋밋하거나 간격이 어색할 때, 말 한마디로 고치게 해 줘요. 다 만들고 나면 보라색 그라데이션 같은 AI 티를 스스로 검사해서 고쳐요.</p>
+  <div class="step"><div class="no">1</div><div class="bd"><p>저장소: <b>github.com/pbakaus/impeccable</b> (만든 사람: Paul Bakaus). README의 claude.ai용 다운로드를 따라 zip을 받아요.</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p>클로드 코드를 쓰면 이 한 줄로 끝나요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>/plugin marketplace add pbakaus/impeccable</div>
+  <div class="say bad">❌ "좀 더 예쁘게 해 줘"</div><div class="say good">✅ "첫 화면 더 과감하게" · "여백 맞춰 줘" · "전체 점검(audit)하고 고쳐 줘"</div>
+  <details><summary>상황별 바로 쓰는 문장 3개</summary><p>· "첫 화면 제목을 더 크고 과감하게, 나머지는 줄여 줘"<br>· "섹션 사이 여백을 일정하게 다시 잡아 줘"<br>· "AI가 만든 티가 나는 부분을 전부 찾아서 목록으로 보여 주고 고쳐 줘"</p></details>
+
+  <h2>3️⃣ 테이스트: 잘 만든 사이트의 기준</h2><p>유명 회사 홈페이지들이 지키는 규칙을 정해 줘요. 한 화면에 한 내용만, 그림은 진짜 사진만, 카드는 마우스 올리면 살짝 뜨게, 같은 규칙들이에요.</p>
+  <div class="step"><div class="no">1</div><div class="bd"><p>저장소: <b>github.com/Leonxlnx/taste-skill</b>. 안에 있는 <b>design-taste-frontend</b> 폴더를 zip으로 만들어요.</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p>클로드 코드라면 이렇게 깔아요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 (두 줄 차례로)</span>/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill</div>
+
+  <h2>⚙️ claude.ai에 올리고 켜기</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p>claude.ai 왼쪽 아래 내 이름 → <b>설정 → 기능(Capabilities)</b>으로 가요.</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p><b>스킬(Skills)</b>에서 <b>업로드</b>를 눌러 zip 3개를 하나씩 올려요.</p></div></div>
+  <div class="step"><div class="no">3</div><div class="bd"><p>세 스킬 옆 스위치를 <b>켜요</b>. 새 채팅에서 위 ⚡ 문장을 보내면 끝이에요.</p></div></div>
+  <details><summary>스킬 메뉴가 안 보일 때</summary><p>같은 설정 화면에서 <b>코드 실행 및 파일 만들기</b>를 먼저 켜야 스킬 메뉴가 나타나요. 화면 이름은 업데이트로 조금씩 바뀔 수 있어요.</p></details>
+
+  <div class="callout good"><div class="ic">🎉</div><div class="bd"><p class="tt">여기까지 하면</p><p>말로 설명만 해도 디자인부터 코드까지 AI 티 없는 사이트가 나와요. 다음엔 내 가게·포트폴리오 내용을 넣고 임페커블 명령어로 한 군데씩 다듬어 보세요.</p></div></div>
+  <div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>스킬은 각 저장소의 공개 파일이에요. 버전이 자주 바뀌니 받을 때 README를 한 번 확인하세요.</p></div></div>
+
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

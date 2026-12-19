@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>무료 도구 540개 젤리킷 사용법 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>무료 도구 <em>540개</em>, 사이트 하나에</h1>
+  <p class="pin">📌 PDF 압축·사진 크기·CSV 차트·인보이스·QR을 가입 없이 무료로.</p>
+  <p class="intro">바로 해 보기 → 한 장 요약 → 도구별 사용법 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-19 기준</span><span>무료 · 가입 없음</span><span>약 5분</span><span>주소 jellykit.site 확인</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 주소는 <b>jellykit.site</b> 예요. 이름이 비슷한 다른 사이트에는 파일을 올리지 마세요. 주소창을 꼭 한 번 보세요.</li><li><b>무엇을:</b> PDF·사진·데이터·텍스트 등 무료 도구 540개 넘게 한 사이트에 모아 둔 곳이에요. 로그인·가입이 없어요.</li><li><b>처음이면:</b> 메일에 붙이기엔 큰 PDF 하나를 줄여서 내려받는 것까지만 해 보세요. 5분이면 돼요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>PC 브라우저에서 아래 주소를 열고, 아무 파일이나 첫 화면의 <b>Drop anything</b> 상자에 끌어다 놓으세요. 무슨 파일인지 알아서 보고 맞는 도구를 띄워 줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">브라우저 주소창에 붙여 넣기</span>https://jellykit.site</div><h2>📋 한 장 요약</h2><table><tr><th>하고 싶은 일</th><th>젤리킷에서</th><th>시간</th></tr><tr><td>PDF 용량 줄이기</td><td>Compress PDF</td><td>1분</td></tr><tr><td>PDF 여러 개 합치기</td><td>Merge PDF</td><td>1분</td></tr><tr><td>PDF 글자 고치기</td><td>PDF Editor</td><td>3분</td></tr><tr><td>사진 크기·용량 맞추기</td><td>Image Resizer / Photo Editor</td><td>1분</td></tr><tr><td>엑셀·CSV로 그래프</td><td>CSV Studio → Chart</td><td>2분</td></tr><tr><td>견적서·인보이스</td><td>Invoice Generator</td><td>3분</td></tr><tr><td>링크를 QR로</td><td>QR Code Generator</td><td>30초</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> PDF 압축 → 사진 크기 → QR코드. 셋 다 해 보면 나머지 도구도 감이 와요.</p></div></div><h2>1️⃣ PDF 압축: 메일에 안 붙던 파일을 가볍게</h2><p>"파일이 너무 커서 첨부가 안 돼요" 할 때 쓰는 거예요. 다른 사이트처럼 가입하라거나 돈 내라는 창이 뜨지 않아요.</p><div class="step"><div class="no">1</div><div class="bd"><p>주소창이 정확히 <b>jellykit.site</b> 인지 먼저 봐요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>첫 화면 <b>Drop anything</b> 상자에 PDF를 끌어다 놓고 <b>Compress PDF</b>를 눌러요. 가입·로그인 창이 뜨지 않아야 정상이에요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>방식을 골라요. 글자로 된 문서는 <b>Optimize structure</b>, 스캔한 문서는 <b>Reduce to images</b>. 그다음 <b>Compress</b>.</p></div></div><div class="step"><div class="no">4</div><div class="bd"><p>줄기 전·후 용량을 보고 내려받아요. 더 작아지지 않으면 화면에 알려 줘요.</p></div></div><details><summary>안 될 때</summary><p><b>Reduce to images</b>는 많이 줄지만, 줄인 뒤에는 글자를 복사하거나 검색할 수 없어요. 내려받은 PDF를 열어 작은 글자·표가 원본처럼 읽히는지 꼭 보고, 흐리면 다른 방식으로 한 번 더 하거나 원본을 그대로 쓰세요.</p></details><h2>2️⃣ 사진 크기·편집: 사이트마다 다른 규격 맞추기</h2><p>증명사진·상품 사진·블로그 사진은 사이트마다 원하는 크기가 달라요. 매번 앱 깔 필요 없어요.</p><div class="step"><div class="no">1</div><div class="bd"><p>사진을 첫 화면에 끌어다 놓고 <b>Image Resizer</b>를 골라요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>가로·세로 숫자(픽셀)나 비율(%)을 넣고 내려받아요. 자르기·회전은 <b>Photo Editor</b>에서 해요.</p></div></div><h2>3️⃣ CSV를 차트로: 숫자 표를 그래프 한 장으로</h2><div class="step"><div class="no">1</div><div class="bd"><p>엑셀에서 <b>다른 이름으로 저장 → CSV</b>로 저장해요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>CSV 파일을 끌어다 놓고 <b>CSV Studio</b>에서 <b>Chart</b>를 눌러요. 보고서·발표 자료에 바로 넣을 그래프가 나와요.</p></div></div><h2>4️⃣ 인보이스·QR코드</h2><div class="step"><div class="no">1</div><div class="bd"><p><b>Invoice Generator</b>: 받는 사람·품목·수량·단가를 넣으면 합계까지 계산된 인보이스가 나와요. 프리랜서 정산할 때 좋아요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p><b>QR Code Generator</b>: 링크를 붙여 넣으면 QR이 바로 나와요. PNG·SVG로 내려받아 전단지·명함에 써요.</p></div></div><h2>🔒 왜 마음 놓고 써도 되나</h2><p>젤리킷은 파일을 서버에 올리지 않고 <b>내 브라우저 안에서</b> 처리한다고 안내해요(첫 화면 "Nothing leaves your device"). 그래도 주민번호·계약서 같은 민감한 파일은 꼭 필요할 때만 쓰세요.</p><div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 PDF·사진·그래프·QR을 <b>무료로, 가입 없이</b> 해결하는 곳 하나를 손에 넣은 거예요. 즐겨찾기에 꼭 넣어 두세요!</p></div></div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>도구 목록·기능 이름은 사이트 사정으로 바뀔 수 있어요. 2026-12-19 기준으로 정리했어요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

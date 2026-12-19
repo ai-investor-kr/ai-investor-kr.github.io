@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>월가 전설 5명 프롬프트 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>월가 전설 <em>5명</em>한테<br>내 종목 물어보기</h1>
+  <p class="pin">📌 버핏 · 멍거 · 그레이엄 · 린치 · 드러켄밀러가 내 종목마다 사자 · 팔자 · 중립과 근거를 내 줘요.</p>
+  <p class="intro">계좌 종목 불러오기 → 5명 팀 회의 → 전설 1명씩 깊게, 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-14 기준</span><span>무료 클로드로 가능</span><span>10분이면 끝</span><span>투자 권유 아님</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 무료 클로드(claude.ai)나 앱에서 돼요. 챗지피티·제미나이에 붙여 넣어도 돼요.</li><li><b>무엇을:</b> 월가 전설 5명의 관점으로 내 종목을 <b>점검</b>하는 거예요. 사라 · 팔라는 지시가 아니에요.</li><li><b>처음이면:</b> 아래 ⚡ 팀 회의 문장 하나만 먼저 써 보세요.</li></ol></div></div>
+  <h2>⚡ 바로 해 보기: 5명 팀 회의</h2><p>종목 이름과 비중만 넣으면 다섯 명이 한 번에 의견을 내요. 의견이 갈린 종목만 따로 모아 주니까 거기부터 보면 돼요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 새 채팅에 붙여 넣기</span>너는 월가 전설 5명으로 이뤄진 투자 검토 팀이야.
+워런 버핏, 찰리 멍거, 벤저민 그레이엄, 피터 린치, 스탠리 드러켄밀러.
+
+아래 내 보유 종목마다 다섯 명이 차례로
+자기 투자 원칙에 따라 의견(사자 / 팔자 / 중립)과 근거 2줄을 말해 줘.
+
+마지막에 정리해 줘.
+1. 표: 종목 × 5명 의견
+2. 의견이 갈린 종목만 따로, 누가 왜 반대했는지
+3. 비중을 늘릴지, 현금을 늘릴지 판단할 때 내가 스스로 확인할 질문 3개
+
+규칙
+- 모르는 숫자는 지어내지 말고 "확인 필요"라고 써.
+- 투자 권유가 아니라 관점 점검용이야. 최종 판단은 내가 해.
+
+[내 보유 종목]
+종목명 / 비중 / 평균단가
+(여기에 붙여 넣기)</div>
+  <div class="say bad">❌ 내 주식 팔아야 돼?</div><div class="say good">✅ 위 팀 회의 문장 + 종목 / 비중 / 평균단가 붙여 넣기</div>
+  <h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>시간</th><th>이럴 때</th></tr><tr><td>1</td><td>내 계좌 종목 불러오기</td><td>2분</td><td>종목이 많아서 치기 귀찮을 때</td></tr><tr><td>2</td><td>⚡ 팀 회의 돌리기</td><td>1분</td><td>전체를 한 번에 볼 때</td></tr><tr><td>3</td><td>의견 갈린 종목만 전설 1명씩 깊게</td><td>종목당 3분</td><td>팔지 말지 고민되는 종목</td></tr><tr><td>4</td><td>내 판단 한 줄 적기</td><td>1분</td><td>결정 전에 꼭</td></tr></table>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1번으로 종목을 불러오고 → 2번 팀 회의 → 갈린 종목만 3번으로 깊게 → 마지막에 "그래서 나는 왜 이렇게 하는지" 한 줄을 직접 써 보세요.</p></div></div>
+  <h2>1️⃣ 내 계좌 종목 불러오기: 손으로 안 쳐도 돼요</h2><p>보유 종목을 하나하나 치면 오래 걸려요. 증권사 앱 화면을 캡처해서 클로드에 올리면 표로 바꿔 줘요.</p>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>증권사 앱 → 잔고(보유 종목) 화면</b>을 열어요. 종목명 · 수량 · 평균단가 · 비중이 보이게 해요.</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p><b>캡처하기 전에 계좌번호와 이름을 가려요.</b> 사진 편집에서 그 부분만 칠하면 돼요. 아이디 · 비밀번호는 어디에도 넣지 않아요.</p></div></div>
+  <div class="step"><div class="no">3</div><div class="bd"><p>클로드 입력창 왼쪽 <b>＋ (파일 첨부)</b>를 눌러 캡처를 올리고 아래 문장을 같이 보내요. 종목이 많으면 캡처 여러 장도 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">캡처와 함께 붙여 넣기</span>이 캡처에서 종목명, 수량, 평균단가, 비중(%)을 표로 뽑아 줘.
+못 읽은 칸은 비워 두고 "확인 필요"라고 표시해 줘.
+다 뽑으면 "종목명 / 비중 / 평균단가" 형식으로 한 줄씩 다시 정리해 줘.</div>
+  <details><summary>안 될 때</summary><p>숫자를 잘못 읽으면 그 칸만 고쳐서 다시 보내요. PC 프로그램(HTS)에서 잔고를 엑셀로 저장할 수 있는 증권사라면, 그 파일을 올려도 돼요.</p></details>
+  <h2>2️⃣ 버핏: 좋은 회사를 오래</h2>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">버핏 관점 · [종목명]만 바꾸기</span>너는 워런 버핏이야. 내 종목 [종목명]을 네 원칙으로 점검해 줘.
+1. 이 회사의 해자(경쟁자가 못 따라오는 힘)는 뭐고, 10년 뒤에도 남을까?
+2. 최근 몇 년 이익이 꾸준했나, 들쭉날쭉했나?
+3. 지금 가격이 회사 가치에 비해 싼 편이야, 비싼 편이야?
+4. 결론: 사자 / 팔자 / 중립 + 이유 2줄
+모르는 숫자는 "확인 필요"라고 써.</div>
+  <h2>3️⃣ 멍거: 거꾸로 생각하기</h2>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">멍거 관점 · [종목명]만 바꾸기</span>너는 찰리 멍거야. 내 종목 [종목명]을 "거꾸로" 점검해 줘.
+1. 이 회사가 망하거나 크게 떨어진다면, 가장 그럴듯한 이유 3가지는?
+2. 그 이유들이 지금 실제로 보이는 신호가 있어?
+3. 내가 이 종목을 산 이유 중에 착각일 수 있는 건?
+4. 결론: 사자 / 팔자 / 중립 + 이유 2줄</div>
+  <h2>4️⃣ 그레이엄: 안전마진</h2>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">그레이엄 관점 · [종목명]만 바꾸기</span>너는 벤저민 그레이엄이야. 내 종목 [종목명]의 안전마진을 점검해 줘.
+1. PER, PBR이 같은 업종 평균과 비교해 어떤 편이야?
+2. 부채비율과 현금 사정은 안전한 편이야?
+3. 배당을 꾸준히 줬어?
+4. 결론: 사자 / 팔자 / 중립 + 이유 2줄
+숫자를 모르면 내가 어디서 확인하면 되는지 알려 줘.</div>
+  <h2>5️⃣ 린치: 성장 속도</h2>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">린치 관점 · [종목명]만 바꾸기</span>너는 피터 린치야. 내 종목 [종목명]을 네 방식으로 점검해 줘.
+1. 이 회사를 초등학생도 알게 2분 안에 설명해 줘.
+2. 이 종목은 저성장 / 안정 성장 / 고성장 / 경기 순환 / 회생 / 자산주 중 어디야?
+3. 이익 성장 속도에 비해 주가가 비싼 편이야? (PEG 관점)
+4. 결론: 사자 / 팔자 / 중립 + 이유 2줄</div>
+  <h2>6️⃣ 드러켄밀러: 금리 · 경기 흐름</h2>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">드러켄밀러 관점 · [종목명]만 바꾸기</span>너는 스탠리 드러켄밀러야. 큰 흐름에서 내 포트폴리오를 점검해 줘.
+1. 지금 금리와 경기 흐름이 내 종목들에 유리해, 불리해?
+2. 내 생각이 틀렸다면 어떤 신호가 먼저 나올까?
+3. 그 신호가 보이면 현금 비중을 얼마나, 어떤 순서로 늘리는 게 네 방식이야?
+4. 결론: 종목마다 사자 / 팔자 / 중립 + 이유 1줄
+[내 보유 종목 붙여 넣기]</div>
+  <details><summary>상황별 바로 쓰는 문장 3개</summary><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl"></span>방금 다섯 명 의견 중에 서로 정면으로 부딪히는 두 사람을 골라서, 둘이 토론하게 해 줘. 3턴씩.</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl"></span>내 포트폴리오에서 한 종목 비중이 너무 큰지 다섯 명 관점에서 각각 한 줄씩 말해 줘.</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl"></span>이 종목을 지금 판다면, 다섯 명 중 누가 가장 반대할지와 그 이유를 말해 줘.</div></details>
+  <details><summary>자세히: 원본에 나온 "AI 헤지펀드"는 뭐예요?</summary><p>깃허브에 <code>ai-hedge-fund</code>라는 이름으로 공개된 오픈소스가 있어요. 버핏 · 멍거 · 린치 같은 투자자를 본뜬 AI들이 종목마다 의견을 내고, 마지막에 모아서 판단하는 구조예요. 설치하려면 파이썬과 AI API 키가 필요해서, 이 페이지는 <b>설치 없이</b> 같은 방식을 프롬프트로 쓰는 법을 정리했어요.</p></details>
+  <div class="callout good"><div class="ic">🎉</div><div class="bd"><p class="tt">여기까지 하면</p><p>내 종목을 다섯 가지 다른 눈으로 한 번씩 본 거예요. 다음엔 한 달에 한 번, 같은 문장으로 다시 돌려서 의견이 어떻게 바뀌었는지 비교해 보세요.</p></div></div>
+  <div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>이 자료는 투자 권유가 아니에요. AI 의견은 틀릴 수 있고 미래 수익을 보장하지 않아요. 영상의 "현금 70%로 하락장을 피한 사례"는 원본 영상에 나온 한 사용자 이야기예요. 판단과 책임은 본인에게 있어요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 이사 프롬프트 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#0E0A1E; --card:#17132A; --line:rgba(255,255,255,.10); --text:#F6F3FF; --sub:#A9A3C2;
+          --coral:#D97757; --mint:#2EE6B6; --yellow:#FFD34E; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif;
+         background-image: radial-gradient(circle at 50% -10%, rgba(139,108,255,.25), transparent 60%),
+         radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size:auto, 22px 22px; }
+  main { max-width: 680px; margin: 0 auto; padding: 28px 18px 60px; }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px;
+          padding:4px 14px; font-weight:800; font-size:13px; letter-spacing:.04em; }
+  h1 { font-size: 28px; line-height:1.3; font-weight:900; margin: 14px 0 8px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .lead { color:var(--sub); font-size:15px; line-height:1.6; margin:0 0 22px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin:14px 0; }
+  section h2 { margin:0 0 10px; font-size:18px; font-weight:800; display:flex; gap:10px; align-items:center; }
+  section h2 .n { background:var(--coral); color:#fff; border-radius:8px; padding:2px 8px; font-size:13px; }
+  p, li { font-size:15px; line-height:1.65; }
+  .copy { position:relative; background:#05070C; border:1px solid rgba(46,230,182,.25); border-radius:12px;
+          padding:14px 14px 14px; font-family: ui-monospace, Consolas, monospace; font-size:14px; white-space:pre-wrap;
+          word-break:break-word; margin:10px 0 4px; }
+  .copy button { position:absolute; top:8px; right:8px; background:var(--mint); color:#0E0A1E; border:0;
+          border-radius:8px; padding:6px 10px; font-weight:800; font-family:Pretendard, sans-serif; cursor:pointer; }
+  .note { color:var(--sub); font-size:13px; }
+  .cta { display:block; text-align:center; margin:26px 0 8px; background:var(--yellow); color:#17131F; font-weight:900;
+         text-decoration:none; padding:16px; border-radius:14px; font-size:17px; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="chip">CLAUDE TIP</span>
+  <h1>챗지피티에서 <em>클로드로 이사</em>하기</h1>
+  <p class="lead">아래를 챗지피티에 그대로 붙여넣으세요.</p>
+
+  <section><h2><span class="n">01</span>챗지피티에 붙여넣기</h2><div class="copy"><button onclick="cp(this)">복사</button>나는 다른 AI로 옮기려고 한다. 지금까지의 대화와 저장된 메모리를 바탕으로 나를 설명하는 문서를 써라. 1) 하는 일과 역할 2) 진행 중인 프로젝트 3) 자주 맡기는 작업 4) 좋아하는 답변 말투와 형식 5) 싫어하는 것 순서로. 확실한 것과 추측을 구분하고, 코드 블록 하나에 담아라.</div></section>
+  <section><h2><span class="n">02</span>클로드에 넣기</h2><p>나온 문서를 클로드 설정의 메모리에 붙여넣거나, 프로젝트 지침에 넣어두면 됩니다. 클로드 설정의 메모리에는 다른 AI의 기억을 가져오는 기능도 있습니다.</p><p class="note">붙여넣기 전에 민감한 개인정보는 지우세요.</p></section>
+  <!-- 섹션 하나:
+  <section><h2><span class="n">01</span>제목</h2><p>설명</p>
+    <div class="copy"><button onclick="cp(this)">복사</button>복사할 프롬프트나 명령</div>
+    <p class="note">주의할 점</p></section>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">AI 인사이트 공유방 들어가기 →</a>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const t=b.parentElement.innerText.replace(/^복사(됨)?\n?/, '');navigator.clipboard.writeText(t.trim());b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

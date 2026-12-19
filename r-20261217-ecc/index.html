@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ECC 설치법·가이드 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드 코드를 <em>개발팀으로</em> 만드는 ECC 세팅</h1>
+  <p class="pin">📌 에이전트 72개·스킬 328개·명령어 99개가 든 무료 세팅을 한 줄로 설치해요.</p>
+  <p class="intro">준비물 확인 → 설치 → 확인 → 역할별로 일 시키기 → 내 스킬 만들기 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>📅 2026-12-17 기준 (v2.2.3)</span><span>💸 무료 (클로드 코드 필요)</span><span>⏱ 처음 10분</span><span>⚠️ 공식 저장소에서만 설치</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol>
+<li><b>어디서 쓰나요?</b> 클로드 코드(터미널에서 쓰는 클로드)에 붙이는 세팅 모음이에요. 클로드 앱 채팅창이 아니라 클로드 코드에서 써요.</li>
+<li><b>무엇이 필요하나요?</b> 클로드 코드 2.1 이상, Node.js 18 이상, Git. 모두 무료예요(클로드 코드 쓰려면 클로드 유료 요금제는 필요해요).</li>
+<li><b>처음이면?</b> 아래 "⚡ 바로 해 보기" 한 줄이면 설치 마법사가 순서대로 물어봐요. 개인용이면 <b>Global user</b> + <b>Standard</b>를 고르면 돼요.</li>
+</ol></div></div>
+
+<h2>⚡ 바로 해 보기 (명령어 한 줄)</h2>
+<p>터미널(윈도우는 PowerShell)에 붙여 넣고 엔터를 눌러요. 설치 마법사가 열려요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>npx ecc-universal@2.2.3 setup</div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p><b>공식 경로로만 설치하세요.</b> 공식 저장소는 github.com/affaan-m/ECC, 플러그인 이름은 <code>ecc@ecc</code>예요. 다른 사람이 다시 올린 복사본은 악성코드가 섞일 수 있다고 제작자가 직접 경고해요.</p></div></div>
+
+<h2>📋 한 장 요약</h2>
+<table>
+<tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr>
+<tr><td>1</td><td>준비물 확인 (Node·Git·클로드 코드)</td><td>3분</td><td>처음 한 번</td></tr>
+<tr><td>2</td><td>ECC 설치 (마법사 또는 플러그인 명령)</td><td>3분</td><td>처음 한 번</td></tr>
+<tr><td>3</td><td>설치 확인 <code>/plugin list</code></td><td>1분</td><td>설치 직후</td></tr>
+<tr><td>4</td><td>역할별 에이전트로 일 시키기</td><td>바로</td><td>만들기·고치기·검토할 때</td></tr>
+<tr><td>5</td><td>자주 하는 일을 내 스킬로</td><td>5분</td><td>같은 일을 반복할 때</td></tr>
+</table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3까지 하고, 4번에서 "계획 먼저 세워 줘"부터 시켜 보세요. 차이가 바로 느껴져요.</p></div></div>
+
+<h2>ECC가 뭐예요?</h2>
+<p>ECC(Everything Claude Code)는 앤트로픽 해커톤 우승자 아판 무스타파(Affaan Mustafa)가 10개월 동안 다듬은 클로드 코드 세팅 모음이에요. 깃허브 별이 30만 개를 넘었어요(2026-12-17 기준 약 32만). <b>에이전트(역할을 맡은 작은 클로드) 72개, 스킬(일하는 방법 설명서) 328개, 명령어 99개</b>가 들어 있어서, 빈 클로드 코드를 "개발팀"처럼 바꿔 줘요. 무료(MIT 라이선스)예요.</p>
+
+<h2>1️⃣ 준비물 확인: 세 개만 있으면 돼요</h2>
+<div class="step"><div class="no">1</div><div class="bd"><p><b>터미널을 열어요.</b> 윈도우는 시작 → "PowerShell", 맥은 Spotlight → "터미널".</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p><b>하나씩 버전을 확인해요.</b> 세 줄을 붙여 넣어 숫자가 나오면 준비 끝이에요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>node --version
+git --version
+claude --version</div></div></div>
+<details><summary>안 될 때</summary><ul><li><code>node</code>가 없으면 nodejs.org에서 LTS 버전을 설치해요.</li><li><code>git</code>이 없으면 git-scm.com에서 설치해요.</li><li><code>claude</code>가 없으면 클로드 코드부터 설치해요(공식 문서 docs.claude.com의 Claude Code 설치).</li><li>설치한 뒤에는 터미널을 껐다 다시 켜야 인식돼요.</li></ul></details>
+
+<h2>2️⃣ ECC 설치: 둘 중 하나만</h2>
+<h3>방법 A. 설치 마법사 (추천)</h3>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>npx ecc-universal@2.2.3 setup</div>
+<p>질문이 나오면 개인용 기준으로 <b>Global user</b> → <b>Standard</b> hooks → 확인을 고르면 돼요.</p>
+<h3>방법 B. 클로드 코드 안에서 플러그인 명령</h3>
+<p>클로드 코드를 켜고 채팅 입력칸에 한 줄씩 넣어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력칸에 붙여 넣기</span>/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc</div>
+<div class="say bad">❌ 방법 A와 B를 둘 다 하거나, 수동 설치를 겹쳐 하기</div>
+<div class="say good">✅ 하나만 골라서 한 번만 설치하기 (제작자 권장)</div>
+
+<h2>3️⃣ 설치 확인: 1분</h2>
+<p>클로드 코드를 새로 켜고 아래를 입력해요. 목록에 <code>ecc@ecc</code>가 켜져(enabled) 있으면 성공이에요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력칸에 붙여 넣기</span>/plugin list</div>
+<details><summary>안 될 때</summary><p>npm 버전·캐시 오류가 나면 잠시 뒤 다시 실행하거나, 터미널을 새로 열어 같은 명령을 다시 넣어 보세요. 그래도 안 되면 오류 문장을 복사해 공유방에 올려 주세요.</p></details>
+
+<h2>4️⃣ 역할별 에이전트에게 일 시키기: 개발팀처럼</h2>
+<p>ECC를 깔면 계획·설계·보안 점검·수리·테스트·검토 같은 역할이 나뉘어 있어요. 말로 시키면 맞는 역할이 붙어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기 (예시)</span>할 일 목록 웹앱을 만들고 싶어. 코드 짜기 전에 먼저 계획을 세우고 설계를 보여 줘. 내가 확인하면 그다음에 만들고, 다 만들면 테스트하고 보안 구멍이 없는지 검토까지 해 줘.</div>
+<details><summary>상황별 바로 쓰는 문장 3개</summary><ol><li>"지금 프로젝트에서 보안상 위험한 곳만 찾아서 고쳐 줘."</li><li>"이 오류 고쳐 줘. 고친 뒤 테스트로 확인하고 다시 검토해 줘."</li><li>"새 기능 넣기 전에 계획부터 세워서 보여 줘. 바로 코드 짜지 마."</li></ol></details>
+
+<h2>5️⃣ 자주 하는 일을 내 스킬로: 쓸수록 나한테 맞춰져요</h2>
+<p>매번 같은 설명을 반복하는 일이 있다면 스킬로 만들어 두면 돼요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>내가 자주 하는 일은 "[예: 매주 보고서 정리]"야. 이걸 다음부터 한 마디로 시킬 수 있게 스킬로 만들어 줘. 순서와 확인할 점을 꼼꼼히 넣어 줘.</div>
+
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p class="tt">여기까지 하면</p><p>클로드 코드 하나가 계획 → 설계 → 개발 → 테스트 → 검토까지 하는 작은 개발팀이 돼요. 다음엔 오늘 반복한 일 하나를 골라 5번처럼 내 스킬로 만들어 보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>ECC는 무료 오픈소스라 버전에 따라 명령이 바뀔 수 있어요(2026-12-17, 버전 2.2.3 기준). 회사 코드에 쓸 때는 회사 보안 규칙을 먼저 확인하세요.</p></div></div>
+
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

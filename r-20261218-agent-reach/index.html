@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 시장 조사 도구 에이전트 리치 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드가 <em>유튜브·레딧·X</em>까지 읽어요</h1>
+  <p class="pin">📌 무료 도구 하나로 광고 말고 진짜 후기만 모아 조사해요.</p>
+  <p class="intro">설치 한 줄 → 바로 되는 곳 → 레딧·X 붙이기 → 시장 조사 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-18 기준</span><span>무료 · 클로드 코드</span><span>약 15분</span><span>부계정 권장</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 명령을 실행할 수 있는 에이전트(클로드 코드, 코덱스 등)에서 써요.</li><li><b>무엇을:</b> Agent Reach(깃허브 별 11만 개+, Panniantong/Agent-Reach)는 AI가 원래 잘 못 읽는 유튜브·레딧·X·깃허브 같은 곳을 읽게 해 주는 무료 도구예요.</li><li><b>주의:</b> 로그인이 필요한 곳은 크롬 로그인을 복사해 써요. <b>주 계정 말고 부계정</b>으로 쓰는 걸 개발자도 권해요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>설치는 이 한 줄이 전부예요. 클로드 코드에 그대로 보내면 나머지는 클로드가 알아서 해요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>Install Agent Reach: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>설치 한 줄</td><td>5분</td><td>처음 한 번</td></tr><tr><td>2</td><td>바로 되는 곳 써 보기</td><td>2분</td><td>유튜브·깃허브·웹 검색</td></tr><tr><td>3</td><td>레딧·X 붙이기</td><td>5분</td><td>사람들 진짜 반응이 필요할 때</td></tr><tr><td>4</td><td>시장 조사 시키기</td><td>5분</td><td>창업·구매·콘텐츠 기획 전</td></tr></table><h2>1️⃣ 설치: 한 줄 보내면 끝</h2><p>원래는 사이트마다 돈 내고 열쇠(API 키)를 받아야 열리는 곳이 많아요. 에이전트 리치는 도구 하나로 그걸 무료로 열어요.</p><div class="step"><div class="no">1</div><div class="bd"><p>위 ⚡ 문장을 클로드 코드에 보내요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>중간에 물어보는 것 세 가지: ① 명령 실행 허락 ② <b>uv</b>(프로그램 설치 도우미, 관리자 비밀번호 필요 없음) 설치 허락 ③ 추가로 켤 채널 고르기. 모르면 기본값으로 진행해도 돼요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>끝나면 아래로 무엇이 되는지 확인해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>agent-reach channels 를 실행해서 지금 쓸 수 있는 채널을 표로 보여 줘</div><details><summary>안 될 때</summary><p>· "명령을 실행할 수 없다"고 하면 클로드 코드 설정에서 명령 실행을 허락하세요.<br>· 같은 한 줄을 다시 보내면 업데이트도 돼요.</p></details><h2>2️⃣ 바로 되는 곳: 유튜브·깃허브·웹 검색</h2><table><tr><th>채널</th><th>할 수 있는 것</th><th>필요한 것</th></tr><tr><td>유튜브</td><td>영상 정보·검색·자막</td><td>없음</td></tr><tr><td>깃허브</td><td>저장소·README·이슈 읽기</td><td>없음</td></tr><tr><td>웹</td><td>검색·페이지 읽기</td><td>없음</td></tr><tr><td>레딧</td><td>글 검색·댓글 읽기</td><td>로그인(붙여 달라고 하면 붙여 줌)</td></tr><tr><td>X(트위터)</td><td>트윗·프로필 검색</td><td>로그인(실험 단계)</td></tr></table><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>에이전트 리치로 유튜브에서 '클로드 코드 사용법' 영상 5개 찾아서 자막 핵심만 요약해 줘</div><h2>3️⃣ 레딧·X 붙이기: 비밀번호를 묻지 않아요</h2><p>레딧·X처럼 로그인이 필요한 곳은 "레딧 붙여 줘"라고 하면 돼요. 그 사이트를 처음 쓸 때 <b>내 크롬의 로그인 상태를 복사</b>해서 써요. 크롬은 바뀌지 않고, 비밀번호는 읽지 않아요(개발자 설명).</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>에이전트 리치에 레딧 채널 추가해 줘</div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>복사되는 로그인은 보통 내 주 계정이에요. 사이트가 자동 접속을 막을 수 있으니 <b>부계정으로 로그인한 크롬</b>에서 쓰는 게 안전해요. X·인스타는 실험 단계라 갑자기 안 될 수 있어요.</p></div></div><h2>4️⃣ 시장 조사 시키기: 광고 말고 진짜 후기만</h2><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 (주제만 바꾸기)</span>에이전트 리치로 유튜브랑 레딧에서 '에어프라이어 산 사람들이 제일 후회하는 점'을 찾아서 10개로 모아 줘. 광고·협찬 글은 빼고, 실제로 써 본 사람 이야기만. 항목마다 몇 번이나 나왔는지와 출처 링크를 붙여 줘.</div><div class="say bad">❌ "에어프라이어 단점 알려 줘" (검색 상위 광고글 요약)</div><div class="say good">✅ "레딧·유튜브에서 실제 써 본 사람 후기만, 횟수와 출처까지"</div><details><summary>상황별 바로 쓰는 문장 3개</summary><p>· 창업: "레딧에서 '1인 카페 창업 후회' 이야기 모아서 가장 많이 나온 실수 5개 정리해 줘"<br>· 구매: "유튜브 리뷰 10개 자막에서 이 노트북의 공통 단점만 뽑아 줘"<br>· 콘텐츠: "X에서 이번 주 클로드 관련 반응 좋은 글 주제 10개 모아 줘"</p></details><div class="callout good"><div class="ic">🎉</div><div class="bd"><p class="tt">여기까지 하면</p><p>클로드가 검색 상위 광고 대신 진짜 사람들의 이야기로 조사해요. 다음엔 내 사업 아이디어로 "사람들이 가장 불편해하는 점 10개"를 모아 보세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>자료 모음 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  
+  <span class="chip">AI INVESTOR</span>
+  <h1>AI INVESTOR<br><em>자료 모음</em></h1>
+  <p class="pin">📌 릴스에서 소개한 자료를 전부 모았어요. 보고 싶은 자료를 눌러 주세요.</p>
+  <p class="intro">최신 자료가 맨 위에 있어요. 휴대폰에서 안 열리면 오른쪽 위 ··· → 브라우저에서 열기를 눌러 주세요.</p>
+  <div class="meta"><span>자료 31개</span><span>무료</span></div>
+
+  
+  <style>
+    .kit-row{display:flex;align-items:center;gap:14px;padding:16px 18px;margin:10px 0;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:inherit;font-weight:700}
+    .kit-date{font-size:13px;color:#D97757;min-width:42px}
+    .kit-title{flex:1}
+    .kit-go{color:#D97757}
+  </style>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>DM이 안 왔나요?</b> 인스타에서 <b>@ai_investor_kr</b>을 팔로우하고 DM으로 <b>자료</b> 한 단어만 보내 주세요. 이 페이지 링크를 바로 보내 드려요.</p></div></div>
+  <h2>📦 자료 모음 (최신순)</h2>
+  <a class="kit-row" href="./r-20261219-jellykit/"><span class="kit-date">12.19</span><span class="kit-title">무료 도구 540개 젤리킷 사용법</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261219-excel-dashboard/"><span class="kit-date">12.19</span><span class="kit-title">엑셀에 클로드 붙여 대시보드 만들기</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261219-duet/"><span class="kit-date">12.19</span><span class="kit-title">클로드 새 앱 듀엣, 시작법과 맡기기 좋은 일</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261218-watch/"><span class="kit-date">12.18</span><span class="kit-title">클로드가 유튜브 보고 배우는 /watch 스킬</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261218-founder/"><span class="kit-date">12.18</span><span class="kit-title">AI 고객 100명으로 창업 검증, 파운더 스킬</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261218-agent-reach/"><span class="kit-date">12.18</span><span class="kit-title">클로드 시장 조사 도구 에이전트 리치</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261217-vibe-plugins/"><span class="kit-date">12.17</span><span class="kit-title">바이브 코딩 필수 플러그인 4개</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261217-style99/"><span class="kit-date">12.17</span><span class="kit-title">고퀄 영상 화풍 99개 무료</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261217-markitdown/"><span class="kit-date">12.17</span><span class="kit-title">MarkItDown 설치법·명령어</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261217-edit5/"><span class="kit-date">12.17</span><span class="kit-title">클로드 영상 편집 5단계</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261217-ecc/"><span class="kit-date">12.17</span><span class="kit-title">ECC 설치법·가이드</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261215-web-design/"><span class="kit-date">12.15</span><span class="kit-title">AI 티 없는 홈페이지 디자인 스킬 3개</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261215-free-models/"><span class="kit-date">12.15</span><span class="kit-title">무료 AI 1,300개로 클로드 코드 계속 쓰기</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261214-wall-street5/"><span class="kit-date">12.14</span><span class="kit-title">월가 전설 5명 프롬프트</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261213-muse-prompts/"><span class="kit-date">12.13</span><span class="kit-title">인스타 하는 사람 뮤즈 프롬프트 12개</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261213-kr-stock/"><span class="kit-date">12.13</span><span class="kit-title">한국 주식 클로드 스킬 3개 설치법</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261213-ai-certs/"><span class="kit-date">12.13</span><span class="kit-title">AI 공식 수료증 7곳 신청 가이드</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261213-ai-agents/"><span class="kit-date">12.13</span><span class="kit-title">클로드 코드 AI 마케팅 팀 구조도</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-20261212-quant-loop/"><span class="kit-date">12.12</span><span class="kit-title">클로드 AI 매매 스킬</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-video-edit/"><span class="kit-date">이전</span><span class="kit-title">클로드 코드 영상 편집</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-trainer/"><span class="kit-date">이전</span><span class="kit-title">챗지피티 개인 트레이너</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-skill-plugins/"><span class="kit-date">이전</span><span class="kit-title">클로드 코드 플러그인 7개</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-pdf-markitdown/"><span class="kit-date">이전</span><span class="kit-title">MarkItDown 설치</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-freellmapi/"><span class="kit-date">이전</span><span class="kit-title">FreeLLMAPI 설치</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-five-phrases/"><span class="kit-date">이전</span><span class="kit-title">답이 달라지는 한마디 5개</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-excel-6/"><span class="kit-date">이전</span><span class="kit-title">엑셀 프롬프트 6개</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-english-tutor/"><span class="kit-date">이전</span><span class="kit-title">영어 회화 선생님</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-claude-move/"><span class="kit-date">이전</span><span class="kit-title">클로드 이사 프롬프트</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-blunt/"><span class="kit-date">이전</span><span class="kit-title">직설 맞춤 설정</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-anti-hallucination/"><span class="kit-date">이전</span><span class="kit-title">거짓말 줄이는 프롬프트</span><span class="kit-go">→</span></a>
+  <a class="kit-row" href="./r-ai-connect-5/"><span class="kit-date">이전</span><span class="kit-title">AI 연결 도구 5가지</span><span class="kit-go">→</span></a>
+  <h2>💬 AI 인사이트 공유방</h2>
+  <p><a href="https://open.kakao.com/o/gMAF1VDh">오픈채팅방 들어가기 →</a></p>
+
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

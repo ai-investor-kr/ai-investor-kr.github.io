@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>직설 맞춤 설정 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#0E0A1E; --card:#17132A; --line:rgba(255,255,255,.10); --text:#F6F3FF; --sub:#A9A3C2;
+          --coral:#D97757; --mint:#2EE6B6; --yellow:#FFD34E; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif;
+         background-image: radial-gradient(circle at 50% -10%, rgba(139,108,255,.25), transparent 60%),
+         radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size:auto, 22px 22px; }
+  main { max-width: 680px; margin: 0 auto; padding: 28px 18px 60px; }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px;
+          padding:4px 14px; font-weight:800; font-size:13px; letter-spacing:.04em; }
+  h1 { font-size: 28px; line-height:1.3; font-weight:900; margin: 14px 0 8px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .lead { color:var(--sub); font-size:15px; line-height:1.6; margin:0 0 22px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin:14px 0; }
+  section h2 { margin:0 0 10px; font-size:18px; font-weight:800; display:flex; gap:10px; align-items:center; }
+  section h2 .n { background:var(--coral); color:#fff; border-radius:8px; padding:2px 8px; font-size:13px; }
+  p, li { font-size:15px; line-height:1.65; }
+  .copy { position:relative; background:#05070C; border:1px solid rgba(46,230,182,.25); border-radius:12px;
+          padding:14px 14px 14px; font-family: ui-monospace, Consolas, monospace; font-size:14px; white-space:pre-wrap;
+          word-break:break-word; margin:10px 0 4px; }
+  .copy button { position:absolute; top:8px; right:8px; background:var(--mint); color:#0E0A1E; border:0;
+          border-radius:8px; padding:6px 10px; font-weight:800; font-family:Pretendard, sans-serif; cursor:pointer; }
+  .note { color:var(--sub); font-size:13px; }
+  .cta { display:block; text-align:center; margin:26px 0 8px; background:var(--yellow); color:#17131F; font-weight:900;
+         text-decoration:none; padding:16px; border-radius:14px; font-size:17px; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="chip">AI TIP</span>
+  <h1>챗지피티가 <em>약점부터</em> 말하게</h1>
+  <p class="lead">챗지피티 설정 → 맞춤 설정(맞춤형 지침)에 붙여넣으세요. 저장한 뒤 새 대화부터 적용됩니다.</p>
+
+  <section><h2><span class="n">01</span>맞춤형 지침</h2><div class="copy"><button onclick="cp(this)">복사</button>내 생각이나 계획에 무조건 동의하지 마라. 칭찬은 빼고 약점과 빠진 부분부터 짚어라. 근거가 약한 주장은 약하다고 말해라. 확실하지 않은 내용은 추측이라고 표시해라. 지적한 뒤에는 더 나은 대안을 하나 이상 제시해라. 말투는 정중하게, 내용은 직설적으로.</div></section>
+  <section><h2><span class="n">02</span>한 번만 직설 모드</h2><div class="copy"><button onclick="cp(this)">복사</button>아래 계획을 반대 입장에서 검토해라. 실패할 이유 3가지와 각각을 막을 방법을 써라: [계획]</div></section>
+  <!-- 섹션 하나:
+  <section><h2><span class="n">01</span>제목</h2><p>설명</p>
+    <div class="copy"><button onclick="cp(this)">복사</button>복사할 프롬프트나 명령</div>
+    <p class="note">주의할 점</p></section>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">AI 인사이트 공유방 들어가기 →</a>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<script>
+function cp(b){const t=b.parentElement.innerText.replace(/^복사(됨)?\n?/, '');navigator.clipboard.writeText(t.trim());b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
