@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드+GPT 한 팀 연결법 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드가 만들고 <em>GPT가 검사</em>하는 한 팀</h1>
+  <p class="pin">📌 명령어 3줄 + 셋업 + 한 줄이면, 클로드가 놓친 오류를 GPT가 잡아 줘요.</p>
+  <p class="intro">영상에서 보여 드린 세 단계(코덱스 플러그인 설치 → 셋업·GPT 로그인 → 역할 나누기)를 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-21 기준</span><span>클로드 코드 + GPT 계정</span><span>10분 안팎</span><span>검사는 GPT 사용량 사용</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> <b>클로드 코드</b>(데스크톱 앱의 Code 탭, VS Code, 터미널)에서 해요. 일반 클로드 채팅창에서는 안 돼요.</li><li><b>필요한 것:</b> 클로드 코드를 쓸 수 있는 클로드 계정 + <b>챗GPT(GPT) 계정</b>. 플러그인은 무료지만, 검사할 때는 내 GPT 계정의 사용량을 써요.</li><li><b>처음이면:</b> 아래 1→2→3 순서대로 명령어를 그대로 붙여 넣으세요. 10분이면 끝나요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>연결이 끝났다면, 클로드 코드에서 뭔가 만든 직후에 아래 문장을 붙여 넣어 보세요. 클로드가 만든 걸 GPT가 검사하고, 지적받은 부분을 클로드가 고쳐서 마무리해요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 붙여 넣기</span>방금 만든 결과물을 코덱스(GPT)한테 검사받아 줘.
+오류, 빠진 부분, 더 나은 방법이 있는지 찾아 달라고 하고,
+지적받은 걸 고친 다음 한 번 더 검사받아서 통과하면 마무리해 줘.
+마지막에 무엇을 지적받았고 어떻게 고쳤는지 3줄로 알려 줘.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>코덱스 플러그인 설치(명령어 3줄)</td><td>3분</td><td>처음 한 번</td></tr><tr><td>2</td><td>셋업 명령어 + GPT 로그인</td><td>3분</td><td>처음 한 번</td></tr><tr><td>3</td><td>역할 나누기(검사 한 줄)</td><td>1분</td><td>뭔가 만들 때마다</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3. 3번은 매번 쳐도 되고, 아래 ‘자동으로 검사받게 하기’를 해 두면 말 안 해도 알아서 검사받아요.</p></div></div><h2>1️⃣ 코덱스 플러그인 설치: 명령어 3줄</h2><p>클로드랑 GPT를 따로 쓰면 결과물을 복사해서 이 창 저 창 옮기느라 시간이 다 가요. 오픈AI가 만든 <b>코덱스 플러그인</b>을 깔면 클로드 코드 안에서 GPT를 바로 불러 쓸 수 있어요.</p><div class="step"><div class="no">1</div><div class="bd"><p>클로드 코드를 열고 입력창에 아래 첫 줄을 붙여 넣고 엔터를 눌러요. 플러그인 가게(마켓플레이스)를 추가하는 명령어예요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">① 클로드 코드 입력창 (마켓 추가)</span>/plugin marketplace add openai/codex-plugin-cc</div><div class="step"><div class="no">2</div><div class="bd"><p>이어서 둘째 줄로 플러그인을 설치해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">② 클로드 코드 입력창 (설치)</span>/plugin install codex@openai-codex</div><div class="step"><div class="no">3</div><div class="bd"><p>마지막 줄로 플러그인을 다시 불러와요. 이제 입력창에 <b>/codex</b>를 쳤을 때 명령어 목록이 뜨면 성공이에요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">③ 클로드 코드 입력창 (다시 불러오기)</span>/reload-plugins</div><details><summary>안 될 때</summary><ul><li><b>/plugin 명령어가 없다고 나와요:</b> 클로드 코드를 최신 버전으로 업데이트한 뒤 다시 해 보세요.</li><li><b>/codex가 안 보여요:</b> ③ /reload-plugins를 한 번 더 치거나 클로드 코드를 껐다 켜세요.</li><li><b>마켓 추가가 실패해요:</b> 철자(openai/codex-plugin-cc)를 그대로 복사했는지 확인하세요.</li></ul></details><h2>2️⃣ 셋업 명령어 치고 GPT 계정으로 로그인</h2><p>플러그인이 깔렸으면 내 GPT 계정을 연결해야 GPT가 일을 해요.</p><div class="step"><div class="no">1</div><div class="bd"><p>입력창에 아래 셋업 명령어를 붙여 넣어요. 필요한 준비가 됐는지 확인하고, 모자란 게 있으면 무엇을 하면 되는지 알려 줘요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창 (셋업)</span>/codex:setup</div><div class="step"><div class="no">2</div><div class="bd"><p>안내에 따라 <b>챗GPT 계정으로 로그인</b>해요. 브라우저 창이 열리면 평소 쓰는 GPT 계정으로 들어가서 허용을 눌러 주세요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>다시 클로드 코드로 돌아와 연결됐다는 안내가 보이면 끝이에요.</p></div></div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>검사는 내 GPT 계정 사용량으로 돌아가요. 요금제에 따라 쓸 수 있는 양이 달라서, 큰 작업을 여러 번 검사받으면 한도에 걸릴 수 있어요.</p></div></div><h2>3️⃣ 역할 나누기: “검사받아” 한 줄이면 끝</h2><p>이제 클로드는 <b>만들기</b>, GPT는 <b>검사</b> 담당이에요. 클로드가 혼자 만들고 혼자 확인하면 자기 실수를 잘 못 봐요. 다른 AI가 한 번 더 보면 놓친 오류가 잡혀요.</p><div class="step"><div class="no">1</div><div class="bd"><p>클로드에게 평소처럼 일을 시켜요(예: “로그인 화면 만들어 줘”).</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>다 만들면 위의 ‘바로 해 보기’ 문장을 붙여 넣어요. 클로드가 GPT에게 검사를 맡기고, 지적을 고친 뒤 마무리해요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>마지막에 ‘무엇을 지적받고 어떻게 고쳤는지’ 3줄 요약이 나오면 한 바퀴 성공이에요.</p></div></div><div class="say bad">❌ “GPT도 한번 봐 줘”</div><div class="say good">✅ “방금 만든 걸 코덱스(GPT)한테 검사받고, 지적받은 걸 고친 다음 다시 검사받아서 통과하면 마무리해 줘”</div><details><summary>자동으로 검사받게 하기 (CLAUDE.md에 넣기)</summary><p>프로젝트 폴더의 <b>CLAUDE.md</b> 파일(클로드 코드가 매번 읽는 규칙 메모)에 아래를 붙여 두면, 말하지 않아도 만들 때마다 검사를 받아요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">CLAUDE.md 맨 아래에 붙여 넣기</span>## 작업 규칙
+- 코드나 문서를 다 만들면 바로 끝내지 말고, 코덱스(GPT)에게 검사를 받는다.
+- 검사에서 나온 지적은 고치고, 고친 뒤 다시 검사받는다.
+- 통과하면 무엇을 고쳤는지 짧게 정리해서 알려 준다.</div></details><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>“이 함수 코덱스한테 검사받아 줘. 특히 빈 값이 들어올 때 깨지는지 봐 달라고 해.”</li><li>“방금 쓴 기획서를 GPT한테 검토받고, 빠진 항목이 있으면 채워서 다시 보여 줘.”</li><li>“배포 전에 GPT한테 전체 변경 사항을 검사받고, 위험한 부분만 목록으로 정리해 줘.”</li></ul></details><h2>🎉 여기까지 하면</h2><p>클로드냐 GPT냐 고민할 필요 없이 <b>둘을 한 팀으로</b> 쓰게 된 거예요. 클로드가 만들고, GPT가 검사하고, 통과하면 클로드가 마무리해요. 다음엔 CLAUDE.md 규칙까지 넣어서 매번 말하지 않아도 자동으로 검사받게 해 보세요.</p><div class="callout info"><div class="ic">📎</div><div class="bd"><p>명령어와 메뉴 이름은 2026-12-21 기준이에요. 플러그인이 업데이트되면 이름이 조금 바뀔 수 있어요. 공식 저장소: github.com/openai/codex-plugin-cc</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

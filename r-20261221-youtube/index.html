@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 유튜브 채널 운영 세팅 가이드 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드가 <em>유튜브 채널</em>을 대신 굴려요</h1>
+  <p class="pin">📌 크롬만 연결하면 대본·제목 10개·쇼츠·댓글·이탈 분석까지 클로드가 해 줘요.</p>
+  <p class="intro">바로 해 보기 → 한 장 요약 → 크롬 연결 → 대본·제목·썸네일 → 쇼츠 → 설명란 → 댓글 → 이탈 구간 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-21 기준</span><span>클로드 유료 요금제 + 크롬</span><span>약 15분</span><span>올리기 전 내용 확인</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 컴퓨터의 <b>크롬 브라우저</b> + <b>클로드</b>예요. 클로드가 내 크롬에서 유튜브 스튜디오 화면을 직접 보고 일해요.</li><li><b>필요한 것:</b> 클로드 계정(크롬 연결은 유료 요금제에서 열려요), 내 유튜브 채널에 로그인된 크롬.</li><li><b>처음이면:</b> 0번(크롬 연결)과 ⚡ 바로 해 보기만 먼저 하세요. 나머지는 하나씩 붙이면 돼요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>크롬 연결(아래 0번)을 끝냈다면, 크롬에서 <b>studio.youtube.com</b> 을 열어 두고 클로드에게 이 문장을 보내세요. 클로드가 내 채널을 읽고 표로 정리해 줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드에게 붙여 넣기</span>지금 열려 있는 내 유튜브 스튜디오를 보고, 내 채널이 어떤 주제를 다루는지, 최근 영상 5개의 조회수와 평균 시청 지속 시간을 표로 정리해 줘. 잘된 영상과 안된 영상의 차이도 세 줄로 알려 줘.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>0</td><td>크롬 확장 설치 + 커넥터 연결</td><td>5분</td><td>처음 한 번만</td></tr><tr><td>1</td><td>한마디로 대본·제목 10개·썸네일</td><td>3분</td><td>뭘 찍을지 막막할 때</td></tr><tr><td>2</td><td>긴 영상 → 쇼츠 5개 구간</td><td>2분</td><td>쇼츠까지 올리고 싶을 때</td></tr><tr><td>3</td><td>검색에 걸리는 설명란</td><td>1분</td><td>업로드 직전</td></tr><tr><td>4</td><td>댓글 답글 초안</td><td>2분</td><td>댓글이 쌓였을 때</td></tr><tr><td>5</td><td>이탈 구간 찾기 → 다음 대본 고치기</td><td>5분</td><td>조회수가 안 오를 때 (제일 강력)</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 0 → 5(내 영상이 어디서 새는지부터) → 1 → 2·3·4. 이탈 구간을 먼저 알면 다음 대본이 확 좋아져요.</p></div></div><h2>0️⃣ 크롬 연결: 클로드가 내 유튜브 스튜디오를 보게 하기</h2><p>유튜브 스튜디오 화면은 로그인한 나만 볼 수 있죠. 클로드 크롬 확장(Claude in Chrome)을 붙이면 클로드가 내 크롬 탭을 직접 읽고 눌러 가며 일할 수 있어요.</p><div class="step"><div class="no">1</div><div class="bd"><p>크롬 웹 스토어에서 <b>Claude</b>(제작: Anthropic) 확장 프로그램을 찾아 <b>Chrome에 추가</b>를 눌러요. 다른 회사가 만든 비슷한 이름은 피하세요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>확장 아이콘을 눌러 클로드 계정으로 로그인해요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>claude.ai 에서 왼쪽 아래 내 이름 → <b>설정(맞춤 설정)</b> → <b>커넥터</b>로 가서 <b>Claude in Chrome</b>이 <b>연결됨</b>인지 확인해요. 안 되어 있으면 <b>연결</b>을 눌러요.</p></div></div><div class="step"><div class="no">4</div><div class="bd"><p>크롬에서 <b>studio.youtube.com</b> 에 내 채널로 로그인해 둬요. 확인: 위 ⚡ 문장을 보냈을 때 내 영상 제목이 표에 나오면 성공이에요.</p></div></div><details><summary>안 될 때</summary><p><b>확장이 안 보이면:</b> 크롬 오른쪽 위 퍼즐 조각 아이콘에서 클로드를 고정(핀)하세요. <b>커넥터에 크롬이 없으면:</b> 요금제에 따라 아직 안 열렸을 수 있어요. <b>스튜디오를 못 읽으면:</b> 유튜브 스튜디오 탭을 맨 앞에 띄우고 다시 부탁해 보세요.</p></details><h2>1️⃣ 한마디로 대본·제목 10개·썸네일</h2><p>매번 "뭘 찍지?"에서 몇 시간씩 날리죠. 이 한마디로 주제부터 썸네일 문구까지 한 번에 받아요.</p><div class="step"><div class="no">1</div><div class="bd"><p>클로드 새 채팅에 아래 문장을 보내요. 내 채널 주제를 한 줄 덧붙이면 더 정확해요(예: "내 채널은 직장인 재테크야").</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>제목 10개 중 마음에 드는 2~3개를 골라 "이 제목으로 썸네일 시안 이미지를 만들어 줘"라고 이어서 부탁해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드에게 붙여 넣기</span>요즘 가장 핫한 이슈 중에서 내 채널 주제에 맞는 걸 하나 골라서 영상 만들어 줘. 순서는 이렇게 해 줘: ① 주제와 고른 이유 ② 10분짜리 대본(첫 15초 훅, 중간에 한 번 더 궁금하게 만드는 장치 포함) ③ 잘 터지는 마케팅 공식(숫자, 손실, 의외성, 질문 등)으로 제목 10개, 각 제목 옆에 쓴 공식 이름 ④ 썸네일 문구 3안과 화면 구성.</div><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>"방금 대본을 7분으로 줄이고, 말하듯 쉬운 문장으로 바꿔 줘."</li><li>"제목 10개 중 클릭률이 가장 높을 것 같은 3개와 이유를 말해 줘."</li><li>"썸네일 글자는 6글자 안으로, 숫자 하나를 꼭 넣어 줘."</li></ul></details><h2>2️⃣ 긴 영상 하나를 쇼츠 5개로</h2><p>긴 영상만 올리면 새 사람이 잘 안 들어와요. 쇼츠는 새 시청자를 데려오는 입구예요.</p><div class="step"><div class="no">1</div><div class="bd"><p>영상 대본을 붙여 넣거나, 크롬에 그 영상을 열어 둔 채로 아래 문장을 보내요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>받은 시간표대로 편집 프로그램(캡컷·프리미어 등)이나 유튜브 스튜디오의 <b>쇼츠 만들기</b>에서 잘라요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드에게 붙여 넣기</span>이 긴 영상(대본 또는 영상 링크)에서 쇼츠로 쓰기 좋은 구간 5개를 골라 줘. 구간마다 시작·끝 시간, 첫 1초에 띄울 자막, 왜 이 구간인지 한 줄을 표로 줘.</div><h2>3️⃣ 검색에 걸리는 설명란</h2><p>설명란 첫 두 줄은 검색과 추천에 쓰여요. 비워 두면 손해예요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드에게 붙여 넣기</span>이 영상의 유튜브 설명란을 써 줘. 첫 두 줄에 검색어(사람들이 실제로 검색할 말)를 자연스럽게 넣고, 타임스탬프(챕터), 관련 영상 안내, 해시태그 3개를 넣어 줘. 과장 표현은 빼 줘.</div><h2>4️⃣ 댓글 답글 초안</h2><p>답글이 달린 채널은 댓글이 더 많이 달려요. 다만 그대로 자동으로 다는 것보다 <b>초안을 보고 내가 확인</b>하는 게 안전해요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">유튜브 스튜디오 댓글 탭을 열고 붙여 넣기</span>유튜브 스튜디오 댓글 탭에서 아직 답글이 없는 최근 댓글을 모아 줘. 댓글마다 내 말투(친근한 존댓말)로 1~2문장 답글 초안을 써 주고, 내가 확인한 것만 달아 줘. 욕설·광고 댓글은 따로 표시만 해 줘.</div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>클로드가 크롬에서 버튼을 누르기 전에는 꼭 내용을 확인하세요. 답글·삭제처럼 남에게 보이는 일은 내가 승인한 것만 하게 해 두는 게 좋아요.</p></div></div><h2>5️⃣ 제일 강력한 것: 이탈 구간 찾고 다음 대본 고치기</h2><p>조회수가 안 오르는 진짜 이유는 대부분 "어느 초에서 사람들이 나갔는지"에 있어요. 클로드가 영상마다 그 순간을 찾아 이유를 짚고 다음 대본을 고쳐 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>크롬에서 유튜브 스튜디오 → <b>분석</b> 탭을 열어 둬요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>아래 문장을 보내요. 클로드가 영상별 <b>시청 지속 시간</b> 그래프를 열어 보며 떨어지는 지점을 찾아요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>받은 "고친 문장"을 다음 영상 대본에 그대로 넣어요. 확인: 다음 영상의 같은 구간 그래프가 덜 떨어지면 성공이에요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">유튜브 스튜디오 분석 탭을 열고 붙여 넣기</span>유튜브 스튜디오 분석 탭에서 내 최근 영상들의 '시청 지속 시간' 그래프를 하나씩 열어 봐. 사람들이 영상을 그만 보는 순간(크게 떨어지는 시점)을 찾고, 그 시점에 화면과 대본에서 무슨 일이 있었는지 보고 왜 나갔는지 알아내 줘. 그리고 다음 영상 대본에서 그 부분을 어떻게 고칠지 고친 문장으로 보여 줘.</div><details><summary>결과 읽는 법</summary><ul><li><b>처음 30초에 크게 떨어짐</b> → 인트로가 길어요. 첫 문장에 결과를 먼저 보여 주세요.</li><li><b>중간에 계단처럼 뚝</b> → 그 장면이 지루했어요. 그 컷만 줄이거나 바꾸세요.</li><li><b>끝에서 떨어짐</b> → 마무리가 길었어요. 정리 멘트를 짧게.</li></ul></details><div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>기획 → 대본·제목·썸네일 → 쇼츠 → 설명란 → 댓글 → 이탈 분석</b>까지 채널 운영 한 바퀴를 클로드와 함께 돌린 거예요. 매주 5번을 한 번씩만 돌려도 영상이 계속 좋아져요.</p></div></div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>메뉴 이름·커넥터·요금제 조건은 2026-12-21 기준이에요. 클로드가 만든 대본·정보는 올리기 전에 사실인지 꼭 확인하세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
