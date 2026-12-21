@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>한글 기안문 플러그인 kordoc · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>메모 5줄이 <em>결재용 한글 기안문</em>으로</h1>
+  <p class="pin">📌 kordoc 하나 깔면, 메모 한 장이 수신·제목·결재란까지 갖춘 한글 공문이 돼요.</p>
+  <p class="intro">영상에서 보여 드린 순서(이 폴더에만 설치 → 한 줄로 기안문 → 한 문장으로 고치기)대로 정리하고, 회사 양식 그대로 채우는 법까지 넣었어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-22 기준</span><span>클로드 코드 + 무료 플러그인</span><span>5분 안팎</span><span>회사 보안 규칙 먼저 확인</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> <b>클로드 코드</b>(데스크톱 앱의 Code 탭, VS Code, 터미널)에서 해요. 일반 클로드 채팅창에서는 플러그인을 못 깔아요.</li><li><b>무엇을:</b> <b>kordoc(코르독)</b>은 문서 업무를 7년 해 온 공무원이 직접 만든 <b>무료 한글 문서 플러그인</b>이에요. 한글(HWP·HWPX)·PDF·엑셀 파일을 읽고, 한글 공문서를 만들어 줘요.</li><li><b>처음이면:</b> 작업할 폴더를 하나 만들고(예: 바탕화면 “기안문”), 그 폴더를 클로드 코드에서 연 다음 아래 순서대로 하세요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>설치가 끝났다면, 작업 폴더에 <b>메모.txt</b>를 만들어 아래 메모를 넣고, 그 아래 한 줄을 클로드 코드에 붙여 넣어 보세요. 1분 안에 결재용 한글 기안문 파일이 폴더에 생겨요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">메모.txt 에 넣을 예시 메모(5줄)</span>노트북 10대 교체
+대당 150만 원, 총 1,500만 원
+팀장님 결재 필요
+이번 주 안에 구매
+수신: 내부결재</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 붙여 넣기</span>메모.txt 보고 팀장님 결재 올릴 기안문을 한글 파일로 만들어 줘. 회사 공문 양식대로.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>kordoc을 이 폴더에만 설치</td><td>1분</td><td>처음 한 번</td></tr><tr><td>2</td><td>메모 넣고 한 줄로 기안문 만들기</td><td>1분 안팎</td><td>기안문이 필요할 때마다</td></tr><tr><td>3</td><td>고칠 것 한 문장으로 고치기</td><td>30초 안팎</td><td>양식·이름이 다를 때</td></tr><tr><td>+</td><td>회사 양식 파일 주고 그대로 채우기</td><td>1분</td><td>회사 서식이 정해져 있을 때</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3. 회사에서 쓰는 기안문 양식(.hwp/.hwpx)이 있으면 ‘보너스’까지 하면 서식이 진짜 회사 문서와 똑같아져요.</p></div></div><h2>1️⃣ 설치: “이 폴더에만 깔아 줘” 한마디</h2><p>플러그인을 컴퓨터 전체에 깔면 다른 작업에도 섞여 들어가요. <b>이 폴더에만(로컬 범위)</b> 깔면 기안문 작업할 때만 쓰여서 깔끔해요.</p><div class="step"><div class="no">1</div><div class="bd"><p>클로드 코드에서 작업 폴더를 연 상태로, 입력창에 아래 문장을 그대로 붙여 넣어요. 클로드가 알아서 플러그인 가게(마켓플레이스)를 추가하고 설치까지 해 줘요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창 (말로 설치)</span>kordoc 플러그인(github: chrisryugj/kordoc)을 이 폴더에만 깔아 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p>“Successfully installed plugin: kordoc@kordoc (scope: local)” 같은 문구가 보이면 성공이에요.</p></div></div><details><summary>직접 명령어로 깔고 싶다면</summary><p>클로드가 대신 실행하는 명령어는 아래 두 줄이에요. 터미널(PowerShell·맥 터미널)에 차례로 붙여 넣어도 똑같아요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널 ① 마켓 추가</span>claude plugin marketplace add chrisryugj/kordoc</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널 ② 이 폴더에만 설치</span>claude plugin install kordoc@kordoc --scope local</div></details><details><summary>안 될 때</summary><ul><li><b>plugin 명령어가 없다고 나와요:</b> 클로드 코드를 최신 버전으로 업데이트한 뒤 다시 해 보세요.</li><li><b>다른 폴더에서 안 보여요:</b> 정상이에요. 이 폴더에만 깔았기 때문이에요. 쓰려는 폴더마다 한 번씩 깔아 주세요.</li><li><b>설치 후에도 기능을 못 찾아요:</b> 클로드 코드를 껐다 켜고 같은 폴더를 다시 열어 보세요.</li></ul></details><h2>2️⃣ 딱 한 줄: 메모 → 결재용 기안문</h2><p>팀장님이 불러 준 내용을 받아 적은 메모만 있으면 돼요. 수신·제목·결재란까지 공문 양식에 맞춰 한글 파일로 만들어 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>작업 폴더에 <b>메모.txt</b>를 만들고 받아 적은 내용을 5줄 안팎으로 넣어요(위 예시 메모를 써도 돼요).</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>아래 한 줄을 클로드 코드 입력창에 붙여 넣어요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창</span>메모.txt 보고 팀장님 결재 올릴 기안문을 한글 파일로 만들어 줘. 회사 공문 양식대로.</div><div class="step"><div class="no">3</div><div class="bd"><p>폴더에 생긴 <b>.hwpx(또는 .hwp) 파일</b>을 한글에서 열어 보세요. 맨 위 결재란(담당·팀장), 수신, 제목, 표까지 들어 있으면 성공이에요.</p></div></div><div class="say bad">❌ “기안문 써 줘”</div><div class="say good">✅ “메모.txt 보고 팀장님 결재 올릴 기안문을 한글 파일로 만들어 줘. 회사 공문 양식대로.”</div><h2>3️⃣ 고칠 것도 한 문장</h2><p>나온 문서에서 바꿀 곳이 있으면 파일을 직접 고치지 말고, 클로드에게 한 문장으로 말하세요. 같은 파일을 고쳐서 다시 저장해 줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창 (수정 예시)</span>합계는 표 맨 아래로 옮기고, 회사 이름은 한빛상사, 담당 김민수 대리, 팀장 박지영으로 채워 줘.</div><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>“결재란에 과장 칸을 하나 더 넣어 줘.”</li><li>“금액은 천 단위 쉼표를 넣고, 합계는 굵게 해 줘.”</li><li>“이 기안문 내용으로 품의서도 같은 양식으로 하나 더 만들어 줘.”</li></ul></details><h2>🎁 보너스: 회사 양식 그대로 채우기</h2><p>회사마다 기안문 서식이 달라요. 평소 쓰는 <b>회사 공문 양식 파일(.hwp나 .hwpx)</b>을 작업 폴더에 넣고 말하면, 그 양식의 서식은 그대로 두고 내용만 채워 줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창</span>회사양식.hwpx 서식 그대로 두고, 메모.txt 내용을 넣어서 기안문 만들어 줘.</div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>회사 내부 문서를 다룰 때는 회사 보안 규칙을 먼저 확인하세요. 개인 정보·대외비 내용은 빼고 연습해 보는 걸 추천해요. 만든 문서는 올리기 전에 숫자와 이름을 꼭 한 번 눈으로 확인하세요.</p></div></div><h2>🎉 여기까지 하면</h2><p>메모 몇 줄만 있으면 <b>결재 올릴 한글 기안문</b>이 1분 안에 나오고, 고칠 것도 한 문장이면 끝나요. 다음엔 한글·PDF·엑셀 자료를 폴더에 넣고 “이 자료들 요약해서 보고서로 만들어 줘”도 시켜 보세요.</p><div class="callout info"><div class="ic">📎</div><div class="bd"><p>2026-12-22 기준이에요. 플러그인이 업데이트되면 설치 문구가 조금 바뀔 수 있어요. 공식 저장소: github.com/chrisryugj/kordoc</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
