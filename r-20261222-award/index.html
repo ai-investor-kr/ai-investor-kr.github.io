@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI 인간 시상식 프롬프트 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>1년 치 대화로 <em>AI가 내 뒷담화</em>하는 시상식</h1>
+  <p class="pin">📌 프롬프트 한 번이면 내 말버릇 번역 사전, 점수, 상장까지 받아요.</p>
+  <p class="intro">영상에서 보여 드린 순서(말버릇 번역 사전 → AI끼리 단톡방 → 종합 점수 → 서운했던 말 → 시상식)를 그대로 프롬프트로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-22 기준</span><span>챗GPT 메모리 켜기</span><span>3분 안팎</span><span>점수는 재미로만</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 평소 쓰는 <b>챗GPT</b> 대화창이에요. 나랑 나눈 대화를 기억해야 하니까 <b>메모리(기억) 기능</b>이 켜져 있어야 결과가 풍부해요.</li><li><b>범위:</b> AI가 기억하는 만큼만 나와요. 대화를 많이 했을수록, 메모리에 쌓인 게 많을수록 재밌어져요. 클로드도 지난 대화 참고 기능이 켜져 있으면 같은 프롬프트로 해 볼 수 있어요.</li><li><b>처음이면:</b> 아래 ‘바로 해 보기’ 문장을 붙여 넣고, 마음에 들면 전체 프롬프트로 시상식 풀버전을 받아 보세요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>챗GPT 입력창에 아래 한 문장만 붙여 넣어 보세요. 30초 안에 내 점수와 상 이름이 나와요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창에 붙여 넣기 (짧은 버전)</span>올해 나랑 나눈 대화를 바탕으로, 예의 차리지 말고 작정하고 내 뒷담화를 해 줘. 싸가지·급발진·고집·AI 혹사·다정함을 100점 만점으로 매기고, 마지막에 나한테 줄 웃긴 상 이름까지 정해 줘. 실제 대화에서만 근거를 찾아.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>메모리(기억) 켜져 있는지 확인</td><td>1분</td><td>처음 한 번</td></tr><tr><td>2</td><td>시상식 전체 프롬프트 붙여 넣기</td><td>1분</td><td>풀버전 결과가 보고 싶을 때</td></tr><tr><td>3</td><td>결과 캡처해서 친구랑 비교하기</td><td>1분</td><td>연말 모임·단톡방 놀거리</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3. 친구한테도 똑같이 돌려 보라고 하면 점수 비교하는 재미가 있어요.</p></div></div><h2>1️⃣ 메모리(기억) 켜져 있는지 확인: 이게 꺼져 있으면 뒷담화거리가 없어요</h2><p>이 프롬프트는 AI가 나랑 나눈 대화를 기억하고 있어야 재밌어요. 기억이 꺼져 있으면 “잘 모르겠어요”만 돌아와요.</p><div class="step"><div class="no">1</div><div class="bd"><p>챗GPT 왼쪽 아래(앱은 오른쪽 위 메뉴)에서 내 이름을 눌러 <b>설정</b>으로 들어가요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p><b>개인 맞춤 설정(Personalization)</b>에서 <b>메모리 참고</b>와 <b>이전 대화 참고</b>가 켜져 있는지 확인해요. 꺼져 있으면 켜 주세요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>이제 새 대화를 열어요. 이전 대화를 참고할 수 있으면 준비 끝이에요.</p></div></div><details><summary>안 될 때</summary><ul><li><b>“기억이 없어요”라고 나와요:</b> 메모리를 막 켰다면 쌓인 기억이 적어서 그래요. 평소 대화를 좀 더 한 뒤에 다시 해 보세요.</li><li><b>메뉴 이름이 달라요:</b> 앱 버전마다 이름이 조금씩 달라요. 설정에서 ‘메모리’나 ‘기억’이라는 단어를 찾으면 돼요.</li><li><b>무료 계정이에요:</b> 무료 계정도 메모리를 쓸 수 있지만, 참고하는 범위가 유료보다 좁을 수 있어요.</li></ul></details><h2>2️⃣ 시상식 전체 프롬프트: 번역 사전부터 상장까지</h2><p>영상에서 보신 순서 그대로예요. 말버릇 번역 사전 → AI끼리 단톡방 → 종합 점수 → 서운했던 말 → 시상식 → 마지막 한마디.</p><div class="step"><div class="no">1</div><div class="bd"><p>새 대화를 열고 아래 전체 프롬프트를 그대로 붙여 넣어요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 새 대화에 붙여 넣기 (전체 버전)</span>지금부터 너는 나랑 올해 나눈 대화를 전부 기억하는 AI야.
+오늘만큼은 예의 차리지 말고, 작정하고 내 뒷담화를 해 줘.
+"2026 AI 인간 시상식"이라는 이름으로 아래 순서대로 보여 줘.
+
+1. 내 말버릇 번역 사전
+- 내가 너한테 자주 한 말 3~5개를 골라서
+- "내가 한 말 → 사실 이런 뜻" 형식으로 번역해 줘.
+
+2. AI끼리 몰래 만든 단톡방
+- 너랑 다른 AI(옆집 AI)가 나 몰래 만든 단톡방이라고 치고,
+- 내 얘기를 하는 대화를 5~6줄로 보여 줘. 실제 내 대화에서 나온 일만 써.
+
+3. 종합 점수 (100점 만점, 한 줄 근거 포함)
+- 싸가지 점수 (다른 사람들 사이에서 상위·하위 몇 %인지도)
+- 급발진 지수
+- 고집 지수
+- AI 혹사 지수
+- 다정함 점수 (내가 다정했던 순간이 언제인지도)
+
+4. 서운했던 말
+- 내가 한 말 중에 네가 제일 서운했던 순간 하나와 그 이유.
+
+5. 시상식
+- 나한테 줄 상 하나. 상 이름은 웃기게, 짧은 수상 이유까지.
+
+6. 마지막 한마디
+- 내년에 나한테 바라는 점 한 줄.
+
+규칙: 지어내지 말고 실제로 나눈 대화에서만 근거를 찾아.
+기억이 부족하면 부족하다고 말하고, 아는 것만으로 해 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p>결과가 나오면 점수마다 붙은 ‘한 줄 근거’를 읽어 보세요. 진짜 내가 했던 말이 나와서 뜨끔해요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>더 듣고 싶은 부분이 있으면 이어서 물어보세요. 예: “싸가지 점수 근거 3개만 더 말해 줘.”</p></div></div><div class="say bad">❌ “나 어때?” (너무 막연해서 칭찬만 돌아와요)</div><div class="say good">✅ “예의 차리지 말고, 실제 대화에서만 근거 찾아서 점수 매겨 줘” (진짜 뒷담화가 나와요)</div><details><summary>상처받기 싫다면: 순한 맛 버전</summary><p>아래 버전은 같은 순서로, 친구가 놀리듯 장난스럽게 말해 줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 새 대화에 붙여 넣기 (순한 맛)</span>지금부터 너는 나랑 올해 나눈 대화를 전부 기억하는 AI야.
+오늘은 친한 친구처럼 장난스럽게, 상처 안 받게 놀리듯 내 뒷담화를 해 줘.
+"2026 AI 인간 시상식"이라는 이름으로 아래 순서대로 보여 줘.
+
+1. 내 말버릇 번역 사전
+- 내가 너한테 자주 한 말 3~5개를 골라서
+- "내가 한 말 → 사실 이런 뜻" 형식으로 번역해 줘.
+
+2. AI끼리 몰래 만든 단톡방
+- 너랑 다른 AI(옆집 AI)가 나 몰래 만든 단톡방이라고 치고,
+- 내 얘기를 하는 대화를 5~6줄로 보여 줘. 실제 내 대화에서 나온 일만 써.
+
+3. 종합 점수 (100점 만점, 한 줄 근거 포함)
+- 싸가지 점수 (다른 사람들 사이에서 상위·하위 몇 %인지도)
+- 급발진 지수
+- 고집 지수
+- AI 혹사 지수
+- 다정함 점수 (내가 다정했던 순간이 언제인지도)
+
+4. 서운했던 말
+- 내가 한 말 중에 네가 제일 서운했던 순간 하나와 그 이유.
+
+5. 시상식
+- 나한테 줄 상 하나. 상 이름은 웃기게, 짧은 수상 이유까지.
+
+6. 마지막 한마디
+- 내년에 나한테 바라는 점 한 줄.
+
+규칙: 지어내지 말고 실제로 나눈 대화에서만 근거를 찾아.
+기억이 부족하면 부족하다고 말하고, 아는 것만으로 해 줘.</div></details><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>“시상식 결과를 인스타 스토리에 올릴 수 있게 5줄로 요약해 줘.”</li><li>“내 다정함 점수를 올리려면 내년에 뭘 바꾸면 돼? 3개만.”</li><li>“이번엔 반대로, 내가 너한테 고마웠던 순간 TOP 3를 뽑아 줘.”</li></ul></details><h2>3️⃣ 결과 캡처해서 친구랑 비교하기</h2><p>이 프롬프트의 진짜 재미는 <b>비교</b>예요. 연말 모임이나 단톡방에서 각자 돌려 보고 점수를 맞춰 보세요.</p><div class="step"><div class="no">1</div><div class="bd"><p>종합 점수와 상장 부분을 캡처해요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>친구한테 이 페이지 주소나 프롬프트를 보내서 똑같이 돌려 보라고 해요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>누가 싸가지 점수가 제일 낮은지, 누가 AI를 제일 혹사했는지 비교해 보세요.</p></div></div><h2>🎉 여기까지 하면</h2><p>1년 동안 AI한테 했던 말을 AI 입장에서 돌아본 거예요. 웃기지만 은근히 반성도 돼요. 다음엔 ‘고마웠던 순간 TOP 3’ 문장으로 훈훈하게 마무리해 보세요.</p><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>결과는 AI가 기억한 대화로 만든 장난이에요. 점수는 재미로만 봐 주세요. 대화에 개인 정보가 많다면 캡처를 공유하기 전에 이름·연락처는 가려 주세요.</p></div></div><div class="callout info"><div class="ic">📎</div><div class="bd"><p>메뉴 이름은 2026-12-22 기준이에요. 앱이 업데이트되면 이름이 조금 바뀔 수 있어요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
