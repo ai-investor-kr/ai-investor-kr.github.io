@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>기출 패턴 분석 프롬프트 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>기출 7년 치로 <em>나올 단원</em> 먼저 보기</h1>
+  <p class="pin">📌 기출 파일 + 프롬프트 하나면, 단원별 나올 확률표와 공부 순서가 나와요.</p>
+  <p class="intro">영상에서 보여 드린 세 단계(기출 5~7년 치 올리기 → 비밀 프롬프트 붙여 넣기 → 확률표로 공부 순서 정하기)를 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-22 기준</span><span>챗GPT + 기출 PDF</span><span>10분 안팎</span><span>예측이지 보장 아님</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> <b>챗GPT</b>(앱이나 chatgpt.com) 대화창에서 해요. 파일 올리기(＋ 버튼)가 되는 곳이면 돼요.</li><li><b>필요한 것:</b> 내 시험의 <b>최근 5~7년 치 기출문제 파일</b>(PDF). 글자를 고를 수 있는 PDF일수록 잘 읽어요.</li><li><b>처음이면:</b> 아래 1→2→3 순서대로 하세요. 기출만 있으면 10분 안에 단원별 확률표가 나와요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>기출 파일을 챗GPT에 올린 다음, 대괄호 [ ] 안만 내 시험에 맞게 바꿔서 그대로 붙여 넣으세요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창에 붙여 넣기 (기출 올린 뒤)</span>너는 [시험 이름] 출제 경향을 분석하는 전문가야.
+내가 올린 최근 [5~7]년 치 기출문제를 전부 읽고, 아래 순서대로 정리해 줘.
+
+1) 출제자 심리: 해마다 반복해서 묻는 개념, 함정을 자주 파는 지점, 난이도를 올리는 방식
+2) 문제 패턴: 단원별 출제 횟수, 자주 나오는 문제 유형, 최근 늘거나 줄어든 단원
+3) 예측 표: | 단원 | 나올 확률(%) | 근거(몇 년 중 몇 번, 어떤 패턴) | 를 확률 높은 순서로
+4) 공부 순서: 남은 [N]주 동안 확률 높은 단원부터 볼 수 있게 주별 계획
+
+확실하지 않은 건 '추측'이라고 표시하고, 기출에 없는 내용은 지어내지 마.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>최근 5~7년 치 기출 PDF 모으기</td><td>5분</td><td>처음 한 번</td></tr><tr><td>2</td><td>챗GPT에 올리고 비밀 프롬프트 붙여 넣기</td><td>3분</td><td>시험마다 한 번</td></tr><tr><td>3</td><td>확률표 보고 공부 순서 정하기</td><td>2분</td><td>계획 세울 때</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3. 표가 나온 뒤엔 아래 ‘상황별 바로 쓰는 문장’으로 틀린 문제·남은 날짜까지 넣어 계획을 다듬어 보세요.</p></div></div><h2>1️⃣ 기출 5~7년 치 모으기: 재료가 반이에요</h2><p>챗GPT는 내가 준 기출만큼만 패턴을 봐요. 1~2년 치만 주면 우연히 나온 단원을 ‘자주 나온다’고 착각할 수 있어서, 최근 <b>5~7년 치</b>를 한꺼번에 주는 게 핵심이에요.</p><div class="step"><div class="no">1</div><div class="bd"><p>내 시험의 공식 기출 자료실에서 연도별 문제지를 받아요. 예) 수능·모의평가 = 한국교육과정평가원 누리집, 공무원 = 사이버국가고시센터, 국가기술자격 = 큐넷(Q-net).</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>파일 이름을 <b>2019_기출.pdf, 2020_기출.pdf</b>처럼 연도로 맞춰 두면 챗GPT가 해마다 비교하기 쉬워요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>문제지만 있으면 돼요. 정답·해설 파일이 있으면 같이 올려도 좋아요(유형 분류가 더 정확해져요).</p></div></div><details><summary>안 될 때</summary><ul><li><b>사진으로 찍은 PDF라 글자를 못 읽어요:</b> 공식 자료실의 원본 PDF를 다시 받거나, 한 번에 2~3개씩 나눠서 올려 보세요.</li><li><b>파일이 너무 많다고 나와요:</b> 연도를 두 묶음으로 나눠서 올리고, 두 번째 묶음 때 ‘앞에 올린 것과 합쳐서 분석해 줘’라고 붙이세요.</li><li><b>무료 계정 업로드 한도:</b> 하루에 올릴 수 있는 파일 수가 정해져 있을 수 있어요. 한도에 걸리면 다음 날 이어서 하세요.</li></ul></details><h2>2️⃣ 비밀 프롬프트 붙여 넣기: 출제자 머릿속부터</h2><p>그냥 “요약해 줘”라고 하면 문제 내용만 줄여 줘요. 이 프롬프트는 <b>출제자 심리</b>(반복해서 묻는 것, 함정 파는 곳)와 <b>문제 패턴</b>(단원별 횟수, 유형)을 먼저 뽑게 해서, 그걸 근거로 확률을 매기게 해요.</p><div class="step"><div class="no">1</div><div class="bd"><p>챗GPT 입력창 왼쪽 <b>＋ 버튼</b>을 눌러 기출 파일들을 한꺼번에 올려요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>위 ‘바로 해 보기’ 프롬프트를 붙여 넣고, <b>[시험 이름]</b>, <b>[5~7]</b>, <b>[N]주</b>만 내 상황으로 바꿔요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>엔터를 누르면 기출을 하나씩 읽은 뒤 1) 출제자 심리 2) 문제 패턴 3) 예측 표 4) 공부 순서가 차례로 나와요.</p></div></div><div class="say bad">❌ “이 기출 요약해 줘”</div><div class="say good">✅ “출제자 심리랑 문제 패턴부터 뽑고, 그걸 근거로 단원별 나올 확률을 표로 정리해 줘”</div><h2>3️⃣ 확률표 보고 공부 순서 정하기</h2><p>표에서 확률이 높은 단원부터 보면, 같은 시간에 점수로 이어지는 공부를 먼저 하게 돼요. 전 범위를 처음부터 다 보다가 시간이 모자라는 일을 줄여 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p><b>근거 칸</b>을 꼭 읽어요. ‘7년 중 6번’처럼 횟수가 적혀 있으면 믿을 만하고, ‘추측’ 표시가 있으면 가볍게 봐요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>확률 상위 단원 → 내가 약한 단원 순서로 계획을 짜요. 아래 두 번째 문장을 쓰면 내 오답까지 반영돼요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>확률이 낮은 단원도 버리지 말고 마지막 주에 훑어요. 예측이 빗나가도 대비가 돼요.</p></div></div><details><summary>상황별 바로 쓰는 문장 3개</summary><p><b>① 상위 단원 깊게 보기</b></p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창</span>표에서 1~3위 단원만 골라서, 각 단원에서 해마다 나온 문제 유형을 한 줄씩 비교해 줘. 올해 나올 만한 변형 문제도 2개씩 만들어 줘.</div><p><b>② 내 오답이랑 합치기</b></p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창</span>내가 틀린 문제 번호는 [번호들]이야. 이 문제들이 어느 단원·유형인지 묶어 주고, 예측 표의 확률과 같이 봤을 때 내가 제일 먼저 메워야 할 빈칸 3개를 알려 줘.</div><p><b>③ 날짜별 계획표</b></p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창</span>시험까지 [N]일 남았어. 예측 표 기준으로 하루 [시간]씩 공부할 때 날짜별 계획표를 만들어 줘. 확률 낮은 단원은 마지막 주에 빠르게 훑는 걸로.</div></details><h2>🎉 여기까지 하면</h2><p>전 범위를 처음부터 붙잡는 대신, <b>기출이 말해 주는 순서</b>대로 공부하게 된 거예요. 시험이 바뀌면 그 시험 기출로 똑같이 한 번 더 돌리면 돼요.</p><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>이건 <b>보장이 아니라 패턴으로 하는 예측</b>이에요. 새 출제 범위나 제도가 바뀐 해에는 맞지 않을 수 있으니, 공식 출제 범위 안내도 같이 확인하세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
