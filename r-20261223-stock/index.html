@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>주식 1만 번 시뮬레이션 스킬 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>주식 사기 전에 <em>1만 번 미리</em> 돌려 보기</h1>
+  <p class="pin">📌 내 매매 계획을 넣으면 익절·손절 확률이 숫자로 나와요.</p>
+  <p class="intro">영상에서 보여 드린 순서(스킬 설치 → 1만 번 시뮬레이션 → 국회의원 신고서)를 그대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-23 기준</span><span>무료 · API 키 없음</span><span>설치 2분</span><span>미국 주식만</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> <b>클로드 코드</b>(또는 스킬을 쓸 수 있는 클로드 앱)에서 써요. 무료 공개 도구(MIT)라 가입·API 키가 필요 없어요.</li><li><b>범위:</b> <b>미국 주식(뉴욕 장)</b>만 돼요. 최근 60일 5분봉으로 1만 번 돌려 보는 <b>시뮬레이션이지 예측이 아니에요</b>. Anthropic 공식 도구도 아니에요.</li><li><b>처음이면:</b> 아래 ‘바로 해 보기’로 영상 속 테슬라 예시를 그대로 돌려 보고, 그다음 내 종목으로 바꿔 보세요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>클로드 대화창에 아래 두 줄만 붙여 넣으면 스킬 설치를 클로드가 알아서 해요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드(클로드 코드) 입력창에 붙여 넣기</span>https://github.com/Jakeschincariol/day-trader-skill
+
+install skill</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>스킬 설치</td><td>2분</td><td>처음 한 번</td></tr><tr><td>2</td><td>1만 번 미리 돌려 보기(타임머신)</td><td>1~2분</td><td>사기 직전 “그냥 사도 되나?” 싶을 때</td></tr><tr><td>3</td><td>국회의원 주식 신고서 보기</td><td>1분</td><td>남들보다 빨리 정보를 받고 싶을 때</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2(테슬라 예시) → 2(내 종목) → 3. 결과가 “동전 던지기”로 나오면 사지 않고 거르는 게 이 스킬의 핵심이에요.</p></div></div><h2>1️⃣ 스킬 설치: 두 줄 붙여 넣으면 끝</h2><p>day-trader-skill은 클로드에 붙이는 주식 스킬 11개 묶음이에요. 그중 영상에서 보여 드린 건 <b>타임머신(1만 번 미리 돌려 보기)</b>과 <b>국회의원 신고서 추적</b>이에요.</p><div class="step"><div class="no">1</div><div class="bd"><p>클로드 코드를 열고(터미널에서 <code>claude</code>) 위 ‘바로 해 보기’ 두 줄을 붙여 넣어요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>클로드가 저장소를 받아 스킬 폴더에 넣어 줘요. 중간에 허락을 물어보면 <b>허용</b>을 눌러요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>입력창에 <code>/trader</code>를 쳐 봐서 <code>trader-timemachine</code>, <code>trader-pelosi</code> 같은 이름이 보이면 성공이에요.</p></div></div><details><summary>플러그인으로 설치하고 싶다면</summary><p>클로드 코드에서 아래 두 줄을 차례로 입력해요. 이 경우 이름 앞에 <code>day-trader-skill:</code>이 붙어요(예: <code>/day-trader-skill:trader-timemachine</code>).</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 붙여 넣기</span>/plugin marketplace add Jakeschincariol/day-trader-skill
+/plugin install day-trader-skill@day-trader-skill</div></details><details><summary>안 될 때</summary><ul><li><b>파이썬이 없다고 나와요:</b> 도구가 파이썬 3.8 이상으로 돌아가요. python.org에서 설치한 뒤 다시 해 보세요. 따로 설치할 패키지는 없어요.</li><li><b>슬래시 명령이 안 보여요:</b> 클로드 코드를 껐다 켜 보세요.</li><li><b>클로드 코드가 없어요:</b> 일반 클로드 채팅에 스킬 파일(SKILL.md) 내용을 붙여 넣어도 방법은 따라 해요. 다만 실제 1만 번 계산 도구는 클로드 코드에서 돌아가요.</li></ul></details><h2>2️⃣ 사기 전에 1만 번 돌려 보기: “그냥 사도 되나?”를 숫자로</h2><p>살까 말까 불안할 때 감으로 누르지 말고, 내 매매 계획(진입·손절·목표)을 넣어 장 마감까지 1만 번 미리 돌려 봐요. 그 종목의 최근 움직임으로 하루를 1만 번 다시 만들어 보는 거예요.</p><div class="step"><div class="no">1</div><div class="bd"><p>먼저 영상과 같은 테슬라 예시로 연습해요. 아래를 그대로 붙여 넣어요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 붙여 넣기 (영상 속 테슬라 예시)</span>/trader-timemachine
+종목: TSLA
+진입가: 364.18
+손절가: 358.32
+목표가: 370.04
+오늘 장 마감까지 1만 번 돌려 보고, 목표 먼저·손절 먼저·장 끝까지 안 닿음 확률을 표로 보여 줘.
+같은 조건이 과거에 나왔던 날 결과도 같이 보여 주고, 한 줄로 결론(살 만한지)을 말해 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p>결과 표에서 세 숫자를 봐요: <b>목표 먼저</b>(익절), <b>손절 먼저</b>, <b>장 끝까지 안 닿음</b>. 영상 예시는 29.4% · 25.5% · 45.1%로 거의 동전 던지기였어요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>이제 내 종목으로 바꿔서 돌려 봐요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 붙여 넣기 (내 종목)</span>/trader-timemachine
+종목: [내가 사려는 미국 주식 티커]
+진입가: [살 가격]
+손절가: [이 아래로 가면 팔 가격]
+목표가: [이 위로 가면 팔 가격]
+1만 번 돌려 보고 목표 먼저 / 손절 먼저 / 장 끝까지 안 닿음 확률을 알려 줘.
+결론은 "살 만함 / 동전 던지기 / 거르기" 중 하나로 말해 줘.</div><div class="say bad">❌ “테슬라 사도 돼?” (예측해 달라는 말이라 답이 흐려져요)</div><div class="say good">✅ “진입 364.18, 손절 358.32, 목표 370.04로 1만 번 돌려서 확률 보여 줘” (숫자로 답이 나와요)</div><details><summary>결과 읽는 법</summary><ul><li><b>목표 먼저 &gt; 손절 먼저가 확실히 크면:</b> 계획이 그 종목 움직임과 잘 맞는다는 뜻이에요.</li><li><b>둘이 비슷하면:</b> 동전 던지기예요. 사지 않고 거르거나, 손절·목표 폭을 바꿔 다시 돌려 봐요.</li><li><b>‘장 끝까지 안 닿음’이 크면:</b> 목표를 너무 멀리 잡았을 수 있어요.</li></ul></details><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>“목표가를 1.5배로 늘리면 확률이 어떻게 바뀌는지 같이 보여 줘.”</li><li>“같은 조건이 지난 60일에 몇 번 나왔고, 그때 실제로 어떻게 끝났는지 표로.”</li><li>“이 결과를 초보도 알게 세 줄로 요약해 줘.”</li></ul></details><h2>3️⃣ 미국 국회의원 주식 신고서, 올라오자마자 보기</h2><p>미국 하원의원은 주식을 사고팔면 신고서를 내야 하고, 이건 미국 하원 사무처(House Clerk)에 공개돼요. 이 스킬은 새 신고서를 바로 읽어서 누가 뭘 샀는지 정리해 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>아래를 붙여 넣어요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 붙여 넣기</span>/trader-pelosi
+미국 하원의원 주식 거래 신고서 중 최근 7일 안에 새로 올라온 것만 보여 줘.
+누가, 어떤 종목을, 사고팔았는지, 금액 범위와 신고 날짜를 표로 정리해 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p>표에서 <b>누가 · 종목 · 매수/매도 · 금액 범위 · 신고 날짜</b>를 확인해요. 신고는 거래 뒤 늦게 올라오는 경우가 많으니 날짜를 꼭 같이 봐요.</p></div></div><details><summary>안 될 때</summary><ul><li><b>SEC 관련 도구가 이름·이메일을 물어봐요:</b> 미국 공시 사이트 규칙이라 그래요. 안내대로 설정 파일에 내 이름과 이메일을 넣으면 돼요.</li><li><b>결과가 비어 있어요:</b> 그 기간에 새 신고가 없을 수 있어요. 기간을 30일로 늘려 보세요.</li></ul></details><h2>🎉 여기까지 하면</h2><p>사기 전에 내 계획을 1만 번 미리 시험하고, 국회의원 거래 소식은 남보다 빨리 받는 준비가 끝났어요. 다음엔 같은 묶음의 <code>/trader-exit</code>(손절·목표 정하기)도 써 보세요.</p><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>이 자료는 도구 사용법 안내예요. 시뮬레이션은 과거 움직임으로 만든 확률일 뿐 미래 수익을 보장하지 않아요. 투자 판단과 결과는 본인 책임이에요. 실제 주문은 처음엔 모의투자로 연습하세요.</p></div></div><div class="callout info"><div class="ic">📎</div><div class="bd"><p>도구: day-trader-skill (MIT, 무료, 외부 개발자 제작 · Anthropic 공식 아님). 내용은 2026-12-23 기준 공개 설명서를 보고 정리했어요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
