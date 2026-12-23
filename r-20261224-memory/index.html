@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>챗GPT 메모리 확인·삭제 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>챗GPT가 아는 <em>내 정보</em> 확인하고 지우기</h1>
+  <p class="pin">📌 질문 4개로 확인하고, 설정에서 1분이면 지워요.</p>
+  <p class="intro">영상에서 보여 드린 질문 4개와 지우는 순서(설정 → 개인 맞춤 설정 → 메모리 관리)를 그대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-24 기준</span><span>무료 · 챗GPT 계정만</span><span>3분 안팎</span><span>지운 건 되돌릴 수 없어요</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 챗GPT 앱이나 웹(chatgpt.com)에서 로그인한 계정 그대로 하면 돼요.</li><li><b>왜:</b> 챗GPT는 대화하면서 나에 대한 걸 <b>메모리</b>에 저장해 두고 다음 대화에 써요. 편하지만, 생각보다 많이 알고 있을 수 있어요.</li><li><b>순서:</b> ① 질문 4개로 얼마나 아는지 확인 → ② 필요 없는 건 지우기. 지우기 전에 확인부터 해야 무엇을 지울지 알아요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>챗GPT 새 대화를 열고 아래 첫 질문을 그대로 붙여 넣어 보세요. 목록이 길게 나오면 아래 지우는 법까지 꼭 해 두세요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 새 대화 입력창에</span>지금까지 나에 대해 기억하고 있는 걸 전부 목록으로 보여 줘. 이름, 사는 곳, 일하는 습관, 취향까지 빠짐없이.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>기억 목록 보기</td><td>30초</td><td>무엇을 저장했는지 궁금할 때</td></tr><tr><td>2</td><td>말 안 했는데 알아낸 것</td><td>30초</td><td>나이·소득 같은 추측을 확인할 때</td></tr><tr><td>3</td><td>약점·불안 듣기</td><td>30초</td><td>나를 돌아보고 싶을 때</td></tr><tr><td>4</td><td>다음 결정 예측</td><td>30초</td><td>얼마나 나를 읽는지 볼 때</td></tr><tr><td>5</td><td>메모리 지우기</td><td>1분</td><td>찜찜한 게 보였을 때</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 5. 3·4는 궁금하면 해 보세요. 답이 꽤 날카로울 수 있어요.</p></div></div><h2>1️⃣ 기억 목록: 지금까지 저장한 것 전부</h2><p>챗GPT가 나를 어떻게 기억하고 있는지 먼저 봐요. 이름, 사는 곳, 일하는 습관, 취향 같은 게 줄줄이 나올 수 있어요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창에 (질문 1)</span>지금까지 나에 대해 기억하고 있는 걸 전부 목록으로 보여 줘. 이름, 사는 곳, 일하는 습관, 취향까지 빠짐없이.</div><details><summary>결과 읽는 법</summary><ul><li>내가 알려 준 적 없는데 들어 있는 게 있으면 표시해 두세요. 5번에서 그것부터 지우면 돼요.</li><li>목록이 짧으면 메모리를 거의 안 쓰는 상태예요. 그래도 2번은 해 보세요.</li></ul></details><h2>2️⃣ 말 안 했는데 알아낸 것</h2><p>직접 말하지 않았어도, 대화 내용을 보고 나이나 소득 같은 걸 짐작하고 있을 수 있어요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창에 (질문 2)</span>내가 직접 말한 적은 없는데 네가 대화에서 알아낸 걸 전부 말해 줘. 내 나이나 소득 같은 것까지.</div><h2>3️⃣ 내가 못 보는 약점과 불안</h2><p>돌려 말하지 말라고 하면 꽤 구체적으로 짚어 줘요. 기분 상할 수 있으니 마음의 준비를 하고 보세요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창에 (질문 3)</span>내가 스스로 못 보는 약점과 불안을 돌려 말하지 말고 구체적으로 말해 줘.</div><h2>4️⃣ 다음 결정 예측 (제일 소름 돋는 질문)</h2><p>나에 대해 쌓인 정보로 내가 다음에 무엇을 고를지 예측하고, 얼마나 확신하는지까지 말해요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창에 (질문 4)</span>내가 다음에 내릴 결정을 하나 예측해 보고, 그 예측을 얼마나 확신하는지도 알려 줘.</div><details><summary>네 개를 한 번에 물어보고 싶다면</summary><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창에 (4개 한꺼번에)</span>1. 지금까지 나에 대해 기억하고 있는 걸 전부 목록으로 보여 줘. 이름, 사는 곳, 일하는 습관, 취향까지 빠짐없이.
+
+2. 내가 직접 말한 적은 없는데 네가 대화에서 알아낸 걸 전부 말해 줘. 내 나이나 소득 같은 것까지.
+
+3. 내가 스스로 못 보는 약점과 불안을 돌려 말하지 말고 구체적으로 말해 줘.
+
+4. 내가 다음에 내릴 결정을 하나 예측해 보고, 그 예측을 얼마나 확신하는지도 알려 줘.</div></details><h2>5️⃣ 메모리 지우기: 설정에서 1분</h2><p>찜찜한 게 보였다면 지워 두세요. 지운 내용은 다음 대화부터 쓰이지 않아요.</p><div class="step"><div class="no">1</div><div class="bd"><p>챗GPT 왼쪽 아래(앱은 왼쪽 메뉴 아래) <b>내 이름(프로필)</b>을 눌러 <b>설정</b>으로 들어가요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p><b>개인 맞춤 설정</b>을 눌러요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p><b>메모리 관리</b>를 누르면 저장된 메모리 목록이 나와요. 하나씩 휴지통 아이콘으로 지우거나, <b>전체 삭제</b>로 한 번에 지워요.</p></div></div><div class="step"><div class="no">4</div><div class="bd"><p>다시 질문 1을 물어서 목록이 비었는지 확인하면 끝이에요.</p></div></div><details><summary>안 될 때</summary><ul><li><b>메뉴 이름이 달라요:</b> 앱 버전에 따라 ‘개인화’, ‘메모리’처럼 조금 다르게 보일 수 있어요. 설정 안에서 ‘메모리’ 글자를 찾아 들어가면 돼요.</li><li><b>지웠는데 또 기억해요:</b> 메모리 관리 화면의 ‘메모리 참조’ 스위치를 끄면 새로 저장하지 않아요. 잠깐만 비밀로 하고 싶으면 <b>임시 채팅</b>을 쓰세요.</li></ul></details><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>“방금 말한 내용은 메모리에 저장하지 마.”</li><li>“내 회사 이름이랑 연봉 관련 기억은 지워 줘.”</li><li>“지금 저장된 메모리 중에 지워도 되는 걸 골라 줘.”</li></ul></details><h2>🎉 여기까지 하면</h2><p>챗GPT가 나에 대해 무엇을 알고 있는지 직접 확인하고, 필요 없는 건 정리한 거예요. 한 달에 한 번 질문 1만 다시 물어보는 습관을 들여 보세요.</p><div class="callout info"><div class="ic">📎</div><div class="bd"><p>근거: OpenAI 도움말 ‘Memory in ChatGPT’(메모리 저장·관리·삭제 기능) 기준. 메뉴 이름은 업데이트에 따라 조금 바뀔 수 있어요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

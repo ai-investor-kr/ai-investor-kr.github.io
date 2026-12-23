@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 한도 아끼는 세팅 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드 한도, <em>모델 3개</em>로 오래 쓰기</h1>
+  <p class="pin">📌 일은 소네트, 판단은 오퍼스, 잔심부름은 하이쿠.</p>
+  <p class="intro">영상에서 보여 드린 세 단계(/model 소네트 → /advisor opus → 서브 에이전트 하이쿠)를 그대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-24 기준</span><span>클로드 코드 사용자</span><span>3분 안팎</span><span>버전에 따라 명령 이름 다를 수 있음</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> <b>클로드 코드</b>(터미널·VS Code·데스크톱 앱 Code 탭)에서 하는 설정이에요. 일반 채팅 화면에는 /model, /advisor 명령이 없어요.</li><li><b>원리:</b> 비싼 오퍼스(Opus)가 파일 찾기 같은 잔심부름까지 하면 한도가 빨리 닳아요. 일은 소네트(Sonnet), 판단은 오퍼스, 잔심부름은 하이쿠(Haiku)에게 나눠 맡겨요.</li><li><b>처음이면:</b> 1번(소네트 메인)만 해도 체감이 커요. 그다음 2·3번을 하나씩 켜 보세요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>클로드 코드에 아래 문장을 붙여 넣으면 세 단계를 알아서 설정해 줘요. 직접 하고 싶으면 아래 1~3번을 따라 하세요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>내 클로드 코드를 한도 아끼는 구성으로 바꿔 줘.
+1) 메인 모델은 소네트로 써 줘.
+2) 조언자(advisor)는 오퍼스로: 계획 세울 때, 같은 에러가 반복될 때, 마지막 검토할 때만 불러 줘.
+3) 서브 에이전트는 하이쿠로: 파일 찾기, 페이지 읽기 같은 단순한 일은 하이쿠가 하게 ~/.claude/settings.json 의 env에 CLAUDE_CODE_SUBAGENT_MODEL=haiku 를 넣어 줘.
+바꾼 설정 파일 내용을 보여 주고, 다시 시작해야 하면 알려 줘.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>누가 무엇을</th><th>걸리는 시간</th></tr><tr><td>1</td><td><b>/model</b> → Sonnet 선택</td><td>소네트: 코드 짜고 실행</td><td>10초</td></tr><tr><td>2</td><td><b>/advisor opus</b> 입력</td><td>오퍼스: 계획·반복 에러·마지막 검토만</td><td>10초</td></tr><tr><td>3</td><td>settings.json에 서브 에이전트 = haiku</td><td>하이쿠: 파일 찾기·페이지 읽기</td><td>1분</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3. 다 하면 오퍼스는 중요한 순간에만 쓰여서 한도가 훨씬 오래가요.</p></div></div><h2>1️⃣ 소네트를 메인으로: 일은 소네트가</h2><p>대부분의 코드 작성·실행·테스트는 소네트로 충분해요. 오퍼스를 기본으로 두면 쉬운 일에도 비싼 모델이 돌아가요.</p><div class="step"><div class="no">1</div><div class="bd"><p>클로드 코드 입력창에 <b>/model</b> 을 입력하고 엔터.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>나온 목록에서 <b>Sonnet</b>을 골라요. 아래에 Sonnet으로 바뀌었다는 표시가 나오면 끝.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>/model</div><h2>2️⃣ /advisor opus: 오퍼스는 조언자로</h2><p>조언자 도구를 켜면 오퍼스는 직접 코드를 치지 않고, 어려운 순간에만 나서서 방향을 잡아 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>입력창에 아래를 그대로 입력해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에</span>/advisor opus</div><div class="step"><div class="no">2</div><div class="bd"><p>오퍼스가 나오는 순간: <b>계획 세울 때</b>, <b>같은 에러가 반복될 때</b>, <b>마지막에 전부 검토할 때</b>.</p></div></div><details><summary>안 될 때</summary><ul><li><b>/advisor가 없다고 나와요:</b> 클로드 코드를 최신 버전으로 업데이트해 보세요(터미널에서 <code>claude update</code>). 그래도 없으면 위 ‘바로 해 보기’ 문장처럼 “어려울 때만 오퍼스에게 물어봐 줘”라고 말로 부탁해도 비슷하게 쓸 수 있어요.</li></ul></details><h2>3️⃣ 숨은 꿀팁: 서브 에이전트는 하이쿠로</h2><p>클로드 코드는 파일을 찾거나 문서를 읽을 때 ‘서브 에이전트’라는 도우미를 따로 띄워요. 이 도우미를 제일 싼 하이쿠로 정해 두면 잔심부름 비용이 확 줄어요.</p><div class="step"><div class="no">1</div><div class="bd"><p>내 컴퓨터의 <b>~/.claude/settings.json</b> 파일을 열어요(없으면 새로 만들어요). 윈도우는 <code>C:\Users\내이름\.claude\settings.json</code>.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>아래 내용을 넣어요. 이미 다른 설정이 있으면 <b>env</b> 안에 한 줄만 추가하면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">~/.claude/settings.json 에</span>{
+  "model": "sonnet",
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+  }
+}</div><div class="step"><div class="no">3</div><div class="bd"><p>클로드 코드를 껐다 켜면 적용돼요.</p></div></div><details><summary>결과 확인하는 법</summary><ul><li>/model 을 다시 쳐서 Sonnet이 선택돼 있는지 봐요.</li><li>“파일 찾아 줘” 같은 일을 시키면 서브 에이전트가 하이쿠로 돌아가요.</li><li>/usage(또는 /cost)로 사용량이 예전보다 천천히 오르는지 며칠 지켜보세요.</li></ul></details><details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>“이번 작업 계획은 오퍼스 조언 받아서 세워 줘.”</li><li>“같은 에러가 두 번 나면 오퍼스한테 물어봐.”</li><li>“다 끝나면 오퍼스로 마지막 검토해 줘.”</li></ul></details><h2>🎉 여기까지 하면</h2><p>오퍼스는 중요한 판단만, 소네트는 코드, 하이쿠는 잔심부름. 같은 요금제로 훨씬 오래 쓸 수 있어요. 다음엔 자주 하는 작업을 스킬로 만들어 같은 설명을 반복하지 않게 해 보세요.</p><div class="callout info"><div class="ic">📎</div><div class="bd"><p>근거: 원본 영상(@brivvy_ai)이 소개한 앤트로픽의 advisor 방식 기준(2026-12-24). 명령 이름과 메뉴는 클로드 코드 버전에 따라 조금 다를 수 있어요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
