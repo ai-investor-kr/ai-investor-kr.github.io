@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 코드 무료 플러그인 25개 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드 코드<br><em>무료 플러그인 25개</em></h1>
+  <p class="pin">📌 하는 일과 설치 방법을 한 장에 모았어요.</p>
+  <p class="intro">영상에 나온 5개부터 나머지 20개까지 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-26 기준</span><span>전부 무료 공개</span><span>하나에 1~3분</span><span>필요한 것만 설치</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 클로드 코드(터미널이나 클로드 앱의 Code 탭)에서 써요.</li><li><b>비용:</b> 플러그인은 모두 무료 공개예요. 클로드 사용료는 따로예요.</li><li><b>한꺼번에 깔지 마세요.</b> 많이 켤수록 클로드가 읽을 게 늘어요. 오늘은 5번 하나만, 그다음 필요한 것만 더하세요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>내 프로젝트에 뭐가 필요한지 클로드가 골라 주는 공식 플러그인이에요. 두 줄을 차례로 넣으세요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 (1) 설치</span>/plugin install claude-code-setup@claude-plugins-official</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드 입력창에 (2) 추천받기</span>이 프로젝트에 맞는 자동화를 추천해 줘. 꼭 필요한 것만 3개 이내로, 이유도 한 줄씩.</div><h2>1️⃣ 영상에 나온 5개</h2><table><tr><th></th><th>이름</th><th>하는 일</th><th>설치</th></tr><tr><td>1</td><td><b>포니테일</b></td><td>코드를 짧게 쓰게 해서 사용량을 줄임(제작자 측정: 코드 -53%, 토큰 -45%)</td><td><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail</a></td></tr><tr><td>2</td><td><b>언슬롭</b></td><td>AI 티 나는 화면을 디자이너처럼 고침</td><td><a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">heydamir/unslop</a></td></tr><tr><td>3</td><td><b>코끼리 금붕어 모델</b></td><td>맥락을 아는 AI가 설계하고, 처음 보는 AI가 검토. 구글 공개</td><td><a href="https://github.com/google/elephant-goldfish-model" target="_blank" rel="noopener">google/elephant-goldfish-model</a></td></tr><tr><td>4</td><td><b>에이전트 리치</b></td><td>X·레딧·유튜브·링크드인 등을 읽어 옴</td><td><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Panniantong/Agent-Reach</a></td></tr><tr><td>5</td><td><b>클로드 코드 셋업</b></td><td>내 프로젝트를 읽고 맞는 도구만 추천(읽기만 함)</td><td><code>/plugin install claude-code-setup@claude-plugins-official</code></td></tr></table><h2>2️⃣ 앤트로픽 공식 12개</h2><p>명령어를 그대로 넣으면 돼요. <code>/plugin</code>만 쳐도 목록에서 고를 수 있어요.</p><table><tr><th></th><th>이름</th><th>하는 일</th><th>설치</th></tr><tr><td>6</td><td><b>frontend-design</b></td><td>화면 디자인 기본기</td><td><code>/plugin install frontend-design@claude-plugins-official</code></td></tr><tr><td>7</td><td><b>code-review</b></td><td>여러 AI가 코드 변경을 나눠 검토</td><td><code>/plugin install code-review@claude-plugins-official</code></td></tr><tr><td>8</td><td><b>code-simplifier</b></td><td>복잡해진 코드를 쉽게 정리</td><td><code>/plugin install code-simplifier@claude-plugins-official</code></td></tr><tr><td>9</td><td><b>feature-dev</b></td><td>기능 하나를 조사→설계→제작 순서로</td><td><code>/plugin install feature-dev@claude-plugins-official</code></td></tr><tr><td>10</td><td><b>commit-commands</b></td><td>저장(커밋)과 올리기를 명령어로</td><td><code>/plugin install commit-commands@claude-plugins-official</code></td></tr><tr><td>11</td><td><b>pr-review-toolkit</b></td><td>합치기 전 점검 모음</td><td><code>/plugin install pr-review-toolkit@claude-plugins-official</code></td></tr><tr><td>12</td><td><b>security-guidance</b></td><td>위험한 코드를 고칠 때 경고</td><td><code>/plugin install security-guidance@claude-plugins-official</code></td></tr><tr><td>13</td><td><b>hookify</b></td><td>하지 말라는 행동을 규칙으로 막기</td><td><code>/plugin install hookify@claude-plugins-official</code></td></tr><tr><td>14</td><td><b>claude-md-management</b></td><td>설명서(CLAUDE.md) 점검·정리</td><td><code>/plugin install claude-md-management@claude-plugins-official</code></td></tr><tr><td>15</td><td><b>skill-creator</b></td><td>내 일을 스킬로 만들기</td><td><code>/plugin install skill-creator@claude-plugins-official</code></td></tr><tr><td>16</td><td><b>playground</b></td><td>눌러 보는 실험 화면 만들기</td><td><code>/plugin install playground@claude-plugins-official</code></td></tr><tr><td>17</td><td><b>session-report</b></td><td>이번 작업 내용을 보고서로</td><td><code>/plugin install session-report@claude-plugins-official</code></td></tr></table><h2>3️⃣ 많이 쓰는 무료 공개 8개</h2><p>설치 방법이 저마다 달라서, 아래 문장으로 클로드한테 맡기는 게 제일 쉬워요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (대괄호만 바꾸기)</span>아래 GitHub 주소의 README를 읽고, 거기 적힌 공식 설치 방법으로 클로드 코드 플러그인을 설치해 줘.
+설치 전에 무엇을 실행할지, 어떤 파일이 바뀌는지 먼저 보여 주고 내 허락을 받아 줘.
+설치가 끝나면 이 플러그인을 부르는 말과 바로 써 볼 예시 하나를 알려 줘.
+
+주소: https://github.com/[계정]/[이름]</div><table><tr><th></th><th>이름</th><th>하는 일</th><th>주소</th></tr><tr><td>18</td><td><b>claude-mem</b></td><td>지난 대화 내용을 이어서 기억</td><td><a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">thedotmack/claude-mem</a></td></tr><tr><td>19</td><td><b>last30days</b></td><td>한 주제를 최근 30일 반응으로 조사</td><td><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></td></tr><tr><td>20</td><td><b>marketingskills</b></td><td>광고 문구·검색 노출·전환 마케팅</td><td><a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">coreyhaines31/marketingskills</a></td></tr><tr><td>21</td><td><b>i-have-adhd</b></td><td>결론부터 짧게 답하게</td><td><a href="https://github.com/ayghri/i-have-adhd" target="_blank" rel="noopener">ayghri/i-have-adhd</a></td></tr><tr><td>22</td><td><b>floorplan</b></td><td>내 앱 구조를 지도로 그려 줌</td><td><a href="https://github.com/haydenschmitty/floorplan" target="_blank" rel="noopener">haydenschmitty/floorplan</a></td></tr><tr><td>23</td><td><b>cc-safety-net</b></td><td>파일을 지우는 위험한 명령을 막음</td><td><a href="https://github.com/kenryu42/cc-safety-net" target="_blank" rel="noopener">kenryu42/cc-safety-net</a></td></tr><tr><td>24</td><td><b>career-ops</b></td><td>공고 분석·맞춤 이력서</td><td><a href="https://github.com/career-ops-hq/career-ops" target="_blank" rel="noopener">career-ops-hq/career-ops</a></td></tr><tr><td>25</td><td><b>agents 모음</b></td><td>분야별 직원(에이전트) 묶음</td><td><a href="https://github.com/wshobson/agents" target="_blank" rel="noopener">wshobson/agents</a></td></tr></table><h2>📋 이럴 땐 이걸 먼저</h2><table><tr><th>상황</th><th>추천</th></tr><tr><td>한도에 자꾸 걸려요</td><td>1번 포니테일</td></tr><tr><td>만든 화면이 촌스러워요</td><td>2번 언슬롭 → 6번 frontend-design</td></tr><tr><td>코드가 자꾸 틀려요</td><td>3번 코끼리 금붕어 → 7번 code-review</td></tr><tr><td>자료 조사가 많아요</td><td>4번 에이전트 리치 → 19번 last30days</td></tr><tr><td>파일이 날아갈까 무서워요</td><td>23번 cc-safety-net → 12번 security-guidance</td></tr></table><details><summary>안 될 때</summary><ul><li><b>/plugin이 없다고 나와요:</b> 클로드 코드를 업데이트한 뒤 새로 켜 보세요.</li><li><b>설치했는데 안 보여요:</b> <code>/reload-plugins</code>를 넣거나 새 대화를 여세요.</li><li><b>지우고 싶어요:</b> <code>/plugin</code> → 설치된 목록에서 끄거나 삭제할 수 있어요.</li></ul></details><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>플러그인은 내 컴퓨터에서 실행돼요. 앤트로픽도 <b>믿을 수 있는 것만 설치하라</b>고 안내해요. 별 수가 많아도 회사 컴퓨터에는 먼저 허락을 받고 까세요. 숫자와 기능은 2026-12-26 기준이고 바뀔 수 있어요.</p></div></div><div class="callout good"><div class="ic">🎉</div><div class="bd"><p>5번으로 추천을 받고 하나만 더 깔았다면 오늘 할 일은 끝이에요. 일주일 써 보고 안 부르는 건 지우세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

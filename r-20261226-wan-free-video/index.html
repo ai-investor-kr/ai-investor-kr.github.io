@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wan 2.2 무료 영상 AI 설치 순서 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>월 0원 영상 AI<br><em>Wan 2.2 설치 순서</em></h1>
+  <p class="pin">📌 클로드가 장면을 짜고, 내 컴퓨터가 영상을 뽑아요.</p>
+  <p class="intro">설치부터 첫 영상, 클로드 연결까지 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-26 기준</span><span>매달 0원</span><span>처음 1시간 안팎</span><span>그래픽카드 필요</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>필요한 것:</b> 엔비디아 그래픽카드가 있는 윈도우 PC가 제일 편해요. ComfyUI 공식 안내로는 가벼운 5B 모델이 <b>그래픽 메모리 8GB</b>에서도 돌아가요. 원본 프로그램 그대로 720p로 돌릴 땐 24GB(RTX 4090급)를 권해요.</li><li><b>공짜의 뜻:</b> 매달 내는 돈은 0원이에요(Apache 2.0). 대신 내 컴퓨터 전기와 저장 공간(모델만 약 18GB 이상)을 써요.</li><li><b>처음이면:</b> 설치 전에 아래 '바로 해 보기'로 장면 글부터 만들어 보세요. 클로드만 있으면 돼요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>클로드를 감독으로 만드는 문장이에요. 대괄호 안만 내 장면으로 바꾸세요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 새 대화에 붙여 넣기</span>너는 내 영상 감독이야. 내가 한국어로 장면을 한 줄로 말하면, Wan 2.2에 넣을 영어 프롬프트로 바꿔 줘. 순서는 이렇게 해 줘: 1) 주인공과 행동 2) 장소와 시간 3) 화면 크기(클로즈업, 전신 등) 4) 카메라 움직임 5) 빛과 색. 5초 안에 끝나는 한 동작만 넣고, 80단어 안으로 써 줘. 마지막에 빼야 할 것(negative prompt)도 한 줄로 적어 줘.
+
+장면: [우주복 입은 강아지가 달에서 점프한다]</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>ComfyUI 데스크톱 설치</td><td>10분</td><td>처음 한 번만</td></tr><tr><td>2</td><td>Wan2.2 5B 템플릿 열고 모델 받기</td><td>인터넷 속도에 따라 20~60분</td><td>처음 한 번만</td></tr><tr><td>3</td><td>클로드가 써 준 글을 넣고 만들기</td><td>한 편에 몇 분</td><td>영상을 뽑을 때마다</td></tr><tr><td>4</td><td>클로드 코드가 대신 돌리게 연결</td><td>10분</td><td>여러 편을 한꺼번에 뽑을 때</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 2 → 3까지만 해도 충분해요. 4는 익숙해진 다음에 하세요.</p></div></div><h2>1️⃣ ComfyUI 설치: 영상 AI를 돌리는 작업대</h2><p>Wan 2.2는 "엔진"이고, ComfyUI는 그 엔진을 버튼으로 돌리는 무료 프로그램이에요.</p><div class="step"><div class="no">1</div><div class="bd"><p><a href="https://www.comfy.org/download" target="_blank" rel="noopener">comfy.org/download</a>에서 내 컴퓨터에 맞는 파일을 받아 설치해요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>처음 켜면 설치 위치를 물어봐요. 모델이 커서 <b>빈 공간이 50GB 이상</b> 있는 드라이브를 고르는 게 안전해요.</p></div></div><h2>2️⃣ Wan 2.2 불러오기: 템플릿 하나면 돼요</h2><div class="step"><div class="no">1</div><div class="bd"><p>ComfyUI 메뉴에서 <b>템플릿(Templates)</b>을 열고 검색창에 <b>Wan2.2 5B</b>를 쳐요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>'Wan 2.2 5B Video Generation'을 고르면 필요한 파일이 없다는 창이 떠요. <b>다운로드</b>를 눌러 다 받을 때까지 기다려요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>창이 안 뜨면 아래 파일 세 개를 직접 받아 표시된 폴더에 넣어요.</p></div></div><table><tr><th>파일</th><th>넣을 폴더</th></tr><tr><td><a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors" target="_blank" rel="noopener">wan2.2_ti2v_5B_fp16</a></td><td>ComfyUI/models/diffusion_models</td></tr><tr><td><a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/vae/wan2.2_vae.safetensors" target="_blank" rel="noopener">wan2.2_vae</a></td><td>ComfyUI/models/vae</td></tr><tr><td><a href="https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/blob/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" target="_blank" rel="noopener">umt5_xxl_fp8_e4m3fn_scaled</a></td><td>ComfyUI/models/text_encoders</td></tr></table><details><summary>안 될 때</summary><ul><li><b>템플릿이 안 보여요:</b> ComfyUI가 옛날 버전일 수 있어요. 업데이트한 뒤 다시 열어 보세요.</li><li><b>메모리 부족(out of memory):</b> 영상 크기와 길이를 먼저 줄이세요. 그래도 안 되면 다른 프로그램을 끄고 다시 해 보세요.</li><li><b>그래픽카드가 없어요:</b> <a href="https://huggingface.co/spaces/Wan-AI/Wan-2.2-5B" target="_blank" rel="noopener">Wan 2.2 체험 페이지</a>에서 설치 없이 맛볼 수 있어요. 사람이 몰리면 기다려야 해요.</li></ul></details><h2>3️⃣ 첫 영상 만들기: 클로드가 쓰고, Wan이 찍어요</h2><div class="step"><div class="no">1</div><div class="bd"><p>맨 위 문장으로 클로드한테 영어 프롬프트를 받아요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>ComfyUI의 <b>글 넣는 칸(Prompt)</b>에 붙여 넣고 <b>실행(Run)</b>을 눌러요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>마음에 안 들면 클로드한테 <b>무엇이 다른지</b>만 말하고 다시 받아요.</p></div></div><div class="say bad">❌ "멋진 강아지 영상 만들어 줘"</div><div class="say good">✅ "우주복 입은 강아지가 달에서 한 번 점프, 전신이 보이게, 카메라는 천천히 다가가고, 뒤에 지구"</div><details><summary>상황별 바로 쓰는 장면 3개</summary><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">가게 홍보</span>김이 나는 크루아상을 손이 반으로 가르는 장면, 클로즈업, 아침 햇살, 카메라는 가만히</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">상품 소개</span>하얀 운동화가 회전판 위에서 천천히 도는 장면, 흰 배경, 부드러운 스튜디오 빛</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">여행 영상</span>비 오는 밤 골목을 우산 쓴 사람이 걷는 뒷모습, 네온 간판이 물에 비침, 카메라가 뒤에서 따라감</div></details><h2>4️⃣ 클로드 코드가 대신 돌리게 하기</h2><p>ComfyUI는 켜져 있는 동안 내 컴퓨터 안에서 다른 프로그램의 주문을 받을 수 있어요. 클로드 코드에 이렇게 시키면 여러 장면을 차례로 뽑아 줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기 (ComfyUI를 켜 둔 상태에서)</span>내 컴퓨터에 ComfyUI가 켜져 있어. 먼저 주소(보통 127.0.0.1:8188 또는 8000)에 연결되는지 확인해 줘.
+그다음 Wan2.2 5B 템플릿을 API 형식으로 저장하는 방법을 나한테 알려 주고, 그 파일을 읽어서 내가 말한 장면을 영어 프롬프트로 바꿔 하나씩 만들어 주는 파이썬 스크립트를 만들어 줘.
+장면마다 결과 파일 이름과 사용한 프롬프트를 표로 정리해 줘. 새 프로그램을 설치해야 하면 먼저 나한테 물어봐.</div><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>진짜 사람 얼굴이나 남의 캐릭터로 영상을 만들어 올리면 문제가 될 수 있어요. 내 상품, 내가 만든 캐릭터로 시작하세요. 올릴 땐 AI로 만들었다는 표시도 해 주세요.</p></div></div><div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 했으면 매달 돈을 내지 않고 내 컴퓨터에서 영상을 뽑는 작업실이 생긴 거예요. 다음엔 5초짜리 세 개를 이어서 15초 영상을 만들어 보세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
