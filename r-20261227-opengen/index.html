@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>무료 AI 스튜디오 설치 3단계 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">무료 AI 스튜디오</span>
+  <h1>매달 내던 그림 AI 값,<br><em>내 컴퓨터에서 0원</em>으로</h1>
+  <p class="pin">📌 클로드에게 주소 한 줄만 주면 설치가 끝나요.</p>
+  <p class="intro">깃허브 별 3만 7천 개를 받은 오픈소스 Open Generative AI 를 깔고, 내 컴퓨터에서 크레딧 없이 그림을 뽑는 순서예요. 설치 순서(맥·윈도우)와 바로 쓰는 장면 프롬프트를 담았어요.</p>
+  <div class="meta"><span>⏱ 15분쯤</span><span>💻 맥 · 윈도우</span><span>💸 0원</span><span>MIT 오픈소스</span></div>
+
+  
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol>
+    <li><b>컴퓨터</b>: 맥(M1 이후 또는 인텔) 이나 윈도우 64비트. 저장 공간은 5GB쯤 비워 두세요.</li>
+    <li><b>클로드</b>: 클로드 코드(또는 클로드 데스크톱 앱의 코드 탭). 없으면 아래 "직접 설치"로 해도 돼요. 챗GPT 코덱스로 시켜도 됩니다.</li>
+    <li><b>돈</b>: 프로그램도, 내 컴퓨터로 받는 모델도 무료예요. 카드 등록이 없어요.</li></ol></div></div>
+
+  <h2>⚡ 바로 해 보기 (3단계)</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>클로드에게 주소를 주고 깔아 달라고 해요.</b> 설치 파일 고르기, 내려받기, 실행 막힘 풀기를 클로드가 대신 해요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>https://github.com/Anil-matcha/Open-Generative-AI
+이거 내 컴퓨터에 맞는 설치 파일로 깔아 줘. 다 되면 앱을 열어 줘.</div>
+  <p>중간에 "실행해도 될까요?" 하고 물으면 내용을 읽고 허락해 주세요. 끝나면 <b>Open Generative AI</b> 창이 열려요.</p></div></div>
+
+  <div class="step"><div class="no">2</div><div class="bd"><p><b>로컬 모델을 하나 받고 번개 버튼을 켜요.</b> 이걸 해야 인터넷 서버가 아니라 내 컴퓨터에서 그려요.</p>
+  <ol><li>앱에서 <b>Settings → Local Models</b> 를 열어요.</li>
+  <li><b>sd.cpp 엔진</b> 설치 버튼을 한 번 눌러요(자동으로 받아져요).</li>
+  <li><b>Dreamshaper 8</b>(2.1GB) 옆의 Download 를 눌러요. 맥에서 가장 가벼운 모델이에요.</li>
+  <li><b>Image Studio</b> 로 가서 모델 고르는 칸 옆의 <b>⚡ Local</b> 을 켜고 Dreamshaper 8 을 골라요.</li></ol></div></div>
+
+  <div class="step"><div class="no">3</div><div class="bd"><p><b>장면을 한 줄 쓰고 Generate 를 눌러요.</b> 열쇠(API 키)도 크레딧도 필요 없어요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">첫 장면으로 써 보기</span>rainy Seoul street at night, neon signs, cinematic photo</div></div></div>
+
+  <div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p class="tt">먼저 알고 시작하세요</p>
+  <p>앱에 바로 들어 있는 엔진(sd.cpp)으로 내 컴퓨터에서 돌아가는 것은 <b>그림(이미지) 모델</b>이에요. 영상 모델(Wan 2.2 등)을 내 컴퓨터로 돌리려면 엔비디아·AMD 그래픽카드가 있는 컴퓨터에 Wan2GP 를 따로 깔아 연결해야 해요.</p>
+  <p>앱 안의 다른 모델(영상·립싱크 등)은 인터넷 서버를 거치는 방식이라 그쪽 서비스의 열쇠가 필요해요. "무료로 무제한"은 <b>⚡ Local 을 켠 그림 만들기</b> 이야기예요.</p></div></div>
+
+  <h2>🖥️ 직접 설치하기 (클로드 없이)</h2>
+  <p>설치 파일은 여기서 받아요: <a href="https://github.com/Anil-matcha/Open-Generative-AI/releases">github.com/Anil-matcha/Open-Generative-AI/releases</a></p>
+  <h3>맥</h3>
+  <ol><li>M1 이후 맥은 <code>arm64.dmg</code>, 인텔 맥은 그냥 <code>.dmg</code> 를 받아요.</li>
+  <li>열어서 앱을 <b>응용 프로그램</b> 폴더로 끌어다 놓아요.</li>
+  <li>처음 열 때 맥이 막아요. 터미널에 아래 한 줄을 넣고, 앱을 오른쪽 클릭 → 열기 를 눌러요. 한 번만 하면 돼요.</li></ol>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">맥 터미널에 붙여 넣기</span>xattr -cr "/Applications/Open Generative AI.app"</div>
+  <details><summary>자세히: 터미널 없이 여는 법</summary><p>앱을 한 번 열어 막히게 한 뒤, 시스템 설정 → 개인정보 보호 및 보안 → 아래쪽 "Open Generative AI 가 차단됨" 옆의 <b>그래도 열기</b> 를 눌러요.</p></details>
+  <h3>윈도우</h3>
+  <ol><li><code>Setup ... .exe</code> 를 받아 실행해요.</li>
+  <li>파란 경고 창이 뜨면 <b>추가 정보 → 실행</b> 을 눌러요. 서명이 없는 무료 프로그램이라 뜨는 창이에요.</li>
+  <li>설치가 끝나면 시작 메뉴에 Open Generative AI 가 생겨요.</li></ol>
+
+  <h2>🎨 바로 쓰는 장면 프롬프트</h2>
+  <p>Dreamshaper 8 은 영어로 쓸 때 결과가 좋아요. 그대로 복사해서 단어만 바꿔 보세요. 구조는 <b>무엇이 · 어디서 · 빛과 분위기 · 사진 종류</b> 예요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">우주인</span>an astronaut standing on the moon, earth in the sky, soft rim light, cinematic photo</div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">빨간 자동차</span>a red sports car on a coastal road at sunset, warm light, wide shot, photo</div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">고래</span>a whale swimming under the sea, sun rays through water, blue tones, detailed illustration</div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">서재</span>a cozy old library with wooden shelves, warm lamp light, dust in the air, photo</div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">제품 사진</span>a white ceramic mug on a wooden table, morning window light, minimal background, product photo</div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">카드뉴스 배경</span>soft pastel gradient background with small floating shapes, clean, empty space in the center</div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>마음에 안 들면 같은 글로 한 번 더 눌러 보세요. 돈이 안 드니 열 번 뽑아 하나 고르는 게 제일 빨라요. 클로드에게 "이 장면을 영어 한 줄 프롬프트 다섯 개로 바꿔 줘"라고 시켜도 좋아요.</p></div></div>
+
+  <h2>🧩 받을 수 있는 그림 모델</h2>
+  <table><tr><th>모델</th><th>크기</th><th>이럴 때</th></tr>
+  <tr><td>Dreamshaper 8</td><td>2.1GB</td><td>처음 시작. 가장 가벼움</td></tr>
+  <tr><td>Realistic Vision v5.1</td><td>2.1GB</td><td>실제 사진 느낌</td></tr>
+  <tr><td>Anything v5</td><td>2.1GB</td><td>만화·그림 느낌</td></tr>
+  <tr><td>SDXL Base 1.0</td><td>6.9GB</td><td>더 큰 그림. 느림</td></tr>
+  <tr><td>Z-Image Turbo / Base</td><td>2.5~3.5GB + 보조 2.7GB</td><td>더 좋은 품질. 메모리 많이 씀</td></tr></table>
+
+  <h2>🛠️ 막혔을 때</h2>
+  <details><summary>Download 를 눌렀는데 안 받아져요</summary><p>Settings → Local Models 에서 <b>sd.cpp 엔진</b>을 먼저 설치했는지 확인해요. 모델보다 엔진이 먼저예요.</p></details>
+  <details><summary>그림이 너무 느리게 나와요</summary><p>가벼운 Dreamshaper 8 로 바꾸고, 다른 무거운 프로그램을 꺼 보세요. 오래된 컴퓨터는 한 장에 몇 분 걸릴 수 있어요.</p></details>
+  <details><summary>저장 공간이 모자라요</summary><p>모델은 맥은 <code>~/Library/Application Support/open-generative-ai/local-ai</code>, 윈도우는 <code>%APPDATA%\open-generative-ai\local-ai</code> 에 쌓여요. 안 쓰는 모델은 앱 설정에서 지워요.</p></details>
+  <details><summary>클로드가 설치하다 멈췄어요</summary><p>화면에 나온 글을 그대로 복사해 "여기서 멈췄어, 이어서 해 줘"라고 보내면 돼요.</p></details>
+
+
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
