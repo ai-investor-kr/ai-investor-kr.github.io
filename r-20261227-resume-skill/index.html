@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>합격하는 이력서 만드는 클로드 무료 스킬 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+
+  /* room box + big dock (2026-12-27) */
+  .room { background:#FFE14A; border:2px solid #F5C400; border-radius:20px; padding:20px 20px 22px; margin:18px 0 24px; word-break:keep-all; color:#2B2340; }
+  .room p, .room li { color:#1F1A2E; font-weight:700; }
+  .room .t { font-size:20px; font-weight:900; line-height:1.4; margin:0 0 4px; letter-spacing:-.02em; }
+  .room p.s { font-size:16px; font-weight:900; color:#C2320F; margin:0 0 14px; }
+  .room p { font-size:15.5px; line-height:1.7; margin:0 0 12px; }
+  .room ul { list-style:none; padding:0; margin:0 0 14px; }
+  .room li { font-size:15.5px; line-height:1.6; margin:7px 0; }
+  .room .join { display:block; text-align:center; background:#1F1A2E; color:#FFE14A; font-weight:900; font-size:17px; text-decoration:none; padding:16px; border-radius:14px; }
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#E02424; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:2px solid #B91C1C; box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:14px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:15px; font-weight:800; color:#fff; line-height:1.3; text-align:center; }
+  .dock .lbl b { color:#FFE14A; }
+  .dock .go { background:#111; color:#fff; font-weight:900; font-size:17.5px; text-align:center; text-decoration:none; border-radius:16px; padding:17px 16px; box-shadow:0 4px 0 #7F1212; white-space:nowrap; }
+  main { padding-bottom:170px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>공고마다 새로 짜는<br><em>맞춤 이력서 스킬</em></h1>
+  <section class="room" id="room">
+    <p class="t">📌 AI 인사이트 공유방 모집</p>
+    <p class="s">🚨 AI, 한 달만 손 놓아도 뒤처집니다</p>
+    <p>어제 나온 기능이 오늘은 구버전이 되고, 남들은 벌써 AI로 일을 자동으로 돌리고 있습니다. 근데 막상 해보려면 뭐부터 해야 할지, 어떻게 세팅하는지 막막하죠.</p>
+    <p>저는 AI로 사업체 2개를 직접 돌리고 있습니다. 그래서 이 방을 열었습니다.</p>
+    <ul><li>⚡ 새로 나온 AI 소식을 빠르게 정리해 드리고</li><li>⚡ 혼자선 어려운 AI 자동화를 따라 하기 쉽게 알려드리고</li><li>⚡ 막히는 건 바로 물어보고 해결합니다</li></ul>
+    <p>AI를 내 일에 적용해보고 싶은 사람이라면 누구나 환영합니다.</p>
+    <a class="join" href="https://open.kakao.com/o/gMAF1VDh">💬 총 1만 명 AI 공유방 들어가기</a>
+  </section>
+  <p class="pin">📌 공고를 채점하고, 4점 넘는 곳에만 이력서를 써요.</p>
+  <p class="intro">설치 한 줄, 이력서 넣기, 채점, 맞춤 이력서, 면접 연습까지 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-27 기준</span><span>스킬 무료 공개</span><span>클로드 코드 필요</span><span>제출은 내가 직접</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> <b>클로드 코드</b>(컴퓨터)에서 써요. 클로드 데스크톱 앱의 <b>Code 탭</b>이나 터미널이면 돼요. 폰이나 일반 대화창에서는 아래 '바로 해 보기' 문장까지만 돼요.</li><li><b>비용:</b> 스킬은 무료 공개(MIT)예요. 다만 클로드 코드는 유료 요금제가 필요하고, 쓰는 만큼 클로드 사용량이 들어요.</li><li><b>알아 둘 것:</b> 지원서는 자동으로 넣지 않아요. 이력서와 답변 초안까지 써 주고, <b>제출 버튼은 내가</b> 눌러요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><p>설치 없이 지금 되는 것부터요. 스킬이 하는 일의 핵심(채점 → 4점 넘을 때만 맞춤 이력서)을 일반 클로드 대화창에서 흉내 내는 문장이에요. 대괄호 자리에 공고와 이력서만 붙이세요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 새 대화에 붙여 넣기</span>아래 [공고]와 [내 이력서]를 비교해서 5점 만점으로 점수를 매겨 줘.
+1) 공고가 요구하는 조건을 중요한 순서로 5~7개 뽑고, 조건마다 내 이력서에 근거가 있는지 '있음 / 약함 / 없음'으로 표시해 줘.
+2) 총점을 소수 첫째 자리까지 매기고, 4.0 미만이면 '지원 비추천'이라고 분명히 말해 줘.
+3) 4.0 이상이면, 내 이력서에 실제로 있는 내용만 써서 이 공고에 맞게 순서와 표현을 다듬은 이력서 초안을 써 줘. 내 이력서에 없는 숫자·경력·수상은 절대 넣지 마.
+4) 마지막에 '내 이력서에 없어서 넣지 않은 것' 목록을 따로 보여 줘.
+
+[공고]
+(여기에 공고 전체 붙여 넣기)
+
+[내 이력서]
+(여기에 내 이력서 전체 붙여 넣기)</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>이럴 때</th></tr><tr><td>1</td><td>설치 (명령 한 줄)</td><td>처음 한 번만</td></tr><tr><td>2</td><td>내 이력서 알려 주기</td><td>처음 한 번만</td></tr><tr><td>3</td><td>공고 붙여 넣기 → 점수 보기</td><td>공고를 볼 때마다</td></tr><tr><td>4</td><td>맞춤 이력서 PDF 받기</td><td>4점 이상일 때</td></tr><tr><td>5</td><td>면접 연습 · 연봉 협상 대본</td><td>면접이 잡히면</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 위 문장으로 공고 하나를 먼저 채점해 보고, 쓸 만하면 1번부터 설치하세요.</p></div></div><h2>1️⃣ 설치: 명령 한 줄</h2><p>공고를 하나하나 손으로 비교하면 하루가 다 가요. 한 번만 깔아 두면 공고를 붙여 넣는 걸로 끝나요.</p><ol class="step"><li><b>Node.js가 있는지 확인해요.</b> 클로드 코드를 이미 쓰고 있다면 대부분 깔려 있어요. 없다면 <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>에서 먼저 설치해요.</li><li><b>터미널을 열어요.</b> 윈도우는 시작 메뉴에서 "터미널", 맥은 "터미널" 앱이에요. 이력서 작업을 모아 둘 폴더로 이동한 뒤 아래 명령을 넣어요.</li></ol><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 (1) 설치</span>npx @santifer/career-ops init</div><p>끝나면 <code>career-ops</code>라는 폴더가 생겨요. 그 폴더로 들어가서 클로드 코드를 켜요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 (2) 폴더로 들어가서 클로드 켜기</span>cd career-ops
+claude</div><p>원본 주소: <a href="https://github.com/career-ops-hq/career-ops" target="_blank" rel="noopener">github.com/career-ops-hq/career-ops</a> (2026-12-27 확인, 깃허브 별 9만 개 안팎)</p><details><summary>데스크톱 앱의 Code 탭에서 쓰고 싶어요</summary><p>설치는 위와 똑같이 터미널에서 한 번 하고, 클로드 데스크톱 앱 <b>Code 탭</b>에서 방금 생긴 <code>career-ops</code> 폴더를 작업 폴더로 고르면 돼요.</p></details><details><summary>안 될 때</summary><ul><li><b>npx를 찾을 수 없다고 나와요:</b> Node.js가 없는 거예요. nodejs.org에서 설치한 뒤 터미널을 껐다 켜세요.</li><li><b>PDF가 안 만들어져요:</b> 폴더 안에서 <code>npx playwright install chromium</code>을 한 번 실행하세요. PDF를 뽑을 때 쓰는 브라우저예요.</li><li><b>claude 명령이 없대요:</b> 클로드 코드가 아직 없는 거예요. 클로드 데스크톱 앱의 Code 탭을 쓰거나, 클로드 코드를 먼저 설치하세요.</li></ul></details><h2>2️⃣ 내 이력서 알려 주기: 대화로 끝나요</h2><p>처음 켜면 클로드가 이력서, 원하는 직무를 하나씩 물어봐요. 파일을 직접 고칠 필요가 없어요. 영어로 물어보면 아래 문장부터 넣으세요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (대괄호만 바꾸기)</span>앞으로 모든 평가와 답은 한국어로 해 줘. 그리고 내가 찾는 직무에 맞게 시스템을 바꿔 줘.
+- 찾는 직무: [예: 콘텐츠 마케터, 서비스 기획자]
+- 지역/근무 형태: [예: 서울, 재택 가능]
+- 희망 연봉 범위: [예: 4,000만~5,000만 원]
+바꾸기 전에 무엇을 고칠지 먼저 보여 주고, 내가 좋다고 하면 적용해 줘.</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 이력서 넣기</span>내 이력서를 붙여 넣을게. 이걸로 내 프로필을 만들어 줘. 빠진 정보가 있으면 하나씩 물어봐 줘. 내가 말하지 않은 숫자나 경력은 추측해서 채우지 마.
+
+(여기에 이력서 전체 붙여 넣기)</div><div class="callout info"><div class="ic">🔒</div><div class="bd"><p>제작자 안내 기준으로, 내 이력서는 <b>내가 고른 AI(클로드)와 내가 지원하는 회사</b> 말고는 밖으로 나가지 않아요. 처음 공고를 찾을 때 '공유 지도(Map)도 같이 검색할까요?'라고 묻는데, 이때 나가는 건 검색 조건뿐이고 원하지 않으면 거절해도 돼요.</p></div></div><h2>3️⃣ 공고 채점: 붙여 넣으면 5점 만점 점수</h2><p>공고 링크나 공고 글 전체를 붙여 넣으면 돼요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>이 공고를 평가해 줘. 점수와 그 이유, 내 이력서에서 약한 부분을 먼저 보여 주고, 4.0 이상일 때만 맞춤 이력서 PDF를 만들어 줘.
+
+(여기에 공고 링크 또는 공고 전체 붙여 넣기)</div><table><tr><th>점수</th><th>뜻</th><th>내가 할 일</th></tr><tr><td>4.0 이상</td><td>내 경력과 잘 맞아요</td><td>맞춤 이력서 받고 지원 준비</td></tr><tr><td>4.0 미만</td><td>지원하지 말라고 말려요</td><td>넘기기. 그래도 넣고 싶으면 내가 정할 수 있어요</td></tr></table><p>점수와 함께 "공고가 요구하는 것 중 내 이력서에 근거가 있는 것 / 없는 것"이 나와요. 점수보다 이 목록을 먼저 보세요. 떨어지는 이유가 거기 있어요.</p><div class="say bad">❌ "이 회사 붙을 수 있을까?"</div><div class="say good">✅ "이 공고 평가해 줘. 약한 부분부터 보여 줘" + 공고 전체 붙여 넣기</div><h2>4️⃣ 맞춤 이력서: 공고마다 새로, PDF로</h2><p>같은 이력서를 여러 곳에 돌리면 공고의 단어와 안 맞아서 서류에서 걸러지기 쉬워요. 이 스킬은 공고마다 <b>내 경력의 순서와 표현</b>을 다시 짜서 PDF로 뽑아 줘요.</p><div class="callout ok"><div class="ic">🛑</div><div class="bd"><p><b>지어내지 않아요.</b> 새로 짠 이력서에 내 이력서에 없는 숫자나 사실이 들어가면 PDF를 만들지 않고 멈추는 검사가 들어 있어요. 다만 제작자도 "모든 바꿔 쓰기를 다 잡아내지는 못한다"고 적어 뒀어요. <b>보내기 전에 꼭 한 번 읽어 보세요.</b></p></div></div><h2>5️⃣ 면접 연습과 연봉 협상</h2><p>면접이 잡히면 이렇게 시키세요. 질문을 한꺼번에 쏟지 않고 하나씩 물어요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">면접 연습</span>[회사 이름] [직무] 면접 연습을 하고 싶어. 면접관처럼 질문을 하나씩만 해 줘. 내가 답하면 좋았던 점 1개, 고칠 점 1개를 짚어 주고 다음 질문으로 넘어가 줘. 5문제 끝나면 전체 총평도 해 줘.</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">연봉 협상 대본</span>[회사 이름]에서 연봉 [금액]을 제안받았어. 내 희망은 [금액]이야. 내 경력과 성과를 근거로 한 협상 대본을 써 줘. 처음 말, 상대가 어렵다고 할 때 받아칠 말, 마무리 말 순서로. 없는 다른 회사 제안을 지어내지는 마.</div><details><summary>자주 쓰는 명령 모음</summary><table><tr><th>입력</th><th>하는 일</th></tr><tr><td>공고 링크·글 붙여 넣기</td><td>채점 + 보고서 + 맞춤 이력서(PDF) + 지원 현황표에 기록</td></tr><tr><td>/career-ops scan</td><td>내가 정한 회사들의 새 공고 찾기</td></tr><tr><td>/career-ops tracker</td><td>지원한 곳들의 현재 상태 보기</td></tr><tr><td>/career-ops apply</td><td>지원서 칸을 같이 채우기(제출 직전에 멈춤)</td></tr><tr><td>/career-ops followup</td><td>다시 연락할 때가 된 곳과 메일 초안</td></tr></table><p>명령을 몰라도 돼요. "새 공고 찾아 줘"처럼 말로 해도 똑같이 움직여요.</p></details><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>영상에 나온 <b>공고 740개 → 지원 68곳 → 면접 12번 → 합격 1곳</b>은 이 스킬을 만든 사람 본인의 기록이에요. 같은 결과를 약속하는 숫자가 아니에요. 이 도구는 해외 채용 사이트를 기준으로 만들어져서, 국내 채용 사이트는 '공고 글을 복사해 붙여 넣는' 방식이 가장 잘 돼요. 내용은 2026-12-27 기준이라 바뀔 수 있어요.</p></div></div><div class="callout good"><div class="ic">🎉</div><div class="bd"><p>공고 하나를 채점하고 맞춤 이력서 한 장을 받았다면 오늘 할 일은 끝이에요. 다음엔 마음에 둔 공고 5개를 한 번에 넣어 보고, 4점 넘는 곳에만 힘을 쓰세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 여러 방 합쳐 <b>총 1만 명</b>이 함께해요</span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">총 1만 명 AI 정보방 입장하기 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
