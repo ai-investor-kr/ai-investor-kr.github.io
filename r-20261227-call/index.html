@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드가 내 폰으로 전화하게 만들기 · AI INVESTOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드가 <em>내 폰으로 전화</em>하게<br>만드는 3단계</h1>
+  <p class="pin">📌 명령어 두 줄이면 클로드가 먼저 나한테 전화해요.</p>
+  <p class="intro">블랜드 계정 만들기, 클로드 코드에 연결하는 명령어 두 줄, 첫 전화 받기, 바로 쓰는 문장 세 가지를 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>📅 2026-12-27 기준</span><span>💻 클로드 코드</span><span>⏱ 10분쯤</span><span>⚠️ 한국 번호는 크레딧 5달러 필요</span></div>
+
+    <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol>
+    <li><b>어디서 쓰나요</b>: 클로드 코드(터미널에서 쓰는 클로드, 또는 클로드 데스크톱 앱의 코드 탭)예요. 휴대폰 클로드 앱만으로는 안 돼요.</li>
+    <li><b>무엇으로 전화하나요</b>: 블랜드(Bland)라는 AI 전화 서비스가 전화를 걸어 줘요. 클로드는 블랜드에게 "이 번호로 이렇게 말해 줘"라고 시키는 역할이에요.</li>
+    <li><b>돈</b>: 가입은 무료이고 카드 등록이 없어요. 다만 <b>한국 번호(+82)로 거는 전화는 국제 전화</b>라서 블랜드에서 크레딧을 5달러 이상 한 번 사야 걸려요. 아래 "먼저 알고 시작하세요"를 꼭 읽어 주세요.</li></ol></div></div>
+
+  <h2>⚡ 읽기 전에 바로 해 보기</h2>
+  <p>설정을 끝냈다면 클로드 코드에 이 한 줄만 넣어 보세요. 번호만 내 번호로 바꾸면 돼요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>블랜드로 +821012345678 에 전화해서 한국어로 "안녕하세요, 클로드예요!" 하고 인사해 줘.</div>
+
+  <h2>📋 한 장 요약</h2>
+  <table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th></tr>
+  <tr><td>1</td><td>블랜드 무료 계정 만들기</td><td>2분</td></tr>
+  <tr><td>2</td><td>명령어 두 줄로 클로드 코드에 연결하고 로그인</td><td>3분</td></tr>
+  <tr><td>3</td><td>"내 폰으로 전화해서 인사해 줘"</td><td>1분</td></tr>
+  <tr><td>4</td><td>대기 음악 대신 듣기 · 식당 예약 · 막히면 전화하기</td><td>필요할 때</td></tr></table>
+
+  <h2>1️⃣ 블랜드 무료 계정: 전화를 대신 걸어 주는 곳</h2>
+  <p>클로드는 스스로 전화를 걸 수 없어요. 그래서 전화를 걸어 주는 서비스가 하나 필요해요.</p>
+  <div class="step"><div class="no">1</div><div class="bd"><p><a href="https://www.bland.ai">bland.ai</a> 에 들어가 <b>Sign up</b> 으로 가입해요. 이메일이나 구글 계정이면 돼요.</p></div></div>
+  <div class="step"><div class="no">2</div><div class="bd"><p>가입하면 Start 요금제(월 요금 0원)로 시작해요. 체험용 크레딧과 받는 전화 번호 하나가 같이 들어와요. 카드는 묻지 않아요.</p></div></div>
+  <div class="step"><div class="no">3</div><div class="bd"><p>한국 번호로 받을 거라면 대시보드 <b>Billing</b> 에서 크레딧을 5달러 이상 사 두어야 해요(국제 전화 조건). 미국·캐나다 번호라면 이 단계는 건너뛰어도 돼요.</p></div></div>
+
+  <h2>2️⃣ 명령어 두 줄: 클로드 코드에 연결하기</h2>
+  <p>터미널(맥은 터미널, 윈도우는 PowerShell)을 열고 아래 두 줄을 차례로 넣어요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기 ① 연결</span>claude mcp add --transport http bland https://api.bland.ai/v1/mcp</div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기 ② 로그인</span>claude mcp login bland</div>
+  <p>두 번째 줄을 넣으면 브라우저가 열려요. 방금 만든 블랜드 계정으로 로그인하고 허용을 눌러요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">잘 붙었는지 확인</span>claude mcp list</div>
+  <p>목록에 <code>bland</code> 가 보이면 끝이에요.</p>
+  <details><summary>자세히: 어느 폴더에서나 쓰고 싶어요</summary><p>기본은 지금 폴더에서만 연결돼요. 첫 줄 끝에 <code>--scope user</code> 를 붙이면 어느 폴더에서나 쓸 수 있어요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">어디서나 쓰는 연결</span>claude mcp add --transport http --scope user bland https://api.bland.ai/v1/mcp</div></details>
+  <details><summary>안 될 때: 로그인 창이 안 열려요</summary><p>클로드 코드를 켠 뒤 대화창에 <code>/mcp</code> 를 치고 bland 를 골라도 로그인이 시작돼요.</p></details>
+
+  <h2>3️⃣ 첫 전화: 내 폰으로 인사 받기</h2>
+  <p>클로드 코드를 열고 아래처럼 말해요. 번호는 <b>나라 번호를 붙인 형식</b>으로 적어야 해요. 010-1234-5678 이면 맨 앞 0 을 빼고 <code>+821012345678</code> 이에요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>블랜드로 +821012345678 에 전화해서 한국어로 "안녕하세요, 클로드예요!" 하고 인사해 줘.</div>
+  <p>클로드가 "전화를 걸어도 될까요?" 하고 물으면 허락해 주세요. 곧 폰이 울리고, 받으면 통화가 시작돼요.</p>
+  <div class="say bad">❌ "나한테 전화해 줘" (번호가 없어서 클로드가 되물어요)</div>
+  <div class="say good">✅ "블랜드로 +8210… 에 전화해서 한국어로 인사해 줘" (도구 · 번호 · 언어 · 할 말)</div>
+  <details><summary>안 될 때: 전화가 안 와요</summary><p>① 번호가 <code>+82</code> 로 시작하는지 ② 블랜드 Billing 에 5달러 이상 결제한 기록이 있는지 ③ 같은 번호로는 10초에 한 번만 걸 수 있으니 잠깐 기다렸는지 확인해요. 그래도 안 되면 클로드에게 "방금 전화가 왜 실패했는지 확인해 줘"라고 물어보세요.</p></details>
+
+  <h2>4️⃣ 이렇게 쓰면 재밌어요</h2>
+  <h3>📞 긴 작업 하다 막히면 나한테 전화하기</h3>
+  <p>제일 쓸모 있는 쓰임이에요. 오래 걸리는 일을 시켜 두고 자리를 비워도, 클로드가 멋대로 고르지 않고 전화로 물어봐요.</p>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">작업을 시킬 때 같이 붙이기</span>작업하다가 네가 정하기 어려운 선택이 나오면 추측하지 말고 블랜드로 +821012345678 에 전화해서 한국어로 물어봐. 내 대답을 듣고 그대로 이어서 진행해.</div>
+  <h3>🎵 고객센터 대기 음악 대신 듣기</h3>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>블랜드로 (고객센터 번호, +82 형식)에 전화해서 상담원이 받을 때까지 기다려 줘. 상담원이 받으면 "잠시만요, 고객님을 연결해 드릴게요"라고 말하고 +821012345678 로 연결해 줘.</div>
+  <h3>🍝 식당 예약 전화</h3>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>블랜드로 (식당 번호, +82 형식)에 전화해서 한국어로 예약해 줘. 오늘 저녁 8시, 2명, 예약자 이름은 (내 이름). 자리가 없으면 7시 반이나 8시 반도 괜찮다고 말해 줘. 끝나면 결과를 알려 줘.</div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>전화를 시킬 때는 <b>누구에게 · 무슨 말로 · 안 되면 어떻게</b> 세 가지를 적어 주세요. 통화가 끝나면 클로드에게 "방금 통화 내용 요약해 줘"라고 하면 정리해 줘요.</p></div></div>
+
+  <div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p class="tt">먼저 알고 시작하세요</p>
+  <p><b>요금</b>: 가입과 연결은 무료예요. 통화는 1분에 0.14달러쯤(Start 요금제 기준)이 크레딧에서 빠져요. 한국 번호처럼 미국·캐나다 밖으로 거는 전화는 크레딧을 5달러 이상 한 번 산 계정만 걸 수 있어요. 요금은 바뀔 수 있으니 <a href="https://www.bland.ai/pricing">bland.ai/pricing</a> 에서 확인하세요.</p>
+  <p><b>남에게 거는 전화</b>: AI 가 건 전화라는 걸 숨기지 말고, 광고·권유 전화나 받기 싫다는 사람에게 거는 데 쓰지 마세요. 식당·고객센터처럼 원래 전화를 받는 곳에만 쓰는 걸 권해요.</p>
+  <p><b>허락 창은 켜 두기</b>: 클로드가 전화를 걸기 전에 묻는 허락 창을 끄지 마세요. 전화는 한 번 걸리면 되돌릴 수 없어요.</p></div></div>
+
+  <div class="callout good"><div class="ic">🎉</div><div class="bd"><p class="tt">여기까지 했다면</p><p>이제 클로드는 글로만 답하는 도구가 아니라, 필요할 때 나를 부르는 동료예요. 다음에는 긴 작업을 시킬 때 "막히면 전화해" 한 줄을 꼭 붙여 보세요.</p></div></div>
+
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/gMAF1VDh">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_investor_kr · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/gMAF1VDh">2000명 넘은 AI 정보방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
